@@ -1,0 +1,15 @@
+@if (session.isAuthenticated()) {
+  <div class="container h-full">
+    <router-outlet></router-outlet>
+  </div>
+} @else if (session.status() === 'unauthenticated') {
+  <div class="session-blocked-page container flex justify-content-center align-items-center" *transloco="let t; prefix: 'auth.sesion'">
+    <bal-card class="session-blocked w-full" space="large" data-testid="session-blocked">
+      <bal-card-content class="flex flex-direction-column align-items-center text-align-center">
+        <bal-icon [svg]="iconoAviso" color="warning" size="xx-large" class="mb-normal" aria-hidden="true"></bal-icon>
+        <bal-heading level="h2" space="bottom">{{ t('titulo') }}</bal-heading>
+        <bal-text>{{ t('descripcion') }}</bal-text>
+      </bal-card-content>
+    </bal-card>
+  </div>
+}
