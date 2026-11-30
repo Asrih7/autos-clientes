@@ -1,8 +1,0 @@
-@use '@baloise/ds-styles/sass/mixins';
-
-@include mixins.mobile {
-	.mobile-step-title {
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-}
