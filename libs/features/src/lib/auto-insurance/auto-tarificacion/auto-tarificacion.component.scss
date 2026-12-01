@@ -1,0 +1,31 @@
+@use '@baloise/ds-styles/sass/mixins';
+
+.progress-track {
+	position: relative;
+}
+
+.progress-car {
+	--progress-car-half-size: calc(var(--bal-space-normal) + var(--bal-border-width-normal));
+
+	position: absolute;
+	top: 50%;
+	left: clamp(var(--progress-car-half-size), var(--progress-position), calc(100% - var(--progress-car-half-size)));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--progress-car-half-size) + var(--progress-car-half-size));
+	height: calc(var(--progress-car-half-size) + var(--progress-car-half-size));
+	transform: translate(-50%, -50%);
+	border: calc(var(--bal-border-width-normal) + var(--bal-border-width-small)) solid var(--bal-color-primary);
+	border-radius: var(--bal-radius-rounded);
+	background: var(--bal-color-white);
+	pointer-events: none;
+	transition: left var(--bal-animation-transition-duration) var(--bal-animation-transition-easing);
+}
+
+@include mixins.mobile {
+	.mobile-step-title {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+}
