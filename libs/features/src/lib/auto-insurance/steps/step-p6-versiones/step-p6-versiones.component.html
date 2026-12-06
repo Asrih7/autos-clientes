@@ -1,0 +1,69 @@
+<div class="flex align-items-center flex-direction-column mt-large gap-normal"
+    *transloco="let t; prefix: 'tarificacion.step6'">
+    @if(allVersions().length > 0) {
+    <div class="grid is-vcentered is-centered w-full">
+        <div class="col is-4 mobile:is-12">
+            <bal-input [placeholder]="t('placeholder_filtro')" type="text" [value]="filterValue()"
+                (balInput)="onInputUpdate($event)"></bal-input>
+        </div>
+        <div class="col is-1 mobile:is-12">
+            <bal-button class="mobile:w-full" color="secondary" (click)="this.applyFilter()">{{ t('boton_buscar') }}</bal-button>
+        </div>
+    </div>
+
+    <div class="mobile:hidden w-full">
+    <table class="table w-full is-striped is-hoverable p-none">
+        <thead>
+            <tr>
+                <th>{{ t('titulos_tabla.marca') }}</th>
+                <th>{{ t('titulos_tabla.modelo') }}</th>
+                <th>{{ t('titulos_tabla.version') }}</th>
+                <th>{{ t('titulos_tabla.cilindrada') }}</th>
+                <th>{{ t('titulos_tabla.potencia') }}</th>
+                <th>{{ t('titulos_tabla.puertas') }}</th>
+                <th>{{ t('titulos_tabla.fabricacion') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(version of versions(); track version.version.id){
+            <tr (click)="this.onClickVersion(version)"
+                [class.selected-row]="selectedVersionId() === version.version.id">
+                <td>{{ version.marca.nombre }}</td>
+                <td>{{ version.modelo.nombre }}</td>
+                <td>{{ version.version.nombre }}</td>
+                <td>{{ version.cilindradaCc }}cc</td>
+                <td>{{ version.potenciaCv }}CV</td>
+                <td>{{ version.numeroPuertas }} puertas</td>
+                <td>{{ version.anioLanzamiento }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+
+    <div class="tablet:hidden w-full">
+        @for (version of versions(); track version.version.id) {
+            <bal-card class="w-full mb-normal" [selected]="selectedVersionId() === version.version.id">
+                <bal-card-content class="flex flex-direction-column gap-normal p-normal">
+                    <h4 class="title text-large m-0">{{ version.version.nombre }}</h4>
+                    <dl class="m-0">
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.marca') }}</dt><dd class="m-0 text-align-right">{{ version.marca.nombre }}</dd></div>
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.modelo') }}</dt><dd class="m-0 text-align-right">{{ version.modelo.nombre }}</dd></div>
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.cilindrada') }}</dt><dd class="m-0 text-align-right">{{ version.cilindradaCc }}cc</dd></div>
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.potencia') }}</dt><dd class="m-0 text-align-right">{{ version.potenciaCv }}CV</dd></div>
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.puertas') }}</dt><dd class="m-0 text-align-right">{{ version.numeroPuertas }}</dd></div>
+                        <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.fabricacion') }}</dt><dd class="m-0 text-align-right">{{ version.anioLanzamiento }}</dd></div>
+                    </dl>
+                    <bal-button color="primary" expanded="true" (click)="onClickVersion(version)">
+                        {{ t('boton_seleccionar') }} {{ version.version.nombre }}
+                    </bal-button>
+                </bal-card-content>
+            </bal-card>
+        }
+    </div>
+
+    <bal-button color="primary" [disabled]="!this.navigation.canGoForward()" (click)="this.navigation.next()">
+        {{ t('boton_siguiente') }}
+    </bal-button>
+    }
+</div>
