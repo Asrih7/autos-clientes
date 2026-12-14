@@ -1,0 +1,134 @@
+<bal-card
+	flat
+	color="grey-light"
+	class="w-full px-large"
+	*transloco="let t; prefix: 'features.vehiculos.sections.detalle_vehiculo'"
+>
+	<bal-heading level="h3" visual-level="h4" class="mb-normal">
+		{{ t('titulo_informacion') }}
+	</bal-heading>
+
+	<div class="grid is-multiline">
+		<!-- FECHA PRIMERA MATRICULACIÓN -->
+		<div class="col is-6 mobile:is-12">
+			<bal-field>
+				<bal-field-label>{{ t('label_fecha_matriculacion') }}</bal-field-label>
+				<bal-field-control>
+					<bal-date
+						[value]="flowState().fechaPrimeraMatriculacion || ''"
+						[max]="maxDateLimit()"
+						[min]="minDateLimit()"
+						[disabled]="isFechaDisabled()"
+						[freeSolo]="isFechaDisabled()"
+						(balChange)="onDateChange($event)"
+					>
+					</bal-date>
+				</bal-field-control>
+			</bal-field>
+		</div>
+
+		<!-- TIENE REMOLQUE -->
+		<div class="col is-6 mobile:is-12">
+			<bal-field>
+				<bal-field-label>{{ t('label_tiene_remolque') }}</bal-field-label>
+				<bal-field-control>
+					<bal-radio-group
+						interface="button"
+						[value]="flowState().tieneRemolque ? 'true' : 'false'"
+						(balChange)="onRemolqueChange($event)"
+						class="radio-options"
+					>
+						<bal-radio value="true" class="flex-1 align-items-center justify-content-center" value="true">{{
+							t('opcion_si')
+						}}</bal-radio>
+						<bal-radio value="false" class="flex-1 align-items-center justify-content-center" value="false">{{
+							t('opcion_no')
+						}}</bal-radio>
+					</bal-radio-group>
+				</bal-field-control>
+			</bal-field>
+		</div>
+
+		<!-- CÓDIGO DE ACTIVIDAD -->
+		@if(mostrarCodigoActividad()) {
+			<div class="col is-6 mobile:is-12">
+				<bal-field >
+					<bal-field-label>{{ t('label_codigo_actividad') }}</bal-field-label>
+					<bal-field-control>
+						<bal-input
+							maxLength="4"
+							[value]="flowState().versionSeleccionada?.codigoActividad"
+							(balInput)="onCodigoActividadChange($event)"
+						></bal-input>
+					</bal-field-control>
+				</bal-field>
+			</div>
+		}
+
+		<!-- TIPO CARROCERÍA -->
+		@if (mostrarCarroceria()) {
+			<div class="col is-6 mobile:is-12">
+				<bal-field>
+					<bal-field-label>{{ t('label_tipo_carroceria') }}</bal-field-label>
+					<bal-field-control>
+						<bal-select
+							[value]="flowState().carroceriaSeleccionada?.codigo || ''"
+							[disabled]="cargandoCarrocerias()"
+							(balChange)="onCarroceriaChange($event)"
+							[placeholder]="t('placeholder_selecciona')"
+							[loading]="cargandoCarrocerias()"
+						>
+							@for (item of tiposCarroceria(); track item.codigo) {
+								<bal-select-option [value]="item.codigo" [label]="item.descripcion">
+									{{ item.descripcion }}
+								</bal-select-option>
+							}
+						</bal-select>
+					</bal-field-control>
+				</bal-field>
+			</div>
+		}
+
+		<!-- TIPO DE USO PRINCIPAL -->
+		<div class="col is-6 mobile:is-12">
+			<bal-field>
+				<bal-field-label>{{ t('label_tipos_uso') }}</bal-field-label>
+				<bal-field-control>
+					<bal-select
+						[value]="flowState().tipoUso || ''"
+						(balChange)="onTipoUsoChange($event)"
+						[placeholder]="t('placeholder_selecciona')"
+					>
+						@for (uso of tiposDeUso(); track uso.value) {
+							<bal-select-option [value]="uso.value" [label]="uso.label">
+								{{ uso.label }}
+							</bal-select-option>
+						}
+					</bal-select>
+				</bal-field-control>
+			</bal-field>
+		</div>
+
+		@if (flowState().tipoUso === 'OTROS_USOS') {
+			<div class="col is-6 mobile:is-12">
+				<bal-field>
+					<bal-field-label>{{ t('label_otros_usos_sub') }}</bal-field-label>
+					<bal-field-control>
+						<bal-select
+							[value]="flowState().usoOtrosSelected || ''"
+							(balChange)="onOtrosUsosSubChange($event)"
+							[placeholder]="t('placeholder_selecciona')"
+							typeahead="true"
+						>
+							@for (subUso of opcionesOtrosUsos; track subUso.value) {
+								<bal-select-option [value]="subUso.value" [label]="subUso.label">
+									{{ subUso.label }}
+								</bal-select-option>
+							}
+						</bal-select>
+					</bal-field-control>
+				</bal-field>
+			</div>
+		}
+	</div>
+</bal-card>

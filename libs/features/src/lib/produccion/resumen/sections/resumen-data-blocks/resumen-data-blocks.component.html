@@ -1,0 +1,153 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.resumen.bloques'">
+	<!-- 1. BLOQUE: RESUMEN DE LA PÓLIZA -->
+	<lib-card-accordion [title]="t('poliza.titulo')" [icon]="insuranceIcon()" [isActive]="true">
+		<div class="grid is-multiline text-normal p-normal">
+			<div class="col is-3">
+				<strong>{{ t('poliza.tomador') }}</strong>
+				<p class="m-0 mt-xx-small">{{ data().tomadorNombre }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('poliza.vehiculo') }}</strong>
+				<p class="m-0 mt-xx-small">{{ data().vehiculoResumen }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('poliza.modalidad') }}</strong>
+				<p class="m-0 mt-xx-small">{{ data().modalidad }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('poliza.prima') }}</strong>
+				<p class="m-0 text-primary font-bold mt-xx-small">{{ data().primaTotal }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('poliza.inicio') }}</strong>
+				<p class="m-0 mt-xx-small">{{ data().inicioCobertura }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('poliza.fin') }}</strong>
+				<p class="m-0 mt-xx-small">{{ data().finCobertura }}</p>
+			</div>
+		</div>
+	</lib-card-accordion>
+
+	<!-- 2. BLOQUE: INFORMACIÓN DEL CLIENTE -->
+	<lib-card-accordion
+		[title]="t('cliente.titulo')"
+		[icon]="clienteIcon()"
+		[showEditButton]="true"
+		(editClicked)="edit.emit('tu-cliente')"
+	>
+		<div class="grid is-multiline text-normal p-normal">
+			<div class="col is-3">
+				<strong>{{ t('cliente.nombre') }}</strong>
+				<p>{{ data().cliente.nombre }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.documento') }}</strong>
+				<p>{{ data().cliente.documento }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.nacimiento') }}</strong>
+				<p>{{ data().cliente.fechaNacimiento }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.nacionalidad') }}</strong>
+				<p>{{ data().cliente.nacionalidad }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.direccion') }}</strong>
+				<p>{{ data().cliente.direccion }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.cp') }}</strong>
+				<p>{{ data().cliente.codigoPostal }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('cliente.localidad') }}</strong>
+				<p>{{ data().cliente.localidad }}</p>
+			</div>
+		</div>
+	</lib-card-accordion>
+
+	<!-- 3. BLOQUE: INFORMACIÓN DEL VEHÍCULO -->
+	<lib-card-accordion
+		[title]="t('vehiculo.titulo')"
+		[icon]="vehiculoIcon()"
+		[showEditButton]="true"
+		(editClicked)="edit.emit('vehiculos')"
+	>
+		<div class="grid is-multiline text-normal p-normal">
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.version') }}</strong>
+				<p>{{ data().vehiculo.version }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.matriculacion') }}</strong>
+				<p>{{ data().vehiculo.fechaMatriculation }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.remolque') }}</strong>
+				<p>{{ data().vehiculo.remolque }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.carroceria') }}</strong>
+				<p>{{ data().vehiculo.carroceria }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.uso') }}</strong>
+				<p>{{ data().vehiculo.uso }}</p>
+			</div>
+			<div class="col is-3">
+				<strong>{{ t('vehiculo.accesorios') }}</strong>
+				<p>{{ data().vehiculo.accesoriosDeclarados }}</p>
+			</div>
+		</div>
+	</lib-card-accordion>
+
+	<!-- 4. BLOQUE: BENEFICIARIOS (solo lectura) -->
+	@if (data().beneficiarios; as beneficiarios) {
+		<lib-card-accordion
+			[title]="t('beneficiarios.titulo')"
+			[icon]="beneficiariosIcon()"
+			[showEditButton]="true"
+			(editClicked)="edit.emit('produccion/datos-contratacion')"
+		>
+			<div class="text-normal p-normal">
+				<strong>{{ t('beneficiarios.danios') }}</strong>
+				<div class="grid is-multiline">
+					<div class="col is-4">
+						<strong>{{ t('beneficiarios.nombre') }}</strong>
+						<p>{{ beneficiarios.danios.nombre }}</p>
+					</div>
+					<div class="col is-4">
+						<strong>{{ t('beneficiarios.documento') }}</strong>
+						<p>{{ beneficiarios.danios.documento }}</p>
+					</div>
+					<div class="col is-4">
+						<strong>{{ t('beneficiarios.nacionalidad') }}</strong>
+						<p>{{ beneficiarios.danios.nacionalidad }}</p>
+					</div>
+				</div>
+
+				@if (beneficiarios.mismoBeneficiario) {
+					<p class="m-0">{{ t('beneficiarios.mismo') }}</p>
+				} @else {
+					<strong>{{ t('beneficiarios.garantia') }}</strong>
+					<div class="grid is-multiline">
+						<div class="col is-4">
+							<strong>{{ t('beneficiarios.nombre') }}</strong>
+							<p>{{ beneficiarios.garantia.nombre }}</p>
+						</div>
+						<div class="col is-4">
+							<strong>{{ t('beneficiarios.documento') }}</strong>
+							<p>{{ beneficiarios.garantia.documento }}</p>
+						</div>
+						<div class="col is-4">
+							<strong>{{ t('beneficiarios.nacionalidad') }}</strong>
+							<p>{{ beneficiarios.garantia.nacionalidad }}</p>
+						</div>
+					</div>
+				}
+			</div>
+		</lib-card-accordion>
+	}
+</ng-container>

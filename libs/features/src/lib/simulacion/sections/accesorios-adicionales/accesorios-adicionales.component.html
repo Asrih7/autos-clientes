@@ -1,0 +1,32 @@
+<bal-card flat color="grey-light" class="w-full px-large"
+	*transloco="let t; prefix: 'features.simulacion.sections.accesorios'">
+
+	<bal-heading level="h3">{{ t('titulo') }}</bal-heading>
+	<p class="text-small mb-medium text-neutral-light">{{ t('subtitulo') }}</p>
+
+	<bal-field>
+		<bal-field-control>
+			<bal-radio-group interface="button" class="botones-flujo-accesorios"
+				[value]="flowState().tipoDeclaracionAccesorios ?? ''" (balChange)="onRadioFlujoChange($event)">
+				<bal-radio value="SI">{{ t('opcion_si') }}</bal-radio>
+				<bal-radio value="NO_DECLARAR">{{ t('opcion_no_declarar') }}</bal-radio>
+			</bal-radio-group>
+		</bal-field-control>
+	</bal-field>
+
+	@if (flowState().tipoDeclaracionAccesorios === 'SI') {
+	<div class="background-light mb-normal border-radius-normal">
+		<bal-field class="col is-6 p-none">
+			<bal-field-label>
+				{{ t('label_importe') }}
+				<span class="ml-xx-small">{{ t('maximo_importe')}}</span>
+			</bal-field-label>
+			<bal-field-control>
+				<bal-input maxLength="6" allowed-key-press="[0-9]" [placeholder]="t('placeholder_importe')"
+					[value]="flowState().importeManualAccesorios ?? null" (balInput)="onImporteManualChange($event)">
+				</bal-input>
+			</bal-field-control>
+		</bal-field>
+	</div>
+	}
+</bal-card>

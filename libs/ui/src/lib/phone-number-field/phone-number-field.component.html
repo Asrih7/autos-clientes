@@ -1,0 +1,41 @@
+<bal-field class="w-full" [invalid]="invalid()">
+	<bal-field-label [required]="required()">{{ label() }}</bal-field-label>
+	<bal-field-control>
+		<bal-input-group [invalid]="invalid()">
+			<bal-select
+				[value]="countryIso() ?? ''"
+				[placeholder]="countryPlaceholder()"
+				typeahead="true"
+				filter="includes"
+				[invalid]="invalid()"
+				[required]="required()"
+				[attr.aria-label]="countryLabel()"
+				[attr.aria-describedby]="invalid() && invalidMessage() ? errorId : null"
+				(balChange)="onCountryChange($event)"
+				(balBlur)="countryBlurred.emit()"
+			>
+				@for (country of countries; track country.iso) {
+					<bal-select-option [value]="country.iso" [label]="country.callingCode">
+						{{ country.name }} ({{ country.callingCode }})
+					</bal-select-option>
+				}
+			</bal-select>
+			<bal-input
+				type="tel"
+				inputmode="tel"
+				autocomplete="tel-national"
+				[value]="displayedNationalNumber()"
+				[placeholder]="placeholder()"
+				[invalid]="invalid()"
+				[required]="required()"
+				[attr.aria-label]="numberLabel()"
+				[attr.aria-describedby]="invalid() && invalidMessage() ? errorId : null"
+				(balInput)="onNumberInput($event)"
+				(balBlur)="blurred.emit()"
+			></bal-input>
+		</bal-input-group>
+	</bal-field-control>
+	@if (invalid() && invalidMessage()) {
+		<bal-field-message [attr.id]="errorId" color="danger" role="alert">{{ invalidMessage() }}</bal-field-message>
+	}
+</bal-field>

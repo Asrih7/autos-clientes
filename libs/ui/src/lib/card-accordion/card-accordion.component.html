@@ -1,0 +1,77 @@
+<ng-template #contenido><ng-content></ng-content></ng-template>
+
+@if (collapsible()) {
+	<bal-accordion
+		[card]="true"
+		[active]="isActive()"
+		class="w-full p-none mt-small border border-width-small radius-normal"
+	>
+		<bal-accordion-summary class="p-small bg-purple-light radius-normal">
+			<bal-stack class="w-full">
+				<bal-content class="flex flex-direction-row align-items-center gap-small flex-1">
+					@if (icon()) {
+						<bal-icon color="auto" size="large" [svg]="icon()"></bal-icon>
+					}
+					<bal-heading level="h4" class="m-0 subtitle">{{ title() }}</bal-heading>
+				</bal-content>
+
+				@if (showEditButton()) {
+					<bal-button
+						color="text"
+						icon="edit"
+						size="small"
+						class="mr-x-small text-small"
+						(click)="$event.stopPropagation(); editClicked.emit()"
+					>
+						{{ editLabel() }}
+					</bal-button>
+					@if (secondaryEditLabel()) {
+						<bal-button
+							color="text"
+							icon="edit"
+							size="small"
+							class="mr-x-small text-small"
+							(click)="$event.stopPropagation(); secondaryEditClicked.emit()"
+						>
+							{{ secondaryEditLabel() }}
+						</bal-button>
+					}
+				}
+
+				<bal-accordion-trigger openIcon="plus"></bal-accordion-trigger>
+			</bal-stack>
+		</bal-accordion-summary>
+
+		<bal-accordion-details>
+			<ng-container *ngTemplateOutlet="contenido"></ng-container>
+		</bal-accordion-details>
+	</bal-accordion>
+} @else {
+	<section class="w-full p-none mt-small border border-width-small radius-normal">
+		<header class="flex flex-direction-row align-items-center gap-small p-small bg-purple-light radius-normal">
+			@if (icon()) {
+				<bal-icon color="auto" size="large" [svg]="icon()"></bal-icon>
+			}
+			<bal-heading level="h4" class="m-0 subtitle flex-1">{{ title() }}</bal-heading>
+
+			@if (showEditButton()) {
+				<bal-button color="text" icon="edit" size="small" class="mr-x-small text-small" (click)="editClicked.emit()">
+					{{ editLabel() }}
+				</bal-button>
+				@if (secondaryEditLabel()) {
+					<bal-button
+						color="text"
+						icon="edit"
+						size="small"
+						class="mr-x-small text-small"
+						(click)="secondaryEditClicked.emit()"
+					>
+						{{ secondaryEditLabel() }}
+					</bal-button>
+				}
+			}
+		</header>
+
+		<ng-container *ngTemplateOutlet="contenido"></ng-container>
+	</section>
+}

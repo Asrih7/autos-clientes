@@ -1,0 +1,65 @@
+<lib-card-accordion
+	*transloco="let t; prefix: 'features.produccion.datos_contratacion.seguro'"
+	[title]="t('titulo')"
+	[icon]="iconoSeguro"
+	[isActive]="true"
+	[collapsible]="false"
+>
+	<div class="p-normal">
+		<div class="grid is-multiline m-none">
+			<bal-field class="col is-6 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('compania') }}</bal-field-label>
+				<bal-field-control>
+					<bal-select
+						[value]="aseguradoraBorrador()"
+						[placeholder]="t('compania_placeholder')"
+						typeahead="true"
+						(balChange)="onAseguradoraChange($event)"
+					>
+						@for (aseguradora of aseguradoras(); track aseguradora.value) {
+							<bal-select-option [value]="aseguradora.value" [label]="aseguradora.label">{{
+								aseguradora.label
+							}}</bal-select-option>
+						}
+					</bal-select>
+				</bal-field-control>
+			</bal-field>
+
+			<bal-field class="col is-6 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('digitos_poliza') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input
+						[value]="digitosBorrador()"
+						[placeholder]="t('digitos_placeholder')"
+						maxLength="5"
+						allowed-key-press="[0-9]"
+						(balInput)="onDigitosInput($event)"
+					></bal-input>
+				</bal-field-control>
+			</bal-field>
+		</div>
+
+		<p class="flex flex-direction-row align-items-center gap-x-small text-small mt-small">
+			<bal-icon color="info" size="small" [svg]="iconoInfo" aria-hidden="true"></bal-icon>
+			<span>{{ t('ayuda') }}</span>
+		</p>
+
+		<bal-button color="secondary" [disabled]="!puedeConfirmar()" [loading]="verificando()" (balClick)="onConfirmar()">{{
+			t('confirmar')
+		}}</bal-button>
+
+		@switch (verificacion().estado) {
+			@case ('COINCIDE') {
+				<bal-notification color="success" light class="mt-normal">{{ t('coincide') }}</bal-notification>
+			}
+			@case ('NO_COINCIDE') {
+				<bal-notification color="warning" light class="mt-normal">{{
+					t('no_coincide', { campos: camposDiferentes() })
+				}}</bal-notification>
+			}
+			@case ('ERROR') {
+				<bal-notification color="danger" light class="mt-normal">{{ t('error_generico') }}</bal-notification>
+			}
+		}
+	</div>
+</lib-card-accordion>

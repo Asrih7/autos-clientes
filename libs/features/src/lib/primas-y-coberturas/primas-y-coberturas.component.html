@@ -1,0 +1,33 @@
+@if(store.precotizado()){
+<bal-snackbar class="w-full" color="warning" icon="info-circle" subject="Precio orientativo"
+    message="Esta simulación muestra un precio orientativo con unos valores premarcados, para conocer la prima real, realiza una Cotización."></bal-snackbar>
+}
+
+<lib-modalidades libScrollOnRender [modalidadesAgrupadas]="store.modalidadesAgrupadas()" [seleccionGrupo]="store.grupoSeleccionado()"
+    [loadingCotizar]="store.loadingCotizar()" (cambioGrupo)="store.cambiarGrupoSeleccionado($event)" (irModalidad)="store.irModalidad($event)"
+    [escenarioSeleccionado]="store.escenarioSeleccionado()" (seleccionarEscenario)="store.seleccionarEscenario($event)"
+    [precotizado]="store.precotizado()"></lib-modalidades>
+
+@if(store.grupoSeleccionado() !== COMPARATIVA_TAB_VALUE) {
+<div class="grid">
+    <div class="col is-6 mobile:is-12">
+        <lib-coberturas-opcionales [loadingCotizar]="store.loadingCotizar()" [_coberturas]="coberturasOpcionales()"
+            (recalcular)="store.actualizarCoberturas($event)" (diferencias)="store.diferenciasCoberturas($event)"
+            [descripcion]="store.descripcionModalidad()"></lib-coberturas-opcionales>
+
+        <lib-fraccionamiento [loadingCotizar]="store.loadingCotizar()" [periodosCobro]="store.periodosCobro()"
+            [areModalidadesLoaded]="store.areModalidadesLoaded()" [_fraccionamiento]="store.state().fraccionamiento"
+            (recalcular)="store.aplicarFraccionado($event)"
+            (diferencias)="store.diferenciasFraccionamiento($event)"></lib-fraccionamiento>
+
+        <lib-otras-opciones [isLoading]="store.isLoading()" [areModalidadesLoaded]="store.areModalidadesLoaded()"
+            [numeroPlazas]="store.numeroPlazas()" [capitalesFallecimiento]="store.capitalFallecimiento()"
+            [capitalesInvalidez]="store.capitalInvalidez()"
+            [_numeroPlazasAseguradas]="store.state().datosGarantiaAutos.numeroPlazasAseguradas"
+            [_capitalFallecimiento]="store.state().datosGarantiaAutos.capitalFallecimiento"
+            [_capitalInvalidez]="store.state().datosGarantiaAutos.capitalInvalidez"
+            (recalcular)="store.aplicarOtrasOpciones($event)"
+            (diferencias)="store.diferenciasOtrasOpciones($event)"></lib-otras-opciones>
+    </div>
+</div>
+}

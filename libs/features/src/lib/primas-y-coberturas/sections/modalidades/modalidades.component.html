@@ -1,0 +1,210 @@
+<bal-card flat color="grey-light" class="px-large mb-large"
+    *transloco="let t; prefix: 'features.primas.sections.modalidades'">
+
+    <section class="w-full flex flex-direction-column">
+        <bal-heading level="h3" visual-level="h4" class="mb-small text-blue">
+            {{ t('titulo_seccion') }}
+        </bal-heading>
+        @if(loadingCotizar()) {
+        <div class="flex flex-direction-column align-items-center my-xxx-large">
+            <bal-spinner class="my-medium"></bal-spinner>
+            <bal-heading level="h5" space="all">{{ t('mensaje_carga') }}</bal-heading>
+        </div>
+        } @else if (modalidadesAgrupadas().length > 0) {
+        <bal-tabs fullwidth="true" border="true" [value]="seleccionGrupo()" (balChange)="cambiarGrupo($event)">
+            @for(grupo of modalidadesAgrupadas(); track grupo.codigo) {
+            <!-- Grupo de modalidades -->
+            <bal-tab-item [value]="grupo.codigo" [label]="grupo.descripcion">
+                <div class="container">
+                    <!-- Carousel de escenarios -->
+                    <bal-carousel interface="card" controls="large" controls-overflow="true" items-per-view="3">
+                        <!-- Caso especial: Todo riesgo -->
+                        @if(grupo.codigo === TODO_RIESGO_CODE){
+                        <!-- Sin franquicia -->
+                        <bal-carousel-item class="p-small py-normal h-auto">
+                            @if(!!todoRiesgoSinFranquicia()) {
+                            <bal-card class="w-full" fullheight="true" clickable="true"
+                                [selected]="todoRiesgoSinFranquicia()?.codigo === this.escenarioSeleccionado()"
+                                (click)="clickEscenario(todoRiesgoSinFranquicia()!)">
+                                <bal-card-title>{{todoRiesgoSinFranquicia()?.descripcion}}</bal-card-title>
+                                <bal-card-content class="pt-x-small">
+                                    <!-- Precio -->
+                                    @if (!todoRiesgoSinFranquicia()?.derogacion) {
+                                    <p class="font-weight-bold text-x-large text-align-left">
+                                        {{ todoRiesgoSinFranquicia()?.primaTotal |
+                                        currency:'EUR':'symbol':'1.2-2':'es-ES' }}
+                                    </p>
+                                    }
+
+                                    <!-- Coberturas incluidas -->
+                                    <ul class="list has-bullet-check my-normal">
+                                        @for (cobertura of todoRiesgoSinFranquicia()?.coberturasObligatorias; track
+                                        cobertura.codigo) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                    </ul>
+
+                                    @if(mostrarOpcionales(todoRiesgoSinFranquicia()!)) {
+                                    <bal-divider></bal-divider>
+                                    <p class="font-weight-bold my-x-small">{{ t('subtitulo_opcionales') }}</p>
+
+                                    <!-- Coberturas opcionales contratadas -->
+                                    <ul class="list mb-normal marker-none ml-none">
+                                        @for (cobertura of todoRiesgoSinFranquicia()?.coberturasOpcionales; track
+                                        cobertura.codigo) {
+                                        @if (cobertura.contratada) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                        }
+                                    </ul>
+                                    }
+                                </bal-card-content>
+                            </bal-card>
+                            }
+                        </bal-carousel-item>
+
+                        <!-- Con franquicia -->
+                        <bal-carousel-item class="p-small py-normal h-auto">
+                            @if(!!todoRiesgoConFranquicias()) {
+                            <bal-card class="w-full" fullheight="true" clickable="true"
+                                [selected]="franquiciaSeleccionada().codigo === this.escenarioSeleccionado()"
+                                (click)="clickEscenario(franquiciaSeleccionada())">
+                                <bal-card-title>{{ franquiciaSeleccionada().descripcion }}</bal-card-title>
+                                <bal-card-content class="pt-x-small">
+                                    <!-- Precio -->
+                                    @if (!franquiciaSeleccionada().derogacion) {
+                                    <p class="font-weight-bold text-x-large text-align-left">
+                                        {{ franquiciaSeleccionada().primaTotal |
+                                        currency:'EUR':'symbol':'1.2-2':'es-ES' }}
+                                    </p>
+                                    }
+
+                                    <!-- Franquicias -->
+                                    <bal-select class="w-fit cursor-pointer" [value]="franquiciaSeleccionada().codigo"
+                                        (balChange)="cambiarFranquicia($event)" (click)="$event.stopPropagation()">
+                                        @for(franquicia of todoRiesgoConFranquicias(); track franquicia.codigo) {
+                                        <bal-select-option [value]="franquicia.codigo"
+                                            [label]="'Franquicia: ' + (franquicia.franquicia | currency:'EUR':'symbol':'1.0-0':'es-ES')">
+                                            {{ franquicia.franquicia | currency:'EUR':'symbol':'1.0-0':'es-ES' }}
+                                        </bal-select-option>
+                                        }
+                                    </bal-select>
+
+                                    <!-- Coberturas incluidas -->
+                                    <ul class="list has-bullet-check my-normal">
+                                        @for (cobertura of franquiciaSeleccionada().coberturasObligatorias; track
+                                        cobertura.codigo) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                    </ul>
+
+                                    @if(mostrarOpcionales(franquiciaSeleccionada())) {
+                                    <bal-divider></bal-divider>
+                                    <p class="font-weight-bold my-x-small">{{ t('subtitulo_opcionales') }}</p>
+
+                                    <!-- Coberturas opcionales contratadas -->
+                                    <ul class="list mb-normal marker-none ml-none">
+                                        @for (cobertura of franquiciaSeleccionada().coberturasOpcionales; track
+                                        cobertura.codigo) {
+                                        @if (cobertura.contratada) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                        }
+                                    </ul>
+                                    }
+                                </bal-card-content>
+                            </bal-card>
+                            }
+                        </bal-carousel-item>
+                        } @else {
+
+                        <!-- Escenarios -->
+                        @for(escenario of grupo.escenarios; track escenario.codigo) {
+                        <bal-carousel-item class="p-small py-normal h-auto">
+                            <bal-card class="w-full" fullheight="true" clickable="true"
+                                [selected]="escenario.codigo === this.escenarioSeleccionado()"
+                                (click)="clickEscenario(escenario)">
+                                <bal-card-title>{{escenario.descripcion}}</bal-card-title>
+                                <bal-card-content class="pt-x-small">
+                                    <!-- Precio -->
+                                    @if (!escenario.derogacion) {
+                                    <p class="font-weight-bold text-x-large text-align-left">
+                                        {{ escenario.primaTotal | currency:'EUR':'symbol':'1.2-2':'es-ES' }}
+                                    </p>
+                                    }
+
+                                    <!-- Coberturas incluidas -->
+                                    <ul class="list has-bullet-check my-normal">
+                                        @for (cobertura of escenario.coberturasObligatorias; track cobertura.codigo) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                    </ul>
+
+                                    @if(mostrarOpcionales(escenario)) {
+                                    <bal-divider></bal-divider>
+                                    <p class="font-weight-bold my-x-small">{{ t('subtitulo_opcionales') }}</p>
+
+                                    <!-- Coberturas opcionales contratadas -->
+                                    <ul class="list mb-normal marker-none ml-none">
+                                        @for (cobertura of escenario.coberturasOpcionales; track cobertura.codigo) {
+                                        @if (cobertura.contratada) {
+                                        <li class="mb-x-small">
+                                            {{ cobertura.descripcion }}
+                                        </li>
+                                        }
+                                        }
+                                    </ul>
+                                    }
+                                </bal-card-content>
+                            </bal-card>
+                        </bal-carousel-item>
+                        }
+                        }
+                    </bal-carousel>
+                </div>
+            </bal-tab-item>
+            }
+
+            <!-- Tab comparativa -->
+            <bal-tab-item [value]="COMPARATIVA_TAB_VALUE" [label]="t('tab_comparativa')">
+                <bal-list class="mt-large bg-white">
+                    @for(escenario of listaEscenarios(); track escenario.codigo){
+                    <bal-list-item class="border-grey px-large">
+                        <bal-list-item-content>
+                            <bal-list-item-title>
+                                {{ escenario.descripcion }}
+                                @if(escenario.franquicia && escenario.franquicia > 0) {
+                                : {{ escenario.franquicia | currency:'EUR':'symbol':'1.0-0':'es-ES' }}
+                                }
+                            </bal-list-item-title>
+                        </bal-list-item-content>
+                        <bal-stack class="justify-content-end gap-large">
+                            <bal-heading level="h4">
+                                {{ escenario.primaTotal | currency:'EUR':'symbol':'1.2-2':'es-ES' }}
+                            </bal-heading>
+                            <bal-button color="secondary" class="border-primary radius-normal"
+                                (balClick)="verModalidad(escenario)">
+                                {{ t('boton_ir_modalidad') }}
+                            </bal-button>
+                        </bal-stack>
+                    </bal-list-item>
+                    }
+                </bal-list>
+            </bal-tab-item>
+        </bal-tabs>
+        } @else {
+        <bal-snackbar class="w-full" color="danger" message="Listado de modalidades temporalmente no disponible. Por favor
+            inténtelo de nuevo más tarde."></bal-snackbar>
+        }
+    </section>
+</bal-card>

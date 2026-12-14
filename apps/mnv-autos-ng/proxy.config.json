@@ -1,0 +1,14 @@
+{
+  "/mnv-bff-autos-sb": {
+    "target": "https://mnv-autos-ng.rosa-test-front.caser.local",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/mnv-seguridad-sb": {
+    "target": "https://mnv-seguridad-sb.rosa-test-back.caser.local",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

@@ -1,0 +1,149 @@
+<bal-card
+	flat
+	color="grey-light"
+	class="w-full px-large"
+	*transloco="let t; prefix: 'features.vehiculos.sections.accesorios'"
+>
+	<bal-heading level="h3" visual-level="h4" class="mb-normal">
+		{{ t('titulo_seccion') }}
+	</bal-heading>
+
+	@if (flowState().accesoriosSeleccionados.length > 0) {
+		<div class="flex flex-wrap gap-x-small mb-normal">
+			@for (item of flowState().accesoriosSeleccionados; track item.id) {
+				<bal-tag closable light="true" color="purple" (balCloseClick)="removeAccesorioTag(item)">
+					{{ item.descripcion }}
+				</bal-tag>
+			}
+		</div>
+	}
+
+	<p class="text-hint mb-small font-weight-bold">{{ t('pregunta_adicionales') }}</p>
+	<p class="text-small mb-medium text-neutral-light">{{ t('descripcion_cobertura') }}</p>
+
+	<bal-field>
+		<bal-field-control>
+			<bal-radio-group
+				interface="button"
+				class="botones-flujo-accesorios"
+				[value]="flowState().tipoDeclaracionAccesorios || 'SOLO_SERIE'"
+				(balChange)="onRadioFlujoChange($event)"
+			>
+				<bal-radio value="SI">{{ t('opcion_si') }}</bal-radio>
+				<bal-radio value="SOLO_SERIE">{{ t('opcion_solo_serie') }}</bal-radio>
+				<bal-radio value="NO_DECLARAR">{{ t('opcion_no_declarar') }}</bal-radio>
+			</bal-radio-group>
+		</bal-field-control>
+	</bal-field>
+
+	@if (flowState().tipoDeclaracionAccesorios === 'SI') {
+		<div class="border-top-light">
+			<bal-tabs
+				class="mb-normal"
+				[value]="flowState().pestanaAccesoriosActiva || 'GENERICOS'"
+				(balChange)="onSubTabChange($event.detail)"
+			>
+				<bal-tab-item value="GENERICOS" label="Genéricos"></bal-tab-item>
+				<bal-tab-item value="FABRICANTE" label="Fabricante"></bal-tab-item>
+				<bal-tab-item value="IMPORTE" label="Declarar solo importe"></bal-tab-item>
+			</bal-tabs>
+
+			@if (accesoriosCatalog().length === 0 && flowState().pestanaAccesoriosActiva !== 'IMPORTE') {
+				<div class="my-normal">
+					<bal-notification color="info" [light]="true" icon="info-circle">
+						<span class="text-medium font-weight-bold">
+							{{ t('no_accesorios_disponibles_titulo') || 'No se han encontrado accesorios catalogados' }}
+						</span>
+						<p class="text-small class mt-x-small text-neutral-light">
+							{{ t('no_accesorios_disponibles_descripcion') }}
+						</p>
+					</bal-notification>
+				</div>
+			}
+
+			@if (
+				accesoriosCatalog().length > 0 &&
+				(flowState().pestanaAccesoriosActiva === 'GENERICOS' || flowState().pestanaAccesoriosActiva === 'FABRICANTE')
+			) {
+				<bal-input
+					type="text"
+					[placeholder]="t('placeholder_input_buscar')"
+					icon="search"
+					class="mb-normal"
+					(balInput)="filtroBusqueda.set($event.detail || '')"
+				>
+				</bal-input>
+
+				<div class="flex flex-direction-column gap-small">
+					<bal-list border="true" size="small">
+						@for (grupo of accesoriosAgrupados(); track grupo.categoria) {
+							<bal-list-item accordion="true">
+								<bal-list-item-accordion-head>
+									<bal-list-item-content>
+										<bal-list-item-title class="text-medium font-weight-bold">
+											{{ grupo.etiqueta }}
+										</bal-list-item-title>
+									</bal-list-item-content>
+								</bal-list-item-accordion-head>
+
+								<bal-list-item-accordion-body content-space="normal">
+									<bal-checkbox-group
+										interface="tile"
+										class="flex flex-direction-column gap-small w-full mt-x-small flex-1 overflow-y-auto overflow-x-hidden"
+										style="max-height: 480px"
+									>
+										@for (acc of grupo.items; track acc.id) {
+											<bal-checkbox
+												[name]="'acc-' + acc.id"
+												[value]="acc.id"
+												[checked]="isChecked(acc.id)"
+												(balChange)="toggleAccesorio(acc, $event.detail)"
+											>
+												<div class="w-full flex align-items-center justify-content-space-between flex-wrap py-x-small">
+													<div class="flex-initial pe-normal" style="min-width: 60%">
+														<bal-content>
+															<bal-label class="text-medium font-weight-regular text-grey-dark normal-whitespace">
+																{{ acc.descripcion }}
+															</bal-label>
+														</bal-content>
+													</div>
+
+													<div class="flex align-items-center gap-normal no-shrink ms-auto">
+														<bal-check></bal-check>
+													</div>
+												</div>
+											</bal-checkbox>
+										}
+									</bal-checkbox-group>
+								</bal-list-item-accordion-body>
+							</bal-list-item>
+						}
+					</bal-list>
+				</div>
+
+				<div class="flex flex-justify-content-end mt-normal">
+					<bal-button color="primary" [disabled]="botonConfirmarDeshabilitado()" (click)="confirmarSeleccionFinal()">
+						{{ t('confirmar_accesorios') }}
+					</bal-button>
+				</div>
+			}
+
+			@if (flowState().pestanaAccesoriosActiva === 'IMPORTE') {
+				<div class="p-normal background-light mb-normal border-radius-normal">
+					<bal-field>
+						<bal-field-label>Introduce el importe total de accesorios adicionales (€)</bal-field-label>
+						<bal-field-control>
+							<bal-input
+								type="number"
+								[placeholder]="t('placeholder_importe')"
+								[value]="importeManualActual()"
+								(balInput)="onImporteManualChange($event)"
+							>
+							</bal-input>
+						</bal-field-control>
+					</bal-field>
+				</div>
+			}
+		</div>
+	}
+</bal-card>

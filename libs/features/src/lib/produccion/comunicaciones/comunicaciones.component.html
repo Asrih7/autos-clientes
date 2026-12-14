@@ -1,0 +1,89 @@
+<bal-card
+	*transloco="let t; prefix: 'features.produccion.comunicaciones'"
+	class="w-full px-large"
+	flat
+	color="grey-light"
+>
+	<bal-card-content class="flex flex-direction-column gap-normal">
+		<bal-heading level="h3">{{ t('titulo') }}</bal-heading>
+
+		<div class="grid is-multiline w-full">
+			<bal-field class="col is-4 mobile:is-12" [invalid]="emailInvalid()">
+				<bal-field-label>{{ t('correo.label') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input
+						type="email"
+						inputmode="email"
+						autocomplete="email"
+						[value]="state().correoElectronico"
+						[invalid]="emailInvalid()"
+						[placeholder]="t('correo.placeholder')"
+						(balInput)="comunicacionesChange.emit({ correoElectronico: $event.detail ?? '' })"
+					></bal-input>
+				</bal-field-control>
+				@if (emailInvalid()) {
+					<bal-field-message color="danger" role="alert">
+						{{ t('correo.invalid') }}
+					</bal-field-message>
+				}
+			</bal-field>
+
+			<lib-phone-number-field
+				class="col is-4 mobile:is-12"
+				[label]="t('telefono.label')"
+				[countryLabel]="t('telefono.pais')"
+				[countryPlaceholder]="t('telefono.prefijoPlaceholder')"
+				[numberLabel]="t('telefono.numero')"
+				[placeholder]="t('telefono.placeholder')"
+				[invalid]="phoneInvalid()"
+				[invalidMessage]="!state().telefonoPais ? t('telefono.prefijoRequerido') : t('telefono.invalid')"
+				[countryIso]="state().telefonoPais"
+				[nationalNumber]="state().telefono"
+				(valueChange)="
+					comunicacionesChange.emit({ telefonoPais: $event.countryIso, telefono: $event.internationalNumber })
+				"
+			/>
+
+			<bal-field class="col is-4 mobile:is-12">
+				<bal-field-label>{{ t('idioma.label') }}</bal-field-label>
+				<bal-field-control>
+					<bal-select
+						[value]="state().idioma"
+						[placeholder]="t('idioma.placeholder')"
+						(balChange)="onLanguageChange($event)"
+					>
+						@for (language of languages; track language.value) {
+							<bal-select-option [value]="language.value" [label]="language.label">
+								{{ language.label }}
+							</bal-select-option>
+						}
+					</bal-select>
+				</bal-field-control>
+			</bal-field>
+		</div>
+
+		<bal-checkbox
+			[checked]="state().enviarDocumentacionEmail"
+			(balChange)="comunicacionesChange.emit({ enviarDocumentacionEmail: $event.detail })"
+		>
+			{{ t('checks.enviar_documentacion') }}
+		</bal-checkbox>
+
+		<bal-heading level="h4" visual-level="h5">{{ t('autorizacion_titulo') }}</bal-heading>
+
+		<bal-checkbox
+			[checked]="state().aceptaCesionDatos"
+			(balChange)="comunicacionesChange.emit({ aceptaCesionDatos: $event.detail })"
+		>
+			{{ t('checks.cesion_datos') }}
+		</bal-checkbox>
+
+		<!-- GDCARTPROY-15538 -->
+		<!-- <bal-checkbox
+			[checked]="state().recibirComunicacionesEmail"
+			(balChange)="comunicacionesChange.emit({ recibirComunicacionesEmail: $event.detail })"
+		>
+			{{ t('checks.recibir_comunicaciones') }}
+		</bal-checkbox> -->
+	</bal-card-content>
+</bal-card>

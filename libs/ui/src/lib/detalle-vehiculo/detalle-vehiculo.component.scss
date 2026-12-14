@@ -1,0 +1,20 @@
+// ::ng-deep {
+//   .radio-options{
+//     bal-radio-group .bal-radio-group__inner {
+//       gap: 1rem !important; // Anula la variable nativa --bal-space-normal
+//     }
+    
+//   }
+// }
+
+:host ::ng-deep {
+	.radio-options {
+		.bal-radio__label__icon {
+			display: none !important;
+		}
+
+		.bal-radio__label {
+			padding-left: 0 !important;
+		}
+	}
+}

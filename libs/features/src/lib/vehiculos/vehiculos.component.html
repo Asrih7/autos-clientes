@@ -1,0 +1,73 @@
+<div class="flex flex-direction-column gap-normal w-full max-w-screen align-content-center">
+	<lib-busqueda-vehiculo
+		libScrollOnRender
+		[flowState]="store.state()"
+		[matriculaEntrada]="store.matriculaEntrada()"
+		[matriculaValidationError]="store.matriculaValidationError()"
+		[isSearchingVehiculo]="store.isSearching()"
+		[marcas]="catalogoStore.marcasCatalog()"
+		[modelos]="catalogoStore.modelosCatalog()"
+		[isLoadingMarcas]="catalogoStore.isLoadingMarcas()"
+		[isLoadingModelos]="catalogoStore.isLoadingModelos()"
+		(tabChanged)="handleTabChanged($event)"
+		(manualMarcaSelected)="store.seleccionarMarcaManual($event)"
+		(manualModeloSelected)="store.seleccionarModeloManual($event)"
+		(matriculaChanged)="store.onMatriculaChanged($event)"
+		(searchTriggered)="store.buscarPorMatriculaOBastidor($event.tipo, $event.valor)"
+	>
+	</lib-busqueda-vehiculo>
+
+	@if (despliegaVersiones()) {
+		@defer (on immediate) {
+			<lib-confirmacion-version
+				libScrollOnRender
+				[flowState]="store.state()"
+				[listaVersiones]="
+					store.state().tipoFlujo === 'MANUAL' ? catalogoStore.versionesCatalog() : store.state().versionesDisponibles
+				"
+				[cargandoVersiones]="catalogoStore.isLoadingVersiones()"
+				[marcaYModelo]="this.store.marcaYModelo()"
+				[versionMasContratadaId]="catalogoStore.versionMasContratadaId()"
+				(versionConfirmada)="store.seleccionarVersionManual($event)"
+			></lib-confirmacion-version>
+		} @loading (minimum 300ms) {
+			<div class="flex flex-justify-content-center p-large w-full">
+				<bal-spinner></bal-spinner>
+			</div>
+		}
+	}
+
+	@if (store.state().versionSeleccionada && store.isVersionConfirmada()) {
+		@defer (on immediate) {
+			<lib-detalle-vehiculo
+				libScrollOnRender
+				[flowState]="store.state()!"
+				[cargandoCarrocerias]="catalogoStore.isLoadingCarrocerias()"
+				[tiposCarroceria]="catalogoStore.tiposCarroceriaCatalog()"
+				[tiposDeUso]="[
+					{ label: 'Personal o familiar', value: 'PERSONAL' },
+					{ label: 'Professional o comercial', value: 'PROFESSIONAL' },
+					{ label: 'Otros usos', value: 'OTROS_USOS' }
+				]"
+				(detalleChanged)="store.updateData($event)"
+				(cargarCarrozados)="catalogoStore.cargarTiposCarrozado($event.tipoVehiculo, $event.codigoActividad)"
+			>
+			</lib-detalle-vehiculo>
+
+			<lib-accesorios
+				class="mt-normal"
+				libScrollOnRender
+				[flowState]="store.state()!"
+				[cargandoAccesorios]="catalogoStore.isLoadingAccesorios()"
+				[accesoriosCatalog]="catalogoStore.accesoriosCatalog()"
+				(accesoriosChanged)="store.updateData($event)"
+				(confirmarAccesoriosTriggered)="store.setAccesoriosConfirmados($event)"
+			>
+			</lib-accesorios>
+		} @loading (minimum 300ms) {
+			<div class="flex flex-justify-content-center p-large w-full">
+				<bal-spinner></bal-spinner>
+			</div>
+		}
+	}
+</div>

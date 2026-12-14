@@ -1,0 +1,79 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.datos_contratacion.intervinientes'">
+	<section class="w-full flex flex-direction-column py-normal">
+		<bal-heading level="h4" visual-level="h5" class="text-blue">
+			{{ t('roles.' + rolKey()) }} · {{ persona().numeroDocumento }}
+		</bal-heading>
+
+		<div class="grid is-multiline m-none">
+			<bal-field class="col is-3 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('tratamiento') }}</bal-field-label>
+				<bal-field-control>
+					<bal-select
+						[value]="persona().tratamiento ?? ''"
+						[placeholder]="t('tratamiento_placeholder')"
+						(balChange)="onTratamiento($event)"
+					>
+						@for (tratamiento of tratamientos(); track tratamiento.value) {
+							<bal-select-option [value]="tratamiento.value" [label]="tratamiento.label">{{
+								tratamiento.label
+							}}</bal-select-option>
+						}
+					</bal-select>
+				</bal-field-control>
+			</bal-field>
+
+			<bal-field class="col is-3 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('nombre') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input [value]="persona().nombre ?? ''" (balInput)="onPersona('nombre', $event)"></bal-input>
+				</bal-field-control>
+			</bal-field>
+
+			<bal-field class="col is-3 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('primer_apellido') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input
+						[value]="persona().primerApellido ?? ''"
+						(balInput)="onPersona('primerApellido', $event)"
+					></bal-input>
+				</bal-field-control>
+			</bal-field>
+
+			<bal-field class="col is-3 mobile:is-12 p-x-small m-none">
+				<bal-field-label>{{ t('segundo_apellido') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input
+						[value]="persona().segundoApellido ?? ''"
+						(balInput)="onPersona('segundoApellido', $event)"
+					></bal-input>
+				</bal-field-control>
+			</bal-field>
+
+			<lib-phone-number-field
+				class="col is-3 mobile:is-12 p-x-small m-none"
+				[label]="t('telefono')"
+				[required]="true"
+				[invalid]="telefonoInvalido()"
+				[countryIso]="paisTelefono()"
+				[nationalNumber]="telefono().nationalNumber"
+				(valueChange)="onTelefono($event)"
+			/>
+		</div>
+
+		<bal-checkbox class="mt-small" [checked]="mismaDireccionTomador()" (balChange)="onMismaDireccion($event)">
+			{{ t('misma_direccion') }}
+		</bal-checkbox>
+
+		@if (!mismaDireccionTomador()) {
+			<div class="border border-width-small radius-normal p-normal mt-normal">
+				<lib-direccion-cliente
+					[titulo]="t('direccion.titulo', { rol: t('roles_min.' + rolKey()) })"
+					tituloNivel="h5"
+					translationPrefix="features.produccion.datos_contratacion.intervinientes"
+					[direccion]="direccion()"
+					(direccionChange)="onDireccionChange($event)"
+				></lib-direccion-cliente>
+			</div>
+		}
+	</section>
+</ng-container>

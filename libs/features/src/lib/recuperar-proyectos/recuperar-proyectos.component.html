@@ -1,0 +1,138 @@
+<ng-container *transloco="let t; prefix: 'recuperar_proyectos'">
+	<section class="py-large" [attr.inert]="isLoadingProject() ? '' : null">
+		<bal-heading level="h1" class="mb-large">{{ t('titulo') }}</bal-heading>
+
+		<bal-field class="buscador mb-large">
+			<bal-field-label>{{ t('buscar') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input-group>
+					<bal-icon [svg]="iconoBuscar" aria-hidden="true"></bal-icon>
+					<bal-input type="text" [placeholder]="t('buscar_placeholder')" (balInput)="onBuscar($event)"></bal-input>
+				</bal-input-group>
+			</bal-field-control>
+		</bal-field>
+
+		@if (recuperacionStore.isLoadingList()) {
+			<div class="flex flex-justify-content-center p-large w-full">
+				<bal-spinner></bal-spinner>
+			</div>
+		} @else if (listado.totalResultados() === 0) {
+			<p role="status">{{ t('sin_resultados') }}</p>
+		} @else {
+			<div class="table-container">
+				<table class="table is-fullwidth is-striped" [attr.aria-label]="t('titulo')">
+					<thead>
+						<tr>
+							@for (columna of columnas; track columna) {
+								<th scope="col" [attr.aria-sort]="listado.ordenAria(columna)">
+									<bal-button
+										color="text"
+										size="small"
+										[noWrap]="true"
+										[iconRight]="
+											listado.columnaOrden() === columna && listado.direccionOrden() === 'asc'
+												? 'caret-up'
+												: 'caret-down'
+										"
+										(balClick)="listado.ordenar(columna)"
+									>
+										{{ t('columnas.' + columna) }}
+									</bal-button>
+								</th>
+							}
+							<th scope="col" class="is-narrow">{{ t('columnas.acciones') }}</th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (proyecto of listado.proyectosVisibles(); track proyecto.numero) {
+							<tr>
+								<td>{{ proyecto.numero }}</td>
+								<td>
+									<span class="producto">
+										<bal-icon [svg]="iconosProducto[proyecto.producto]" size="medium" aria-hidden="true"></bal-icon>
+										{{ t('productos.' + proyecto.producto) }}
+									</span>
+								</td>
+								<td>{{ proyecto.documento }}</td>
+								<td>{{ proyecto.nombre }}</td>
+								<td>
+									<bal-tag [color]="coloresEstado[proyecto.estado]" [light]="true">{{
+										t('estados.' + proyecto.estado)
+									}}</bal-tag>
+								</td>
+								<td>{{ formatearPrima(proyecto.prima) }}</td>
+								<td>{{ formatearFecha(proyecto.fecha) }}</td>
+								<td class="is-narrow">
+									<div class="acciones-celda">
+										<bal-button color="link" size="small" (balClick)="ejecutarRecuperacionDirecta(proyecto)">{{
+											t('recuperar')
+										}}</bal-button>
+										<bal-button
+											bal-popup="recuperar-proyectos-acciones"
+											color="text"
+											size="small"
+											[a11yLabel]="t('acciones_proyecto', { numero: proyecto.numero })"
+											a11yHaspopup="dialog"
+											a11yControls="recuperar-proyectos-acciones"
+											(balClick)="seleccionarProyecto(proyecto)"
+										>
+											<bal-icon [svg]="iconoMenu" aria-hidden="true"></bal-icon>
+										</bal-button>
+									</div>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+
+			<bal-popup
+				#menuAcciones
+				id="recuperar-proyectos-acciones"
+				variant="popover"
+				placement="bottom-end"
+				class="menu-acciones"
+				[closable]="true"
+				[attr.aria-label]="t('acciones_proyecto', { numero: proyectoAcciones()?.numero ?? '' })"
+			>
+				<bal-list size="small">
+					<bal-list-item [clickable]="true" (balNavigate)="cerrarMenuAcciones()">
+						<bal-list-item-icon>
+							<bal-icon [svg]="iconoEliminar" size="small" aria-hidden="true"></bal-icon>
+						</bal-list-item-icon>
+						<bal-list-item-content>{{ t('eliminar') }}</bal-list-item-content>
+					</bal-list-item>
+					<bal-list-item [clickable]="true" (balNavigate)="cerrarMenuAcciones()">
+						<bal-list-item-icon>
+							<bal-icon [svg]="iconoDescargar" size="small" aria-hidden="true"></bal-icon>
+						</bal-list-item-icon>
+						<bal-list-item-content>{{ t('descargar') }}</bal-list-item-content>
+					</bal-list-item>
+				</bal-list>
+			</bal-popup>
+
+			@if (listado.totalPaginas() > 1) {
+				<bal-pagination
+					[pageRange]="3"
+					[totalPages]="listado.totalPaginas()"
+					[value]="listado.pagina()"
+					(balChange)="onCambiarPagina($event)"
+					align="center"
+					class="my-large"
+				></bal-pagination>
+			}
+		}
+	</section>
+
+	@if (isLoadingProject()) {
+		<div
+			class="fixed top-0 left-0 w-full h-full z-index-modal bg-white flex flex-direction-column flex-justify-content-center align-items-center gap-normal"
+			role="status"
+			aria-busy="true"
+			[attr.aria-label]="t('recuperando')"
+		>
+			<bal-spinner></bal-spinner>
+			<p>{{ t('recuperando') }}</p>
+		</div>
+	}
+</ng-container>

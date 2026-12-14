@@ -1,0 +1,96 @@
+<div class="flex flex-direction-column gap-normal w-full max-w-screen py-large"
+	*transloco="let t; prefix: 'features.simulacion'">
+
+	<bal-heading level="h2">{{ t('titulo') }}</bal-heading>
+
+	<!-- Buscar cliente -->
+	<lib-cliente-busqueda [isSearching]="store.isSearchingCliente()" [errorMsg]="store.errorMsg()"
+		(searchClient)="store.buscarCliente($event)"
+		[preInputValue]="store.stateCliente().tomador.numeroDocumento"></lib-cliente-busqueda>
+
+	@if (store.stateCliente().flujoBusqueda === FLUJO_BUSQUEDA.ENCONTRADO || store.stateCliente().flujoBusqueda ===
+	FLUJO_BUSQUEDA.MANUAL) {
+	<!-- Datos cliente -->
+	<lib-datos-cliente libScrollOnRender [state]="store.stateCliente().tomador" [nationalities]="nationalities"
+		(dataChange)="store.updateTomadorCliente($event)">
+	</lib-datos-cliente>
+
+	<!-- Búsqueda vehículo -->
+	<lib-busqueda-vehiculo [flowState]="store.stateVehiculo()" [matriculaEntrada]="store.matriculaEntrada()"
+		[matriculaValidationError]="store.matriculaValidationError()"
+		[isSearchingVehiculo]="store.isSearchingVehiculo()" [marcas]="store.vehiculoCatalogoStore.marcasCatalog()"
+		[modelos]="store.vehiculoCatalogoStore.modelosCatalog()"
+		[isLoadingMarcas]="store.vehiculoCatalogoStore.isLoadingMarcas()"
+		[isLoadingModelos]="store.vehiculoCatalogoStore.isLoadingModelos()" (tabChanged)="handleTabBusqueda($event)"
+		(manualMarcaSelected)="store.seleccionarMarcaManual($event)"
+		(manualModeloSelected)="store.seleccionarModeloManual($event)"
+		(matriculaChanged)="store.onMatriculaChanged($event)"
+		(searchTriggered)="store.buscarPorMatriculaOBastidor($event.tipo, $event.valor)">
+	</lib-busqueda-vehiculo>
+	}
+
+	@if (despliegaVersiones()) {
+	@defer (on immediate) {
+	<!-- Confirmar versión -->
+	<lib-confirmacion-version libScrollOnRender [flowState]="store.stateVehiculo()" [listaVersiones]="
+					store.stateVehiculo().tipoFlujo === 'MANUAL' 
+					? store.vehiculoCatalogoStore.versionesCatalog() 
+					: store.stateVehiculo().versionesDisponibles
+				" [cargandoVersiones]="store.vehiculoCatalogoStore.isLoadingVersiones()" [marcaYModelo]="this.store.marcaYModelo()"
+		[versionMasContratadaId]="store.vehiculoCatalogoStore.versionMasContratadaId()"
+		(versionConfirmada)="store.seleccionarVersionManual($event)"></lib-confirmacion-version>
+	} @loading (after 100ms) {
+	<div class="flex flex-justify-content-center p-large w-full">
+		<bal-spinner></bal-spinner>
+	</div>
+	}
+	}
+
+	@if (store.stateVehiculo().versionSeleccionada && store.isVersionConfirmada()) {
+	@defer (on immediate) {
+	<!-- Detalles vehículo -->
+	<lib-detalle-vehiculo libScrollOnRender [flowState]="store.stateVehiculo()!"
+		[cargandoCarrocerias]="store.vehiculoCatalogoStore.isLoadingCarrocerias()"
+		[tiposCarroceria]="store.vehiculoCatalogoStore.tiposCarroceriaCatalog()"
+		(detalleChanged)="store.updateDataVehiculo($event)" [tiposDeUso]=" [ { label: 'Personal o familiar' ,
+		value: 'PERSONAL' }, { label: 'Professional o comercial' , value: 'PROFESSIONAL' }, { label: 'Otros usos' ,
+		value: 'OTROS_USOS' } ]"
+		(cargarCarrozados)="store.vehiculoCatalogoStore.cargarTiposCarrozado($event.tipoVehiculo, $event.codigoActividad)">
+	</lib-detalle-vehiculo>
+
+	<!-- Accesorios -->
+	<lib-accesorios-adicionales [flowState]="store.stateVehiculo()!"
+		(accesoriosChanged)="store.updateDataVehiculo($event)">
+	</lib-accesorios-adicionales>
+
+	<!-- Intervinientes -->
+	<lib-intervinientes [state]="store.intervinientes()" [paises]="nationalities"
+		[tiposCarnet]="store.tiposCarnetDropdown()" [maxConductoresOcasionales]="store.maxConductores()"
+		(stateChange)="store.actualizarIntervinientes($event)" [precotizado]="true">
+	</lib-intervinientes>
+
+	@if(store.stateCliente().flujoBusqueda !== FLUJO_BUSQUEDA.ENCONTRADO){
+	<!-- Seguro anterior -->
+	<lib-seguro-anterior [state]="store.seguroAnterior()" [aniosAsegurado]="store.aniosAseguradoDropdown()"
+		[numeroSiniestros]="store.numeroSiniestrosDropdown()" (stateChange)="store.actualizarSeguroAnterior($event)"
+		[precotizado]="true">
+	</lib-seguro-anterior>
+	}
+
+	<!-- Confirmación de tratamiento de datos -->
+	<lib-alta [state]="store.alta()" (stateChange)="store.actualizarAlta($event)" [precotizado]="true"></lib-alta>
+
+	<!-- Ver simulación primas -->
+	<div class="flex justify-content-end">
+		<bal-button (balClick)="verSimulacion()" [disabled]="!store.isComplete()">
+			{{ t('boton_ver_simulacion')}}
+		</bal-button>
+	</div>
+
+	} @loading (after 100ms) {
+	<div class="flex flex-justify-content-center p-large w-full">
+		<bal-spinner></bal-spinner>
+	</div>
+	}
+	}
+</div>

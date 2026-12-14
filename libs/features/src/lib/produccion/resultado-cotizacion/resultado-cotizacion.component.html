@@ -1,0 +1,22 @@
+<div *transloco="let t; prefix: 'features.produccion.confirmacion'" class="confirmation-layout">
+	<bal-notification color="success" light>
+		<div class="confirmation-content">
+			<bal-heading level="h3">{{ titulo() }}</bal-heading>
+			<div>
+				<p class="confirmation-label">{{ t('numero_label') }}</p>
+				<p class="confirmation-number">{{ numeroCotizacion() }}</p>
+			</div>
+		</div>
+	</bal-notification>
+
+	<div class="confirmation-actions">
+		<bal-button color="secondary" (click)="nuevoPresupuesto.emit()">
+			{{ t('nuevo_presupuesto') }}
+		</bal-button>
+		@if (mostrarListado()) {
+			<bal-button color="primary" (click)="irListado.emit()">
+				{{ t('ir_listado') }}
+			</bal-button>
+		}
+	</div>
+</div>

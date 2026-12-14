@@ -1,0 +1,8 @@
+:host ::ng-deep .coverage-checkbox .bal-checkbox__label {
+    width: 100%;
+}
+
+:host ::ng-deep .coverage-checkbox .bal-checkbox__label__text {
+    flex: 1;
+    min-width: 0;
+}

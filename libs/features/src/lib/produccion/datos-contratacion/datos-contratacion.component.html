@@ -1,0 +1,74 @@
+<div class="flex flex-direction-column w-full" *transloco="let t; prefix: 'features.produccion.datos_contratacion'">
+	<p class="text-normal text-blue mb-normal">{{ t('subtitulo') }}</p>
+
+	<!-- Datos que afectan a la prima: solo se muestran si el dato no está ya informado -->
+	@if (store.mostrarVerificacionVehiculo()) {
+		<lib-verificacion-vehiculo
+			[verificacion]="state().verificacionVehiculo"
+			[matricula]="matricula()"
+			(matriculaEditada)="onMatriculaEditada()"
+			(confirmar)="store.confirmarMatricula($event)"
+		/>
+	}
+
+	@if (store.mostrarVerificacionSeguro()) {
+		<lib-verificacion-seguro
+			[verificacion]="state().verificacionSeguro"
+			[aseguradoraId]="seguroAnterior().aseguradoraId"
+			[digitosPoliza]="seguroAnterior().digitosPoliza"
+			[aseguradoras]="aseguradoras()"
+			(seguroEditado)="onSeguroEditado()"
+			(confirmar)="onConfirmarSeguro($event)"
+		/>
+	}
+
+	<!-- Datos que no afectan a la prima -->
+	<lib-card-accordion [title]="t('tomador.titulo')" [icon]="tomadorIcon" [isActive]="true">
+		<div class="p-normal">
+			<lib-tomador-contratacion
+				[tomador]="tomador()"
+				[tratamientos]="tratamientos"
+				[idiomas]="idiomas"
+				(tomadorChange)="onTomadorChange($event)"
+			/>
+		</div>
+	</lib-card-accordion>
+
+	@if (intervinientes().length > 0) {
+		<lib-card-accordion [title]="t('intervinientes.titulo')" [icon]="intervinientesIcon" [isActive]="true">
+			<div class="p-normal">
+				@for (interviniente of intervinientes(); track interviniente.clave) {
+					<lib-interviniente-contratacion
+						[interviniente]="interviniente"
+						[tratamientos]="tratamientos"
+						(intervinienteChange)="onIntervinienteChange(interviniente.slot, $event)"
+					/>
+				}
+			</div>
+		</lib-card-accordion>
+	}
+
+	<lib-card-accordion [title]="t('beneficiarios.titulo')" [icon]="beneficiariosIcon" [isActive]="true">
+		<div class="p-normal">
+			<lib-beneficiarios-contratacion
+				[beneficiarios]="state().beneficiarios"
+				[nacionalidades]="nacionalidades()"
+				(beneficiariosChange)="onBeneficiariosChange($event)"
+			/>
+		</div>
+	</lib-card-accordion>
+
+	<!-- Control de flujo -->
+	<div class="flex flex-direction-row justify-content-space-between align-items-center gap-small mt-large">
+		<bal-button color="secondary" (balClick)="onPasoAnterior()">{{ t('footer.paso_anterior') }}</bal-button>
+		<div class="flex align-items-center gap-small">
+			<bal-button color="secondary" (balClick)="onGuardarProyecto()">{{ t('footer.guardar_proyecto') }}</bal-button>
+			<bal-button
+				color="primary"
+				[disabled]="!store.isComplete() || store.isVerificando()"
+				(balClick)="onRevisarYContratar()"
+				>{{ t('footer.revisar_y_contratar') }}</bal-button
+			>
+		</div>
+	</div>
+</div>

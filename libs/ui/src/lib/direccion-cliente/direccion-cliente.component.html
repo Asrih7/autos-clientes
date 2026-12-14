@@ -1,0 +1,77 @@
+<ng-container *transloco="let t; prefix: translationPrefix()">
+	@if (titulo(); as tituloBloque) {
+		@switch (tituloNivel()) {
+			@case ('h3') {
+				<bal-heading level="h3">{{ tituloBloque }}</bal-heading>
+			}
+			@case ('h4') {
+				<bal-heading level="h4">{{ tituloBloque }}</bal-heading>
+			}
+			@default {
+				<bal-heading level="h4" visual-level="h5">{{ tituloBloque }}</bal-heading>
+			}
+		}
+	}
+
+	<div class="grid is-multiline m-none">
+		<bal-field class="col {{ busquedaColumnClass() ?? columnClass() }} p-x-small m-none">
+			<bal-field-label>{{ t('direccion_cliente.label_busqueda_google') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input
+					#autocompleteInput
+					type="text"
+					autocomplete="on"
+					[placeholder]="t('direccion_cliente.placeholder_busqueda_google')"
+					[value]="direccion().busquedaGoogle || direccion().nombreVia"
+					(balInput)="onInput($event)"
+				>
+				</bal-input>
+			</bal-field-control>
+		</bal-field>
+
+		<bal-field class="col {{ columnClass() }} p-x-small m-none">
+			<bal-field-label>{{ t('direccion_cliente.label_otros') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input
+					type="text"
+					[placeholder]="t('direccion_cliente.placeholder_otros')"
+					[value]="direccion().otros || ''"
+					(balInput)="direccionChange.emit({ otros: $event.detail ?? '' })"
+				></bal-input>
+			</bal-field-control>
+		</bal-field>
+
+		<bal-field class="col {{ columnClass() }} p-x-small m-none">
+			<bal-field-label>{{ t('direccion_cliente.label_codigo_postal') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input
+					[disabled]="bloqueado().codigoPostal"
+					[value]="direccion().codigoPostal"
+					(balInput)="direccionChange.emit({ codigoPostal: $event.detail })"
+				></bal-input>
+			</bal-field-control>
+		</bal-field>
+
+		<bal-field class="col {{ columnClass() }} p-x-small m-none">
+			<bal-field-label>{{ t('direccion_cliente.label_localidad') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input
+					[disabled]="bloqueado().localidad"
+					[value]="direccion().localidad"
+					(balInput)="direccionChange.emit({ localidad: $event.detail })"
+				></bal-input>
+			</bal-field-control>
+		</bal-field>
+
+		<bal-field class="col {{ columnClass() }} p-x-small m-none">
+			<bal-field-label>{{ t('direccion_cliente.label_provincia') }}</bal-field-label>
+			<bal-field-control>
+				<bal-input
+					[disabled]="bloqueado().provincia"
+					[value]="direccion().provincia"
+					(balInput)="direccionChange.emit({ provincia: $event.detail })"
+				></bal-input>
+			</bal-field-control>
+		</bal-field>
+	</div>
+</ng-container>

@@ -1,0 +1,228 @@
+<bal-card
+	flat
+	color="grey-light"
+	class="w-full px-large"
+	*transloco="let t; prefix: 'features.vehiculos.sections.confirmacion_version'"
+>
+	<div class="mb-normal">
+		<bal-heading level="h3" class="mb-normal">
+			{{ t('titulo_seccion') }}
+		</bal-heading>
+	</div>
+
+	<div class="grid mb-small flex flex-wrap align-items-end">
+		<div class="col mobile:is-full tablet:is-6 desktop:is-6">
+			<p class="text-body-small text-light mb-none font-weight-bold">
+				{{ t('label_marca_modelo') }}
+			</p>
+			<p class="text-body-normal mt-none font-weight-bold color-blue-dark">
+				{{ marcaYModelo() }}
+			</p>
+		</div>
+		<div class="col mobile:is-full tablet:is-6 desktop:is-6 flex justify-content-end">
+			<bal-field class="w-full tablet:max-w-300">
+				<bal-field-control class="p-none">
+					<bal-input
+						[value]="filtroGlobal()"
+						[disabled]="cargandoVersiones()"
+						(balInput)="onSearchInput($event)"
+						[placeholder]="t('placeholder_buscar_version')"
+						icon="search"
+						clickable="true"
+					>
+					</bal-input>
+				</bal-field-control>
+			</bal-field>
+		</div>
+	</div>
+
+	<div class="w-full mb-normal">
+		<div class="grid flex flex-wrap mobile:gap-none align-items-center">
+			<div class="col p-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroAnio()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('anio', $event)"
+					[placeholder]="t('filtros.anio_fabricacion')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todos')">{{
+						t('filtros.opcion_todos')
+					}}</bal-select-option>
+					@for (opt of opcionesAnio(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+
+			<div class="col p-x-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroPuertas()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('numeroPuertas', $event)"
+					[placeholder]="t('filtros.puertas')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todas')">{{
+						t('filtros.opcion_todas')
+					}}</bal-select-option>
+					@for (opt of opcionesPuertas(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+
+			<div class="col p-x-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroCombustible()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('combustible', $event)"
+					[placeholder]="t('filtros.gasolina')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todos')">{{
+						t('filtros.opcion_todos')
+					}}</bal-select-option>
+					@for (opt of opcionesCombustible(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+
+			<div class="col p-x-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroVersionTipo()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('versionTipo', $event)"
+					[placeholder]="t('filtros.version')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todas')">{{
+						t('filtros.opcion_todas')
+					}}</bal-select-option>
+					@for (opt of opcionesVersionTipo(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+
+			<div class="col p-x-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroCilindrada()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('cilindradaCc', $event)"
+					[placeholder]="t('filtros.cilindradas')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todas')">{{
+						t('filtros.opcion_todas')
+					}}</bal-select-option>
+					@for (opt of opcionesCilindrada(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+
+			<div class="col p-x-small mobile:is-half tablet:is-2 desktop:is-2">
+				<bal-select
+					[value]="filtroPotencia()"
+					[disabled]="cargandoVersiones()"
+					(balChange)="onFiltroChanged('potenciaCv', $event)"
+					[placeholder]="t('filtros.potencia')"
+				>
+					<bal-select-option value="RESET_CLEAR" [label]="t('filtros.opcion_todas')">{{
+						t('filtros.opcion_todas')
+					}}</bal-select-option>
+					@for (opt of opcionesPotencia(); track opt.value) {
+						<bal-select-option [value]="opt.value" [label]="opt.label">
+							{{ opt.label }}
+						</bal-select-option>
+					}
+				</bal-select>
+			</div>
+		</div>
+	</div>
+
+	<div class="w-full mb-normal">
+		@if (cargandoVersiones()) {
+			<div class="py-large text-center text-light flex flex-direction-column align-items-center">
+				<bal-spinner class="mb-small"></bal-spinner>
+			</div>
+		} @else {
+			<bal-radio-group
+				interface="tile"
+				[value]="versionSeleccionadaId()"
+				(balChange)="onTileSelected($event)"
+				class="gap-none"
+			>
+				@for (version of versionesPaginadas(); track version.id) {
+					<bal-radio
+						interface="tile"
+						[value]="version.id"
+						[class.bg-purple-2]="versionSeleccionadaId() === version.id"
+						class="w-full block bg-purple-1 versiones-paginadas"
+					>
+						<bal-stack>
+							<bal-content>
+								<div class="flex justify-content-space-between align-items-center w-full">
+									<div class="flex flex-direction-column text-align-left align-items-start">
+										<span class="text-body font-weight-bold color-blue-dark">
+											{{ version.nombre }}
+										</span>
+										<span class="text-body-small text-light mt-x-small">
+											{{ version.combustible }} &nbsp;&bull;&nbsp; {{ version.cilindradaCc }} cc &nbsp;&bull;&nbsp;
+											{{ version.potenciaCv }} &nbsp;&bull;&nbsp; {{ version.numeroPuertas }} numeroPuertas
+											&nbsp;&bull;&nbsp;
+											{{ version.anioLanzamiento }}
+										</span>
+									</div>
+
+									@if (versionSeleccionadaId() === version.id) {
+										<div class="flex flex-align-items-center pr-normal">
+											<bal-icon name="check" color="primary"></bal-icon>
+										</div>
+									}
+								</div>
+							</bal-content>
+						</bal-stack>
+					</bal-radio>
+				} @empty {
+					<div class="py-normal text-center text-light flex flex-direction-column align-items-center">
+						<bal-icon name="info-circle" size="large" class="mb-small"></bal-icon>
+					</div>
+				}
+			</bal-radio-group>
+		}
+	</div>
+
+	@if (totalPages() > 1) {
+		<bal-pagination
+			[pageRange]="3"
+			[totalPages]="totalPages()"
+			[value]="currentPage()"
+			(balChange)="onPageChange($event)"
+			size="small"
+			align="center"
+			class="mt-normal mb-normal"
+		></bal-pagination>
+	}
+
+	<div class="flex flex-wrap gap-normal align-items-center justify-content-start mt-normal w-full">
+		<bal-button
+			color="primary"
+			[disabled]="botonDeshabilitado()"
+			[loading]="cargandoVersiones()"
+			[expanded]="this.breakpoints.mobile()"
+			(click)="confirmarVersion()"
+		>
+			{{ t('botones.confirmar_version') }}
+		</bal-button>
+
+		<bal-button [expanded]="this.breakpoints.mobile()" color="link">{{ t('botones.no_encuentro_version') }}</bal-button>
+	</div>
+</bal-card>

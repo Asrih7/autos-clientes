@@ -1,0 +1,72 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.datos_contratacion.beneficiarios'">
+	@for (bloque of bloques; track bloque) {
+		@if (bloque === 'danios' || !beneficiarios().mismoBeneficiario) {
+			@let persona = beneficiarios()[bloque];
+			<section class="w-full flex flex-direction-column py-normal">
+				<bal-heading level="h4" visual-level="h5" class="text-blue">
+					{{ bloque === 'danios' ? t('danios_titulo') : t('garantia_titulo') }}
+				</bal-heading>
+
+				<div class="grid is-multiline m-none">
+					<bal-field class="col mobile:is-12 p-x-small m-none">
+						<bal-field-label>{{ t('nombre') }}</bal-field-label>
+						<bal-field-control>
+							<bal-input [value]="persona.nombre" (balInput)="onCampo(bloque, 'nombre', $event)"></bal-input>
+						</bal-field-control>
+					</bal-field>
+
+					<bal-field class="col mobile:is-12 p-x-small m-none">
+						<bal-field-label>{{ t('primer_apellido') }}</bal-field-label>
+						<bal-field-control>
+							<bal-input
+								[value]="persona.primerApellido"
+								(balInput)="onCampo(bloque, 'primerApellido', $event)"
+							></bal-input>
+						</bal-field-control>
+					</bal-field>
+
+					<bal-field class="col mobile:is-12 p-x-small m-none">
+						<bal-field-label>{{ t('segundo_apellido') }}</bal-field-label>
+						<bal-field-control>
+							<bal-input
+								[value]="persona.segundoApellido"
+								(balInput)="onCampo(bloque, 'segundoApellido', $event)"
+							></bal-input>
+						</bal-field-control>
+					</bal-field>
+
+					<bal-field class="col mobile:is-12 p-x-small m-none">
+						<bal-field-label>{{ t('dni') }}</bal-field-label>
+						<bal-field-control>
+							<bal-input [value]="persona.dni" (balInput)="onCampo(bloque, 'dni', $event)"></bal-input>
+						</bal-field-control>
+						@if (dniInvalido(persona)) {
+							<bal-field-message color="danger">{{ t('dni_invalido') }}</bal-field-message>
+						}
+					</bal-field>
+
+					<bal-field class="col mobile:is-12 p-x-small m-none">
+						<bal-field-label>{{ t('nacionalidad') }}</bal-field-label>
+						<bal-field-control>
+							<bal-select
+								typeahead="true"
+								[value]="persona.nacionalidad ?? ''"
+								(balChange)="onCampo(bloque, 'nacionalidad', $event)"
+							>
+								@for (nacionalidad of nacionalidades(); track nacionalidad.value) {
+									<bal-select-option [value]="nacionalidad.value" [label]="nacionalidad.label">{{
+										nacionalidad.label
+									}}</bal-select-option>
+								}
+							</bal-select>
+						</bal-field-control>
+					</bal-field>
+				</div>
+			</section>
+		}
+	}
+
+	<bal-checkbox [checked]="beneficiarios().mismoBeneficiario" (balChange)="onMismoBeneficiario($event)">
+		{{ t('mismo_beneficiario') }}
+	</bal-checkbox>
+</ng-container>

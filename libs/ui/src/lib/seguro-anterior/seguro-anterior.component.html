@@ -1,0 +1,124 @@
+<bal-card flat color="grey-light" class="px-large mb-large"
+    *transloco="let t; prefix: 'features.conductores.sections.seguro_anterior'">
+
+    <!-- Seguro actual -->
+    <section class="w-full flex flex-direction-column pb-large">
+        <bal-heading level="h3" visual-level="h4" class="text-blue mb-normal">
+            {{ t('titulo_seccion') }}
+        </bal-heading>
+
+        <bal-heading level="h4" visual-level="h5" class="text-blue">
+            {{ t('subtitulo_seccion') }}
+        </bal-heading>
+
+        <p class="text-blue text-normal mb-small">
+            {{ t('descripcion_seccion') }}
+        </p>
+
+        <!-- Opciones -->
+        <bal-button-group position="left" class="w-max flex mobile:flex-direction-column">
+            <!-- Seguro vigente -->
+            <bal-button class="w-20rem border-width-normal radius-normal" (balClick)="onClick(true)"
+                [class.bg-info-1]="state().seguroAnterior === true" color="secondary"
+                [class.border-primary]="state().seguroAnterior === true" expanded>
+                {{ t('boton.seguro_vigente') }}
+            </bal-button>
+            <!-- Sin seguro -->
+            <bal-button class="w-20rem border-width-normal radius-normal" (balClick)="onClick(false)"
+                [class.bg-info-1]="state().seguroAnterior === false" color="secondary"
+                [class.border-primary]="state().seguroAnterior === false" expanded>
+                {{ t('boton.sin_seguro') }}
+            </bal-button>
+        </bal-button-group>
+    </section>
+</bal-card>
+
+@if(state().seguroAnterior === true) {
+<bal-card flat color="grey-light" class="px-large mb-large"
+    *transloco="let t; prefix: 'features.conductores.sections.seguro_anterior'">
+
+    <!-- Información del seguro actual -->
+    <section class="w-full flex flex-direction-column pb-large">
+        <bal-heading level="h3" visual-level="h4" class="text-blue mb-normal">
+            {{ t('titulo_seguro_actual') }}
+        </bal-heading>
+
+        @if(!precotizado()) {
+        <div class="grid">
+            <!-- Compañía aseguradora -->
+            <div class="col is-6 mobile:is-12">
+                <bal-field>
+                    <bal-field-label>{{ t('form.aseguradora') }}</bal-field-label>
+                    <bal-field-control>
+                        <bal-select [value]="state().aseguradoraId" [placeholder]="t('form.aseguradora_placeholder')"
+                            (balChange)="onSelectChange($event, 'aseguradoraId')" typeahead="true">
+                            @for (aseguradora of aseguradoras(); track aseguradora.value) {
+                            <bal-select-option [value]="aseguradora.value" [label]="aseguradora.label">
+                                {{ aseguradora.label }}
+                            </bal-select-option>
+                            }
+                        </bal-select>
+                    </bal-field-control>
+                </bal-field>
+            </div>
+
+            <!-- Últimos dígitos póliza actual -->
+            <div class="col is-6 mobile:is-12">
+                <bal-field>
+                    <bal-field-label>{{ t('form.poliza') }}</bal-field-label>
+                    <bal-field-control>
+                        <bal-input [value]="state().digitosPoliza" [placeholder]="t('form.poliza_placeholder')"
+                            maxLength="5" allowed-key-press="[0-9]" (balInput)="onInputChange($event)">
+                        </bal-input>
+                    </bal-field-control>
+                    @if (!polizaValida()) {
+                    <bal-field-message color="hint">
+                        {{ t('form.poliza_message') }}
+                    </bal-field-message>
+                    }
+                </bal-field>
+            </div>
+        </div>
+        }
+
+        @if (!polizaValida()) {
+        <div class="grid">
+            <!-- Siniestros -->
+            <div class="col is-6 mobile:is-12">
+                <bal-field>
+                    <bal-field-label>{{ t('form.siniestros') }}</bal-field-label>
+                    <bal-field-control>
+                        <bal-select [value]="state().siniestros" [placeholder]="t('form.siniestros_placeholder')"
+                            (balChange)="onSelectChange($event, 'siniestros')">
+                            @for (siniestros of numeroSiniestros(); track siniestros.value) {
+                            <bal-select-option [value]="siniestros.value" [label]="siniestros.label">
+                                {{ siniestros.label }}
+                            </bal-select-option>
+                            }
+                        </bal-select>
+                    </bal-field-control>
+                </bal-field>
+            </div>
+
+            <!-- Años asegurado -->
+            <div class="col is-6 mobile:is-12">
+                <bal-field>
+                    <bal-field-label>{{ t('form.anios_asegurado') }}</bal-field-label>
+                    <bal-field-control>
+                        <bal-select [value]="state().aniosAsegurado"
+                            [placeholder]="t('form.anios_asegurado_placeholder')"
+                            (balChange)="onSelectChange($event, 'aniosAsegurado')">
+                            @for (anios of aniosAsegurado(); track anios.value) {
+                            <bal-select-option [value]="anios.value" [label]="anios.label">
+                                {{ anios.label }}
+                            </bal-select-option>
+                            }
+                        </bal-select>
+                    </bal-field-control>
+                </bal-field>
+            </div>
+        </div>
+        }
+    </section>
+</bal-card>
+}

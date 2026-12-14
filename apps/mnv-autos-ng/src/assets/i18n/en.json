@@ -1,0 +1,251 @@
+{
+	"auth": {
+		"sesion": {
+			"titulo": "Unauthorized user",
+			"descripcion": "You are not authorized to access the application."
+		}
+	},
+	"features": {
+		"conductores": {
+			"sections": {
+				"intervinientes": {
+					"titulo_tomador_propietario_conductor": "Policyholder, owner and main driver",
+					"titulo_tomador_propietario": "Policyholder and owner",
+					"titulo_tomador_conductor": "Policyholder and main driver",
+					"titulo_tomador": "Policyholder"
+				}
+			}
+		},
+		"produccion": {
+			"confirmacion": {
+				"seguro_contratado": {
+					"titulo": "Insurance contracted",
+					"numero_label": "Policy number",
+					"cliente_label": "Customer",
+					"segmentacion_label": "Segment",
+					"estado_label": "Policy status",
+					"inicio_label": "Coverage start",
+					"fin_label": "Coverage end",
+					"prima_label": "Annual premium",
+					"anio": "year",
+					"descargar": "Download policy",
+					"no_disponible": "The policy download is not available yet.",
+					"fallo": "The policy could not be downloaded. Please try again.",
+					"recibir_domicilio": "Receive the policy documents at home",
+					"domicilio_pendiente": "This was your earlier choice. Delivery has not yet been confirmed.",
+					"pendiente_titulo": "Confirmation pending",
+					"pendiente_descripcion": "The payment has been processed. We are waiting for the final policy details.",
+					"inicio": "Home"
+				},
+				"proyecto_guardado": {
+					"titulo": "Quote saved",
+					"numero_label": "Project number",
+					"cliente_label": "Client",
+					"fecha_guardado_label": "Date saved",
+					"descargar_presupuesto": "Download quote",
+					"inicio": "Home",
+					"ir_proyectos": "Go to projects",
+					"modal": {
+						"titulo": "Download quote",
+						"descripcion": "Select the information to export to the PDF.",
+						"seleccionar_todo": "Select all",
+						"condiciones_particulares": "Specific conditions",
+						"condiciones_generales": "General conditions",
+						"seleccion_requerida": "Select at least one option to continue",
+						"no_disponible": "Quote download is not available yet.",
+						"cancelar": "Cancel",
+						"descargar": "Download"
+					}
+				}
+			}
+		}
+	},
+	"recuperar_proyectos": {
+		"titulo": "Recover projects",
+		"buscar": "Search projects",
+		"buscar_placeholder": "Search",
+		"sin_resultados": "No projects found.",
+		"recuperando": "Recovering project…",
+		"recuperar": "Recover",
+		"acciones_proyecto": "Actions for project {{numero}}",
+		"eliminar": "Delete",
+		"descargar": "Download",
+		"columnas": {
+			"numero": "Project no.",
+			"producto": "Product",
+			"documento": "NIF/NIE/CIF",
+			"nombre": "Project name",
+			"estado": "Status",
+			"prima": "Premium",
+			"fecha": "Date",
+			"acciones": "Actions"
+		},
+		"productos": {
+			"auto": "Car",
+			"moto": "Motorbike"
+		},
+		"estados": {
+			"simulacion": "Simulation",
+			"incompleto": "Incomplete",
+			"guardado": "Saved",
+			"completo": "Complete",
+			"derogacion_solicitada": "Exception requested",
+			"derogacion_aceptada": "Exception accepted",
+			"derogacion_rechazada": "Exception rejected"
+		}
+	},
+	"features": {
+		"produccion": {
+			"paso": {
+				"resumen": "Summary"
+			},
+			"datos_contratacion": {
+				"titulo": "Contracting details",
+				"subtitulo": "Before issuing the policy, some relevant details still need to be completed.",
+				"vehiculo": {
+					"titulo": "Vehicle",
+					"matricula": "License plate",
+					"matricula_placeholder": "Enter the license plate number",
+					"ayuda": "We will check that the license plate matches the vehicle provided. If it does not match, the premium may change.",
+					"confirmar": "Confirm",
+					"coincide": "The license plate matches the previous data (make, model and first registration date).",
+					"no_coincide": "The license plate does not match the previous data ({{campos}}). Please go back to the vehicles step and complete the data there.",
+					"error_generico": "The license plate could not be checked. Please try again.",
+					"campos": {
+						"marca": "make",
+						"modelo": "model",
+						"fechaPrimeraMatriculacion": "first registration date"
+					}
+				},
+				"seguro": {
+					"titulo": "Current insurance information",
+					"compania": "Current insurance company",
+					"compania_placeholder": "Select an option",
+					"digitos_poliza": "Last 5 digits of the current policy",
+					"digitos_placeholder": "E.g. 12345",
+					"ayuda": "With this data we will check the customer's bonus. If it does not match the declared one, the premium may change.",
+					"confirmar": "Confirm",
+					"coincide": "The insurance matches the previous data (number of claims and years with the company).",
+					"no_coincide": "The insurance does not match the previous data ({{campos}}). Please go back to the drivers step and complete the data there.",
+					"error_generico": "The current insurance could not be checked. Please try again.",
+					"campos": {
+						"numeroSiniestros": "number of claims",
+						"aniosCompania": "years with the company"
+					}
+				},
+				"tomador": {
+					"titulo": "Policyholder",
+					"razon_social": "Company name",
+					"tratamiento": "Title",
+					"tratamiento_placeholder": "Select",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"comunicaciones": {
+						"titulo": "Communications",
+						"email": "Email",
+						"email_placeholder": "E.g. name@email.com",
+						"email_invalido": "Enter a valid email address.",
+						"telefono": "Phone",
+						"telefono_pais": "Prefix",
+						"telefono_placeholder": "E.g. 600 123 456",
+						"telefono_invalido": "Enter a valid phone number.",
+						"idioma": "Documentation language",
+						"idioma_placeholder": "Select a language"
+					}
+				},
+				"intervinientes": {
+					"titulo": "Other parties",
+					"roles": {
+						"PROPIETARIO": "Owner",
+						"CONDUCTOR_HABITUAL": "Main driver",
+						"CONDUCTOR_OCASIONAL": "Occasional driver"
+					},
+					"roles_min": {
+						"PROPIETARIO": "owner",
+						"CONDUCTOR_HABITUAL": "main driver",
+						"CONDUCTOR_OCASIONAL": "occasional driver"
+					},
+					"tratamiento": "Title",
+					"tratamiento_placeholder": "Select",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"telefono": "Phone",
+					"misma_direccion": "Same address as the policyholder",
+					"direccion": {
+						"titulo": "{{rol}}'s address"
+					},
+					"direccion_cliente": {
+						"label_busqueda_google": "Address",
+						"placeholder_busqueda_google": "Start typing the address...",
+						"label_codigo_postal": "Postal code",
+						"label_provincia": "Province",
+						"label_localidad": "City",
+						"label_otros": "Rest of address (Floor, door,...)",
+						"placeholder_otros": "Entrance, floor, door..."
+					}
+				},
+				"beneficiarios": {
+					"titulo": "Beneficiaries",
+					"danios_titulo": "Damages beneficiary",
+					"garantia_titulo": "Guarantee beneficiary",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"dni": "ID number",
+					"dni_invalido": "Enter a valid ID number.",
+					"nacionalidad": "Nationality",
+					"mismo_beneficiario": "The damages and guarantee beneficiary is the same person"
+				},
+				"footer": {
+					"guardar_proyecto": "Save project",
+					"paso_anterior": "Previous step",
+					"revisar_y_contratar": "Review and contract"
+				}
+			},
+			"resumen": {
+				"bloques": {
+					"beneficiarios": {
+						"titulo": "Beneficiaries",
+						"danios": "Damages beneficiary",
+						"garantia": "Guarantee beneficiary",
+						"nombre": "Name:",
+						"documento": "ID number:",
+						"nacionalidad": "Nationality:",
+						"mismo": "The damages and guarantee beneficiary is the same person."
+					}
+				},
+				"detalles": {
+					"intervinientes": {
+						"titulo": "Parties",
+						"editar_intervinientes": "Edit parties",
+						"editar_contacto": "Edit contact details",
+						"roles": {
+							"tomador": "Policyholder",
+							"propietario": "Owner",
+							"habitual": "Main driver",
+							"ocasional": "Occasional driver"
+						},
+						"campos": {
+							"nombre": "Full name:",
+							"documento": "ID number:",
+							"nacimiento": "Date of birth:",
+							"carnet": "Licence type:",
+							"obtencion": "Licence issue date:",
+							"tratamiento": "Title:",
+							"telefono": "Phone:",
+							"email": "Email:",
+							"idioma": "Documentation language:",
+								"direccion": "Address:",
+								"codigo_postal": "Postal code:",
+								"localidad": "Town:",
+								"provincia": "Province:",
+								"misma_direccion": "Same address as the policyholder"
+						}
+					}
+				}
+			}
+		}
+	}
+}

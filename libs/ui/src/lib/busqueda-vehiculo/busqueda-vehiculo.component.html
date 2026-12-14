@@ -1,0 +1,148 @@
+<bal-card
+	flat
+	color="grey-light"
+	class="w-full px-large"
+	*transloco="let t; prefix: 'features.vehiculos.sections.busqueda_vehiculo'"
+>
+	<bal-heading level="h3" class="mb-normal">
+		{{ t('titulo_seccion') }}
+	</bal-heading>
+
+	<bal-tabs class="mb-normal" [value]="pestanaActiva()" (balChange)="onTabChange($event.detail)">
+		<bal-tab-item value="MATRICULA" [label]="t('pestana_matricula')"></bal-tab-item>
+		<bal-tab-item value="MANUAL" [label]="t('pestana_manual')"></bal-tab-item>
+		<bal-tab-item value="BASTIDOR" [label]="t('pestana_bastidor')"></bal-tab-item>
+		<bal-divider></bal-divider>
+	</bal-tabs>
+
+	<div>
+		@if (pestanaActiva() === 'MATRICULA') {
+			<div class="flex flex-direction-column tablet:flex-direction-row align-items-center gap-normal">
+				<bal-field class="flex-grow-1 w-6" [invalid]="matriculaErrorVisible()">
+					<bal-field-label>{{ t('pestana_matricula') }}</bal-field-label>
+					<bal-field-control>
+						<bal-input
+							type="text"
+							[placeholder]="t('placeholder_input_matricula')"
+							[value]="matriculaEntrada()"
+							[invalid]="matriculaErrorVisible()"
+							(balInput)="onMatriculaInput($event)"
+							(balKeyPress)="onMatriculaKeyPress($event, txtMatricula.value)"
+							#txtMatricula
+						></bal-input>
+					</bal-field-control>
+
+					@if (matriculaErrorVisible()) {
+						<bal-field-message invalid="true">
+							{{ t(matriculaValidationError() || 'matricula_invalid_message') }}
+						</bal-field-message>
+					}
+				</bal-field>
+
+				<bal-button
+					color="primary"
+					class="w-full tablet:w-auto"
+					[disabled]="matriculaLength() === 0 || isSearchingVehiculo()"
+					(click)="ejecutarBusquedaMatricula(txtMatricula.value)"
+					[loading]="isSearchingVehiculo()"
+				>
+					{{ t('titulo_seccion') }}
+				</bal-button>
+			</div>
+		}
+
+		@if (pestanaActiva() === 'MANUAL') {
+			<div class="grid">
+				<div class="col mobile:is-12 tablet:is-6 desktop:is-4">
+					<bal-field>
+						<bal-field-label>{{ t('label_marca_vehiculo') }}</bal-field-label>
+						<bal-field-control>
+							@if (marcas().length > 0) {
+								<bal-select
+									[value]="flowState()?.marcaSeleccionada?.id || ''"
+									[loading]="isLoadingMarcas()"
+									[disabled]="isLoadingMarcas()"
+									(balChange)="onMarcaChange($event)"
+									[placeholder]="isLoadingMarcas() ? t('placeholder_cargando_marcas') : t('placeholder_select_marcas')"
+									typeahead="true"
+								>
+									@for (marcaItem of marcas(); track marcaItem.id) {
+										<bal-select-option [value]="marcaItem.id" [label]="marcaItem.nombre">
+											{{ marcaItem.nombre }}
+										</bal-select-option>
+									}
+								</bal-select>
+							}
+						</bal-field-control>
+					</bal-field>
+				</div>
+
+				<div class="col mobile:is-12 tablet:is-6 desktop:is-4">
+					<bal-field>
+						<bal-field-label>{{ t('label_modelo_vehiculo') }}</bal-field-label>
+						<bal-field-control>
+							<bal-select
+								[value]="flowState()?.modeloSeleccionado?.id || ''"
+								[loading]="isLoadingModelos()"
+								[disabled]="isLoadingModelos() || !flowState()?.marcaSeleccionada?.id"
+								(balChange)="onModeloChange($event)"
+								[placeholder]="isLoadingModelos() ? t('placeholder_cargando_modelos') : t('placeholder_select_modelos')"
+								typeahead="true"
+							>
+								@for (modeloItem of modelos(); track modeloItem.id) {
+									<bal-select-option [value]="modeloItem.id" [label]="modeloItem.nombre">
+										{{ modeloItem.nombre }}
+									</bal-select-option>
+								}
+							</bal-select>
+						</bal-field-control>
+					</bal-field>
+				</div>
+
+				@if (mostrarNoEncuentroMarcaModelo()) {
+					<div class="col mobile:is-12 tablet:is-12 desktop:is-4 flex align-items-end justify-content-end">
+						<bal-field>
+							<bal-field-control>
+								<bal-button color="link">{{ t('no_encuentro_marca_modelo') }}</bal-button>
+							</bal-field-control>
+						</bal-field>
+					</div>
+				}
+			</div>
+		}
+
+		@if (pestanaActiva() === 'BASTIDOR') {
+			<div class="flex flex-direction-column tablet:flex-direction-row align-items-center gap-normal">
+				<bal-field class="flex-grow-1 w-6" [invalid]="bastidorErrorVisible()">
+					<bal-field-label>{{ t('pestana_bastidor') || 'Número de bastidor (VIN)' }}</bal-field-label>
+					<bal-field-control>
+						<bal-input
+							type="text"
+							[placeholder]="t('placeholder_input_bastidor') || 'Introduce los 17 caracteres...'"
+							[value]="flowState()?.bastidor || ''"
+							[invalid]="bastidorErrorVisible()"
+							(balInput)="onBastidorInput($event)"
+							(balKeyPress)="onBastidorKeyPress($event, txtBastidor.value)"
+							#txtBastidor
+						></bal-input>
+					</bal-field-control>
+
+					@if (bastidorErrorVisible()) {
+						<bal-field-message invalid="true">
+							{{ t('bastidor_invalid_message') }}
+						</bal-field-message>
+					}
+				</bal-field>
+
+				<bal-button
+					color="primary"
+					class="w-full tablet:w-auto"
+					[disabled]="bastidorLength() === 0"
+					(click)="ejecutarBusquedaBastidor(txtBastidor.value)"
+				>
+					{{ t('titulo_seccion') }}
+				</bal-button>
+			</div>
+		}
+	</div>
+</bal-card>

@@ -1,0 +1,14 @@
+<lib-intervinientes libScrollOnRender [state]="store.intervinientes()" [paises]="store.paisesDropdown()"
+    [paisesLoading]="store.isLoadingIntervinientes()" [paisesError]="store.paisesError()"
+    (retryPaises)="store.cargarPaises()"
+    [tiposCarnet]="store.tiposCarnetDropdown()" [tipoCarnetPorDefecto]="store.tipoCarnetPorDefecto()"
+    [maxConductoresOcasionales]="store.maxConductores()"
+    (stateChange)="store.actualizarIntervinientes($event)">
+</lib-intervinientes>
+
+<lib-seguro-anterior [state]="store.seguroAnterior()" [aseguradoras]="store.aseguradorasDropdown()"
+    [aniosAsegurado]="store.aniosAseguradoDropdown()" [numeroSiniestros]="store.numeroSiniestrosDropdown()"
+    (stateChange)="store.actualizarSeguroAnterior($event)">
+</lib-seguro-anterior>
+
+<lib-alta [state]="store.alta()" (stateChange)="store.actualizarAlta($event)"></lib-alta>

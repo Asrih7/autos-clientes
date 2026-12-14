@@ -1,0 +1,48 @@
+<lib-card-accordion
+	*transloco="let t; prefix: 'features.produccion.datos_contratacion.vehiculo'"
+	[title]="t('titulo')"
+	[icon]="iconoVehiculo"
+	[isActive]="true"
+	[collapsible]="false"
+>
+	<div class="p-normal">
+		<div class="flex flex-direction-row align-items-center gap-small">
+			<bal-field class="flex-1 m-none">
+				<bal-field-label>{{ t('matricula') }}</bal-field-label>
+				<bal-field-control>
+					<bal-input
+						[value]="borrador()"
+						[placeholder]="t('matricula_placeholder')"
+						(balInput)="onMatriculaInput($event)"
+					></bal-input>
+				</bal-field-control>
+			</bal-field>
+			<bal-button
+				color="secondary"
+				[disabled]="!puedeConfirmar()"
+				[loading]="verificando()"
+				(balClick)="onConfirmar()"
+				>{{ t('confirmar') }}</bal-button
+			>
+		</div>
+
+		<p class="flex flex-direction-row align-items-center gap-x-small text-small mt-small mb-none">
+			<bal-icon color="info" size="small" [svg]="iconoInfo" aria-hidden="true"></bal-icon>
+			<span>{{ t('ayuda') }}</span>
+		</p>
+
+		@switch (verificacion().estado) {
+			@case ('COINCIDE') {
+				<bal-notification color="success" light class="mt-normal">{{ t('coincide') }}</bal-notification>
+			}
+			@case ('NO_COINCIDE') {
+				<bal-notification color="warning" light class="mt-normal">{{
+					t('no_coincide', { campos: camposDiferentes() })
+				}}</bal-notification>
+			}
+			@case ('ERROR') {
+				<bal-notification color="danger" light class="mt-normal">{{ t('error_generico') }}</bal-notification>
+			}
+		}
+	</div>
+</lib-card-accordion>

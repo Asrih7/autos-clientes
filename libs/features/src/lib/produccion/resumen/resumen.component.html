@@ -1,0 +1,43 @@
+<div class="flex flex-direction-column w-full">
+	<!-- 1-3. Bloques Core de Información General -->
+	<lib-resumen-data-blocks
+		[data]="viewData()"
+		[insuranceIcon]="insuranceIcon"
+		[clienteIcon]="clienteIcon"
+		[vehiculoIcon]="vehiculoIcon"
+		[beneficiariosIcon]="beneficiariosIcon"
+		(edit)="onEditarSeccion($event)"
+	/>
+
+	<!-- 4-5. Detalles de Intervinientes y Coberturas Seleccionadas -->
+	<lib-resumen-detalles
+		[data]="viewData()"
+		[intervinientesIcon]="intervinientesIcon"
+		[primasCoberturasIcon]="primasCoberturasIcon"
+		(edit)="onEditarSeccion($event)"
+	/>
+
+	<!-- Formulario Reactivo Unificado de Canales de Cobro -->
+	<lib-resumen-pago-form
+		[form]="resumenForm"
+		[opcionesResto]="opcionesResto"
+		[opcionesPrimerPago]="opcionesPrimerPago"
+		[restoDomiciliado]="restoDomiciliado()"
+		[mostrarPrimerPago]="primerPagoDiferente()"
+		[mostrarAvisoPago]="mostrarAvisoPago()"
+	/>
+
+	<!-- Control de Flujo Común de la Página -->
+	<div class="flex flex-direction-row justify-content-end gap-small mt-large">
+		<bal-button color="secondary" (click)="onPasoAnterior()" [disabled]="emisionContratarStore.state().isSubmitting"
+			>Paso anterior</bal-button
+		>
+		<bal-button
+			color="primary"
+			[disabled]="resumenForm.invalid || primerPagoDiferente()"
+			(click)="onProcesarPago()"
+			[loading]="emisionContratarStore.state().isSubmitting"
+			>Procesar pago</bal-button
+		>
+	</div>
+</div>

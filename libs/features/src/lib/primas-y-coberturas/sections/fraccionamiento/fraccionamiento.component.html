@@ -1,0 +1,31 @@
+<bal-card flat color="grey-light" class="px-large mb-large"
+    *transloco="let t; prefix: 'features.primas.sections.fraccionamiento'">
+
+    <section class="w-full flex flex-direction-column">
+        <bal-heading level="h3" visual-level="h4" class="mb-small text-blue">
+            {{ t('titulo_seccion') }}
+        </bal-heading>
+
+        @if(this.loadingCotizar()) {
+        <div class="flex flex-direction-column align-items-center">
+            <bal-spinner class="my-medium"></bal-spinner>
+        </div>
+        } @else if (this.periodosCobro().length > 0 && this.areModalidadesLoaded()) {
+        <div class="flex gap-x-small">
+            <!-- Listado -->
+            <bal-select [value]="this.fraccionadoSeleccionado()" (balChange)="cambiarFraccionado($event)">
+                @for (periodo of periodosCobro(); track periodo.value) {
+                <bal-select-option [value]="periodo.value" [label]="periodo.label">
+                    {{ periodo.label }}</bal-select-option>
+                }
+            </bal-select>
+
+            <!-- Aplicar fraccionado -->
+            <button class="button is-secondary w-10rem mr-x-small" (click)="aplicarFraccionado()"
+                [disabled]="!areDiffs()">{{t('aplicar')}}</button>
+        </div>
+        } @else {
+        <bal-snackbar class="w-full" color="danger" message="Sección temporalmente no disponible."></bal-snackbar>
+        }
+    </section>
+</bal-card>

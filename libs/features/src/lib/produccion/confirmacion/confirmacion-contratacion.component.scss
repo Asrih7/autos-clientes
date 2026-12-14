@@ -1,0 +1,17 @@
+:host {
+	display: block;
+	width: 100%;
+}
+
+.confirmation-page {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--bal-space-normal);
+	padding-block: var(--bal-space-normal);
+}
+
+lib-poliza-contratada,
+bal-notification {
+	width: 100%;
+}
