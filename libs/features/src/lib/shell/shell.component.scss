@@ -1,9 +1,0 @@
-// Asegura visibilidad de botones flotantes en primas
-footer.min-h-1 {
-    min-height: 1px !important;
-}
-
-// Evita que el footer flotante desborde el contenedor de la página
-bal-sheet.max-w-container-size {
-    max-width: var(--bal-container-size-normal);
-}
