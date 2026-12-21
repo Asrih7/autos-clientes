@@ -1,0 +1,12 @@
+<bal-popover [autoTrigger]="true" [arrow]="true" *transloco="let t; prefix: 'tarificacion'">
+	<bal-button
+		bal-popover-trigger
+		[flat]="true"
+		square="true"
+		size="small"
+		color="info"
+		icon="info-circle"
+		[a11yLabel]="t('navigation.help')"
+	></bal-button>
+	<bal-popover-content>{{ text() }}</bal-popover-content>
+</bal-popover>
