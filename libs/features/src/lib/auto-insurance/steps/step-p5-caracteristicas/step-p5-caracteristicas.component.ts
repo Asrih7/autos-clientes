@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal, effect } from '@angular/core';
-import { BalButton } from '@baloise/ds-angular';
+import { DsButton, DsHeading } from '@helvetia-design/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { P5CaracteristicasService } from '@mnv-autos-clientes/data';
@@ -30,9 +30,9 @@ const PLAZAS: readonly ElementoGrid[] = [
 
 @Component({
 	selector: 'lib-step-p5-caracteristicas',
-	imports: [BalButton, TranslocoPipe],
+	imports: [DsButton, DsHeading, TranslocoPipe],
 	templateUrl: './step-p5-caracteristicas.component.html',
-	styleUrl: './step-p5-caracteristicas.component.scss'
+	host: { class: 'block w-full' }
 })
 export class StepP5CaracteristicasComponent {
 	private readonly caracteristicasService = inject(P5CaracteristicasService);

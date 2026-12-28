@@ -1,5 +1,5 @@
 import { effect, inject, Injectable } from '@angular/core';
-import { BalToastService } from '@baloise/ds-angular';
+import { DsToastService } from '@helvetia-design/angular';
 import { NotificationBusService, NotificationPayload } from '@mnv-autos-clientes/shared';
 import { TranslocoService } from '@jsverse/transloco';
 
@@ -9,7 +9,7 @@ import { TranslocoService } from '@jsverse/transloco';
 export class NotificationListenerService {
 	// Inyecciones de dependencias Core y de Terceros
 	private readonly notificationBus = inject(NotificationBusService);
-	private readonly baloiseToastController = inject(BalToastService);
+	private readonly toastService = inject(DsToastService);
 	private readonly translocoService = inject(TranslocoService);
 
 	constructor() {
@@ -26,8 +26,8 @@ export class NotificationListenerService {
 			// 1. Resolvemos el texto final (Traducido o Literal)
 			const resolvedMessageText = this.resolveMessageText(activeEvent);
 
-			// 2. Disparamos la interfaz gráfica de Baloise Toast
-			this.renderBaloiseToast(resolvedMessageText, activeEvent);
+			// 2. Disparamos la interfaz gráfica de Helvetia Toast
+			this.renderToast(resolvedMessageText, activeEvent);
 		});
 	}
 
@@ -42,41 +42,49 @@ export class NotificationListenerService {
 
 	/**
 	 * Configura y ejecuta la creación del Toast en la interfaz de usuario basándose 
-	 * en la severidad y los requerimientos visuales definidos por Baloise.
+	 * en la severidad y los requerimientos visuales definidos por Helvetia.
 	 */
-	private renderBaloiseToast(messageText: string, event: NotificationPayload): void {
+	private renderToast(messageText: string, event: NotificationPayload): void {
 		const defaultSuccessInfoDuration = 4000;
 
 		switch (event.severity) {
 			case 'success':
-				this.baloiseToastController.create({
+				this.toastService.create({
 					message: messageText,
 					color: 'success',
-					duration: event.displayDurationMs ?? defaultSuccessInfoDuration
+					duration: event.displayDurationMs ?? defaultSuccessInfoDuration,
+					heading: this.translocoService.translate('notifications.heading.success'),
+					closable: true
 				});
 				break;
 
 			case 'info':
-				this.baloiseToastController.create({
+				this.toastService.create({
 					message: messageText,
 					color: 'info',
-					duration: event.displayDurationMs ?? defaultSuccessInfoDuration
+					duration: event.displayDurationMs ?? defaultSuccessInfoDuration,
+					heading: this.translocoService.translate('notifications.heading.info'),
+					closable: true
 				});
 				break;
 
 			case 'warning':
-				this.baloiseToastController.create({
+				this.toastService.create({
 					message: messageText,
 					color: 'warning',
-					closable: true // Advertencias requieren que el usuario las cierre manualmente
+					closable: true, // Advertencias requieren que el usuario las cierre manualmente
+					duration: 0,
+					heading: this.translocoService.translate('notifications.heading.warning')
 				});
 				break;
 
 			case 'error':
-				this.baloiseToastController.create({
+				this.toastService.create({
 					message: messageText,
 					color: 'danger', // Mapeo de severidad 'error' al color corporativo 'danger'
-					closable: true   // Errores críticos requieren confirmación visual (cierre manual)
+					closable: true, // Errores críticos requieren confirmación visual (cierre manual)
+					duration: 0,
+					heading: this.translocoService.translate('notifications.heading.error')
 				});
 				break;
 		}

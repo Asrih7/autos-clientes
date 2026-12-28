@@ -25,23 +25,10 @@
 			"dependsOn": ["^build"],
 			"inputs": ["production", "^production"]
 		},
-		"@nx/eslint:lint": {
-			"cache": true,
-			"inputs": [
-				"default",
-				"{workspaceRoot}/.eslintrc.json",
-				"{workspaceRoot}/.eslintignore",
-				"{workspaceRoot}/eslint.config.mjs"
-			]
-		},
 		"@nx/js:tsc": {
 			"cache": true,
 			"dependsOn": ["^build"],
 			"inputs": ["production", "^production"]
-		},
-		"@nx/vitest:test": {
-			"cache": false,
-			"inputs": ["default", "^production"]
 		},
 		"@angular/build:unit-test": {
 			"cache": true,
@@ -86,6 +73,21 @@
 				"componentTestingTargetName": "component-test",
 				"ciTargetName": "e2e-ci"
 			}
+		},
+		{
+			"plugin": "@nx/eslint/plugin",
+			"options": {
+				"cwd": "workspaceRoot",
+				"targetName": "lint"
+			},
+			"include": [
+				"apps/mnv-autos-clientes-ng/**/*",
+				"libs/core/**/*",
+				"libs/data/**/*",
+				"libs/features/**/*",
+				"libs/shared/**/*",
+				"libs/ui/**/*"
+			]
 		}
 	],
 	"generators": {
@@ -102,5 +104,9 @@
 		"@nx/angular:component": {
 			"style": "scss"
 		}
+	},
+	"analytics": false,
+	"affected": {
+		"legacy": true
 	}
 }

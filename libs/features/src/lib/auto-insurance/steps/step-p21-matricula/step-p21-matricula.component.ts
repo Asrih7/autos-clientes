@@ -1,15 +1,7 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-	BalButton,
-	BalDate,
-	BalField,
-	BalFieldControl,
-	BalFieldLabel,
-	BalFieldMessage,
-	BalInput,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+import { DsButton, DsDatepicker, DsInput } from '@helvetia-design/angular';
+import type { DsDatepickerCustomEvent, DsInputCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
 	ContratacionStore,
@@ -32,13 +24,9 @@ type VehiculoEncontradoPorMatricula = {
 @Component({
 	selector: 'lib-step-p21-matricula',
 	imports: [
-		BalButton,
-		BalDate,
-		BalField,
-		BalFieldControl,
-		BalFieldLabel,
-		BalFieldMessage,
-		BalInput,
+		DsButton,
+		DsDatepicker,
+		DsInput,
 		TranslocoDirective,
 		VehiclePriceSummaryComponent
 	],
@@ -77,13 +65,13 @@ export class StepP21MatriculaComponent {
 			(this.tieneFechaValida() || (this.esFlujoManual() && this.requiereComprobacion()))
 	);
 
-	protected actualizarMatricula(event: Event): void {
-		this.matricula.set((parseCustomEvent(event)?.toString() ?? '').toUpperCase());
+	protected actualizarMatricula(event: DsInputCustomEvent<string | null>): void {
+		this.matricula.set((event.detail ?? '').toUpperCase());
 		this.errorMatricula.set(null);
 	}
 
-	protected actualizarFecha(event: Event): void {
-		this.fechaMatriculacion.set(parseCustomEvent(event)?.toString() ?? '');
+	protected actualizarFecha(event: DsDatepickerCustomEvent<string | null>): void {
+		this.fechaMatriculacion.set(event.detail ?? '');
 		this.errorMatricula.set(null);
 	}
 

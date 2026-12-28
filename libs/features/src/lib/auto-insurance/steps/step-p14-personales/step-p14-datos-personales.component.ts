@@ -1,5 +1,5 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
-import { BalButton } from '@baloise/ds-angular';
+import { DsButton } from '@helvetia-design/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { CorePersistenceStore, VehiculoStore } from '@mnv-autos-clientes/data';
@@ -9,9 +9,8 @@ import { DatosPersonaComponent } from '@mnv-autos-clientes/ui';
 @Component({
 	selector: 'lib-step-p14-datos-personales',
 	host: { class: 'w-full' },
-	imports: [BalButton, DatosPersonaComponent, TranslocoDirective],
-	templateUrl: './step-p14-datos-personales.component.html',
-	styleUrl: './step-p14-datos-personales.component.scss'
+	imports: [DsButton, DatosPersonaComponent, TranslocoDirective],
+	templateUrl: './step-p14-datos-personales.component.html'
 })
 export class StepP14DatosPersonalesComponent {
 	private readonly navigation = inject(InsuranceNavigationService);

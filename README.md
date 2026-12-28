@@ -1,6 +1,6 @@
 # Version Cero
 
-Versión cero de proyectos Angular basados en Angular 20 y Baloise Design System.
+Versión cero de proyectos Angular basados en Angular 22 y Helvetia Design System.
 
 ## Stack
 
@@ -16,8 +16,8 @@ Versión cero de proyectos Angular basados en Angular 20 y Baloise Design System
 
 | Área                           | Versión |
 | ------------------------------ | ------- |
-| Angular                        | ~20.3.x |
-| Helvetia Baloise design system | 19.10.1 |
+| Angular                        | ~22.3.x |
+| Helvetia design system         | 0.2.0   |
 
 ### Testing
 
@@ -63,7 +63,7 @@ Contiene toda la lógica reutilizable y estructurada por responsabilidades:
 ## Recursos
 
 - [Angular](https://angular.dev/)
-- [Helvetia Baloise design system](https://design.baloise.dev/?path=/docs/welcome--documentation)
+- Helvetia design system (@helvetia-design/*)
 - [Gobierno Fron Caser/Helvetia](https://caser.atlassian.net/wiki/spaces/AT/pages/16482358/Angular+-+Gobierno+Front)
 
 ## Requisitos previos

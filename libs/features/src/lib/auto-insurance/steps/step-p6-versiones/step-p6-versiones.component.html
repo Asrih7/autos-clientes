@@ -1,17 +1,17 @@
 <div class="flex align-items-center flex-direction-column mt-large gap-normal"
     *transloco="let t; prefix: 'tarificacion.step6'">
-    <div class="grid is-vcentered is-centered w-full">
-        <div class="col is-4 mobile:is-12">
-            <bal-input [placeholder]="t('placeholder_filtro')" type="text" [value]="filterValue()"
-                (balInput)="onInputUpdate($event)"></bal-input>
+    <div class="ds-grid is-vcentered is-centered w-full">
+        <div class="ds-col is-4 mobile:is-12">
+            <ds-input required="false" [placeholder]="t('placeholder_filtro')" type="text" [value]="filterValue()"
+                (dsInput)="onInputUpdate($event)"></ds-input>
         </div>
-        <div class="col is-1 mobile:is-12">
-            <bal-button class="mobile:w-full" color="secondary" (click)="this.applyFilter()">{{ t('boton_buscar') }}</bal-button>
+        <div class="ds-col is-1 mobile:is-12">
+            <ds-button class="mobile:w-full" color="secondary" (click)="this.applyFilter()">{{ t('boton_buscar') }}</ds-button>
         </div>
     </div>
 
     <div class="mobile:hidden w-full">
-    <table class="table w-full is-striped is-hoverable p-none">
+    <table class="ds-table w-full is-striped is-hoverable p-none">
         <thead>
             <tr>
                 <th>{{ t('titulos_tabla.marca') }}</th>
@@ -42,9 +42,9 @@
 
     <div class="tablet:hidden w-full">
         @for (version of versions(); track version.version.id) {
-            <bal-card class="w-full mb-normal" [selected]="esVersionSeleccionada(version)">
-                <bal-card-content class="flex flex-direction-column gap-normal p-normal">
-                    <h4 class="title text-large m-0">{{ version.version.nombre }}</h4>
+            <ds-card class="w-full mb-normal" [selected]="esVersionSeleccionada(version)">
+                <ds-card-content class="flex flex-direction-column gap-normal p-normal">
+                    <h4 class="ds-title app-block-title m-0">{{ version.version.nombre }}</h4>
                     <dl class="m-0">
                         <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.marca') }}</dt><dd class="m-0 text-align-right">{{ version.marca.nombre }}</dd></div>
                         <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.modelo') }}</dt><dd class="m-0 text-align-right">{{ version.modelo.nombre }}</dd></div>
@@ -53,15 +53,15 @@
                         <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.puertas') }}</dt><dd class="m-0 text-align-right">{{ version.numeroPuertas }}</dd></div>
                         <div class="flex justify-content-between gap-small"><dt class="font-weight-bold">{{ t('titulos_tabla.fabricacion') }}</dt><dd class="m-0 text-align-right">{{ version.anioLanzamiento }}</dd></div>
                     </dl>
-                    <bal-button color="primary" expanded="true" (click)="onClickVersion(version)">
+                    <ds-button color="primary" wide="true" (click)="onClickVersion(version)">
                         {{ t('boton_seleccionar') }} {{ version.version.nombre }}
-                    </bal-button>
-                </bal-card-content>
-            </bal-card>
+                    </ds-button>
+                </ds-card-content>
+            </ds-card>
         }
     </div>
 
-    <bal-button color="primary" [disabled]="!this.navigation.canGoForward()" (click)="this.navigation.next()">
+    <ds-button color="primary" [disabled]="!this.navigation.canGoForward()" (click)="this.navigation.next()">
         {{ t('boton_siguiente') }}
-    </bal-button>
+    </ds-button>
 </div>

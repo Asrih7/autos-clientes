@@ -1,16 +1,18 @@
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import angular from '@analogjs/vite-plugin-angular';
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
+import { join } from 'node:path';
 
 export default defineConfig(() => ({
-	root: __dirname,
+	resolve: {
+		tsconfigPaths: true
+	},
+	root: import.meta.dirname,
 	cacheDir: '../../node_modules/.vite/libs/core',
-	plugins: [angular(), nxViteTsPaths(), nxCopyAssetsPlugin(['*.md'])],
+	plugins: [angular({ tsconfig: join(import.meta.dirname, 'tsconfig.spec.json') })],
 	// Uncomment this if you are using workers.
 	// worker: {
-	//   plugins: () => [ nxViteTsPaths() ],
+	//  plugins: [],
 	// },
 	test: {
 		name: 'core',
@@ -19,6 +21,12 @@ export default defineConfig(() => ({
 		environment: 'jsdom',
 		include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
 		setupFiles: ['src/test-setup.ts'],
+		// Helvetia ships Stencil ESM that Node cannot load directly (directory imports), so Vite must transform it.
+		server: {
+			deps: {
+				inline: ['@helvetia-design/angular', '@helvetia-design/assets', '@helvetia-design/core', '@stencil/core']
+			}
+		},
 		reporters: ['default'],
 		coverage: {
 			reportsDirectory: '../../coverage/libs/core',

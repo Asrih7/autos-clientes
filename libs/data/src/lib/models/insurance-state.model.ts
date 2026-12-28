@@ -79,7 +79,9 @@ export interface ContratacionSlice {
 	titularCuentaBancaria?: string;
 	iban?: string;
 	metodoPago?: string;
+	metodoPagoDescripcion?: string;
 	metodoPrimerPago?: string;
+	metodoPrimerPagoDescripcion?: string;
 	periodicidadPago?: string;
 	proyectoGuardado?: GenerarProyectoResponseDto;
 	contratacionRealizada?: ContratarResponseDto;

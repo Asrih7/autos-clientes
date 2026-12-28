@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-// Tipos permitidos para las alertas basados en el Diseño del Sistema de Baloise
+// Tipos permitidos para las alertas basados en el Diseño del Sistema de Helvetia
 export type NotificationSeverity  = 'success' | 'error' | 'warning' | 'info';
 
 export interface NotificationPayload {
@@ -8,7 +8,7 @@ export interface NotificationPayload {
 	uniqueEventId: number;
 	/** Puede ser texto plano en español o una ruta de clave de Transloco (Ej: 'tarificacion.step1.error_messages.404_not_found') */
 	messageOrTranslationKey: string;
-	/** Severidad del Toast que determina el color y comportamiento visual de Baloise */
+	/** Severidad del Toast que determina el color y comportamiento visual de Helvetia */
 	severity: NotificationSeverity;
 	/** Tiempo de vida del Toast en milisegundos (Opcional) */
 	displayDurationMs?: number;

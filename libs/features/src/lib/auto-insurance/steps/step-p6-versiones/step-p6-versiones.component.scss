@@ -1,24 +1,12 @@
-:host {
-    display: block;
-    width: 100%;
-}
-
-.selected-row {
-    background-color: var(--bal-color-primary) !important;
-
-    td {
-        color: var(--bal-color-white) !important;
-    }
-}
-
+.selected-row,
 tbody tr:hover:not(.selected-row) {
-    background-color: var(--bal-color-primary) !important;
+	background-color: var(--app-color-highlight-surface) !important;
 
-    td {
-        color: var(--bal-color-white) !important;
-    }
+	td {
+		color: var(--app-color-highlight-text) !important;
+	}
 }
 
 tbody tr {
-    cursor: pointer;
+	cursor: pointer;
 }

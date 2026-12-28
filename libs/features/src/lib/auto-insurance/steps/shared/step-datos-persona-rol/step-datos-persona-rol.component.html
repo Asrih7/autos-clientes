@@ -3,8 +3,8 @@
 	*transloco="let t; prefix: prefijoTraduccion()"
 >
 	<div class="flex flex-direction-column align-items-center text-center mb-xx-large">
-		<bal-heading level="h1" space="none" class="title text-xx-large">{{ t('title') }}</bal-heading>
-		<p class="text-large m-0 mt-small">{{ t('subtitle') }}</p>
+		<ds-heading level="h1" space="none" class="ds-title app-step-title">{{ t('title') }}</ds-heading>
+		<p class="app-step-subtitle">{{ t('subtitle') }}</p>
 	</div>
 
 	<lib-vehicle-price-summary
@@ -18,11 +18,11 @@
 	></lib-vehicle-price-summary>
 
 	<div class="flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
-		<bal-button square="true" color="info" icon="nav-go-left" (click)="volver()"></bal-button>
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
 
-		<bal-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">
+		<ds-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">
 			{{ t('form_title') }}
-		</bal-heading>
+		</ds-heading>
 	</div>
 
 	<div class="flex flex-direction-column mobile:w-full tablet:w-8 desktop:w-6 align-self-center gap-large">
@@ -37,8 +37,8 @@
 		></lib-datos-persona>
 
 		@if (mostrarPoliticaPrivacidad()) {
-			<bal-card class="w-full">
-				<bal-card-content class="overflow-auto" style="max-height: 8rem">
+			<ds-card class="w-full">
+				<ds-card-content class="overflow-auto app-scroll-box">
 					<p class="m-0">
 						{{ t('privacy_notice') }}
 						<a
@@ -50,48 +50,43 @@
 							{{ t('privacy_accept_link') }}
 						</a>
 					</p>
-				</bal-card-content>
-			</bal-card>
+				</ds-card-content>
+			</ds-card>
 
-			<bal-field required="true" [invalid]="mostrarErrores() && !datos().privacidadAceptada">
-				<bal-field-control>
-					<bal-checkbox
-						name="privacidadAceptada"
-						required="true"
-						[invalid]="mostrarErrores() && !datos().privacidadAceptada"
-						[checked]="datos().privacidadAceptada"
-						(balChange)="actualizarPrivacidad($event)"
+			<ds-checkbox-group
+				name="privacidadAceptada"
+				[invalid]="mostrarErrores() && !datos().privacidadAceptada"
+				[invalidText]="t('privacy_accept_error')"
+			>
+				<ds-checkbox
+					required="true"
+					[invalid]="mostrarErrores() && !datos().privacidadAceptada"
+					[checked]="datos().privacidadAceptada"
+					(dsChange)="actualizarPrivacidad($event)"
+				>
+					{{ t('privacy_accept_prefix') }}
+					<a
+						class="color-primary font-weight-bold"
+						href="https://www.caser.es/politica-de-privacidad"
+						target="_blank"
+						rel="noopener noreferrer"
 					>
-						{{ t('privacy_accept_prefix') }}
-						<a
-							class="color-primary font-weight-bold"
-							href="https://www.caser.es/politica-de-privacidad"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{{ t('privacy_accept_link') }}
-						</a>
-					</bal-checkbox>
-				</bal-field-control>
-
-				@if (mostrarErrores() && !datos().privacidadAceptada) {
-					<bal-field-message invalid="true">
-						{{ t('privacy_accept_error') }}
-					</bal-field-message>
-				}
-			</bal-field>
+						{{ t('privacy_accept_link') }}
+					</a>
+				</ds-checkbox>
+			</ds-checkbox-group>
 		}
 
 		@if (finalizado()) {
-			<bal-notification color="success" class="w-full">
+			<ds-notification color="success" class="w-full">
 				{{ t('success') }}
-			</bal-notification>
+			</ds-notification>
 		}
 
 		<div class="flex justify-content-center">
-			<bal-button color="primary" [disabled]="recalculando()" (click)="finalizar()">
+			<ds-button color="primary" [disabled]="recalculando()" (click)="finalizar()">
 				{{ recalculando() ? 'Recalculando...' : t('finish') }}
-			</bal-button>
+			</ds-button>
 		</div>
 	</div>
 </section>

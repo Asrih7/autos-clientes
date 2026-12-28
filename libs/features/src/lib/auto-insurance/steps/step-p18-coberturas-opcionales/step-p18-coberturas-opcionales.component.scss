@@ -1,6 +1,6 @@
-@use '@baloise/ds-styles/sass/mixins';
+@use '@helvetia-design/styles/scss/mixins' as ds;
 
-@include mixins.mobile {
+@include ds.mobile {
 	.coverage-toggle {
 		order: 1;
 	}

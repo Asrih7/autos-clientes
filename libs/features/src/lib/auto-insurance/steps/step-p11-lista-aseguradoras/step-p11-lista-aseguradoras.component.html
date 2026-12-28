@@ -10,27 +10,27 @@
 	@if (aseguradorasGrid().length > 0) {
 		<lib-grid-tarjetas
 			[elementos]="aseguradorasGrid()"
-			[idSeleccionado]="aseguradoraSeleccionada()?.id"
+			[idSeleccionado]="$safeNavigationMigration(aseguradoraSeleccionada()?.id)"
 			(elementoClick)="onCardClick($event)"
 		></lib-grid-tarjetas>
 	}
 
 	@if (aseguradorasSelect().length > 0) {
 	<div class="flex flex-direction-column w-full background-grey-light p-large border-radius-normal mt-medium">
-		<span class="text-medium font-weight-bold text-primary-dark mb-x-small">¿No encuentras tu compañía?</span>
+		<span class="text-medium font-weight-bold text-primary-dark mb-x-small">{{ 'tarificacion.p11.no_encuentras' | transloco }}</span>
 
-		<bal-select
-			placeholder="Selecciona tu aseguradora"
+		<ds-select required="false"
+			[placeholder]="'tarificacion.p11.placeholder_aseguradora' | transloco"
 			[value]="aseguradoraSeleccionada()?.id ?? ''"
-			(balChange)="onSelectUpdate($event)"
-			typeahead="true"
+			(dsChange)="onSelectUpdate($event)"
+			searchable="true"
 		>
 			@for (aseguradora of aseguradorasSelect(); track aseguradora.id) {
-				<bal-select-option [value]="aseguradora.id" [label]="aseguradora.nombre">
+				<ds-select-option [value]="aseguradora.id">
 					{{ aseguradora.nombre }}
-				</bal-select-option>
+				</ds-select-option>
 			}
-		</bal-select>
+		</ds-select>
 	</div>
 	}
 </div>

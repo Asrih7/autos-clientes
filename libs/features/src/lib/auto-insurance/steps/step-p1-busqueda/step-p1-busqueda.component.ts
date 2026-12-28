@@ -1,20 +1,7 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-	BalButton,
-	BalDivider,
-	BalField,
-	BalFieldControl,
-	BalInput,
-	BalList,
-	BalListItem,
-	BalListItemAccordionBody,
-	BalListItemAccordionHead,
-	BalListItemContent,
-	BalListItemTitle,
-	BalToastService,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+import { DsButton, DsDivider, DsInput, DsItem, DsList, DsToastService } from '@helvetia-design/angular';
+import type { DsInputCustomEvent } from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { MetodoBusqueda, P1BusquedaService, VehiculoStore } from '@mnv-autos-clientes/data';
@@ -22,28 +9,21 @@ import { MetodoBusqueda, P1BusquedaService, VehiculoStore } from '@mnv-autos-cli
 @Component({
 	selector: 'lib-step-p1-busqueda',
 	imports: [
-		BalButton,
-		BalDivider,
-		BalInput,
-		BalList,
-		BalListItem,
-		BalListItemAccordionHead,
-		BalListItemContent,
-		BalListItemTitle,
-		BalListItemAccordionBody,
-		BalField,
-		BalFieldControl,
+		DsButton,
+		DsDivider,
+		DsInput,
+		DsItem,
+		DsList,
 		TranslocoDirective
 	],
-	templateUrl: './step-p1-busqueda.component.html',
-	styleUrl: './step-p1-busqueda.component.scss'
+	templateUrl: './step-p1-busqueda.component.html'
 })
 export class StepP1BusquedaComponent {
 	private readonly busquedaService = inject(P1BusquedaService);
 	private readonly vehiculoStore = inject(VehiculoStore);
 	private readonly navigation = inject(InsuranceNavigationService);
 	private readonly destroyRef = inject(DestroyRef);
-	private readonly toastService = inject(BalToastService);
+	private readonly toastService = inject(DsToastService);
 
 	protected readonly matriculaValue = signal<string>('');
 	protected readonly tipoBusqueda = signal<MetodoBusqueda>('matricula');
@@ -58,10 +38,8 @@ export class StepP1BusquedaComponent {
 		this.busquedaService.limpiarErrores();
 	}
 
-	protected onInputUpdate(event: Event): void {
-		const parsedEvent = parseCustomEvent(event);
-		const customEvent = parsedEvent as string | undefined;
-		this.matriculaValue.set((customEvent ?? '').toUpperCase());
+	protected onInputUpdate(event: DsInputCustomEvent<string | null>): void {
+		this.matriculaValue.set((event.detail ?? '').toUpperCase());
 
 		if (this.errorMsg()) {
 			this.busquedaService.limpiarErrores();

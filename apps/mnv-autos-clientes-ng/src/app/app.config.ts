@@ -6,12 +6,12 @@ import {
 	provideZonelessChangeDetection
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { appRoutes } from './app.routes';
 import { environment } from '../environments/environment';
 import { provideStoreConfigOnEnvironment } from '@archit-lib-helvetiang/core/ocp-config';
 import { HeOCPSSOProvider } from '@archit-lib-helvetiang/core/ocp-sso';
-import { BalConfigService, provideBaloiseDesignSystem } from '@baloise/ds-angular';
+import { DsConfigService, provideDesignSystem } from '@helvetia-design/angular';
 import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 import { TranslocoHttpLoader } from './i18n/transloco-loader';
 import { initializeI18n } from './i18n/i18n.initialize';
@@ -23,13 +23,15 @@ export const appConfig: ApplicationConfig = {
 		provideZonelessChangeDetection(),
 		provideBrowserGlobalErrorListeners(),
 		provideRouter(appRoutes),
-		provideHttpClient(withInterceptors([authInterceptor, loadingInterceptor])),
+		provideHttpClient(withXhr(), withInterceptors([authInterceptor, loadingInterceptor])),
 		HeOCPSSOProvider(),
-		provideStoreConfigOnEnvironment(environment as any),
-		provideBaloiseDesignSystem({
+		provideStoreConfigOnEnvironment(environment),
+		provideDesignSystem({
 			defaults: {
-				region: 'CH',
-				language: 'en'
+				brand: 'helvetia',
+				region: 'ES',
+				language: 'es',
+				allowedLanguages: ['es', 'en']
 			}
 		}),
 		provideAppInitializer(() => initializeAuthentication()),
@@ -46,7 +48,7 @@ export const appConfig: ApplicationConfig = {
 			provide: APP_INITIALIZER,
 			useFactory: initializeI18n,
 			multi: true,
-			deps: [TranslocoService, BalConfigService]
+			deps: [TranslocoService, DsConfigService]
 		},
 		{
 			provide: API_CONFIG_TOKEN,

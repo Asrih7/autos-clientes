@@ -1,19 +1,21 @@
 import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
-	BalButton,
-	BalCheckbox,
-	BalDate,
-	BalField,
-	BalFieldControl,
-	BalFieldLabel,
-	BalFieldMessage,
-	BalHeading,
-	BalInput,
-	BalSelect,
-	BalSelectOption,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+	DsButton,
+	DsCheckbox,
+	DsCheckboxGroup,
+	DsDatepicker,
+	DsHeading,
+	DsInput,
+	DsSelect,
+	DsSelectOption
+} from '@helvetia-design/angular';
+import type {
+	DsCheckboxCustomEvent,
+	DsDatepickerCustomEvent,
+	DsInputCustomEvent,
+	DsSelectCustomEvent
+} from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
@@ -33,17 +35,14 @@ import { VehiclePriceSummaryComponent, HelpPopoverComponent } from '@mnv-autos-c
 @Component({
 	selector: 'lib-step-p25-datos-bancarios',
 	imports: [
-		BalButton,
-		BalCheckbox,
-		BalDate,
-		BalField,
-		BalFieldControl,
-		BalFieldLabel,
-		BalFieldMessage,
-		BalHeading,
-		BalInput,
-		BalSelect,
-		BalSelectOption,
+		DsButton,
+		DsCheckbox,
+		DsCheckboxGroup,
+		DsDatepicker,
+		DsHeading,
+		DsInput,
+		DsSelect,
+		DsSelectOption,
 		HelpPopoverComponent,
 		TranslocoDirective,
 		VehiclePriceSummaryComponent
@@ -97,6 +96,9 @@ export class StepP25DatosBancariosComponent implements OnInit {
 	protected readonly formasPagoCargadas = this.formasPagoService.cargado;
 	protected readonly opcionMetodoPago = computed(() =>
 		this.formasPago().sucesivos.find((opcion) => opcion.codigo === this.metodoPago())
+	);
+	protected readonly opcionMetodoPrimerPago = computed(() =>
+		this.formasPago().primerRecibo.find((opcion) => opcion.codigo === this.metodoPrimerPago())
 	);
 	protected readonly esCuentaBancaria = computed(() => {
 		const codigo = this.metodoPago().trim().toUpperCase();
@@ -166,20 +168,20 @@ export class StepP25DatosBancariosComponent implements OnInit {
 		this.formasPagoService.cargarFormasPago();
 	}
 
-	protected actualizarFecha(event: Event): void {
-		this.fechaEfecto.set(parseCustomEvent(event)?.toString() ?? '');
+	protected actualizarFecha(event: DsDatepickerCustomEvent<string | null>): void {
+		this.fechaEfecto.set(event.detail ?? '');
 	}
-	protected actualizarTitular(event: Event): void {
-		this.titular.set(parseCustomEvent(event)?.toString() ?? '');
+	protected actualizarTitular(event: DsInputCustomEvent<string | null>): void {
+		this.titular.set(event.detail ?? '');
 	}
-	protected actualizarIban(event: Event): void {
-		this.iban.set((parseCustomEvent(event)?.toString() ?? '').replace(/\s/g, '').toUpperCase());
+	protected actualizarIban(event: DsInputCustomEvent<string | null>): void {
+		this.iban.set((event.detail ?? '').replace(/\s/g, '').toUpperCase());
 	}
-	protected actualizarInformacionContractual(event: Event): void {
-		this.informacionContractualAceptada.set(Boolean(parseCustomEvent(event)));
+	protected actualizarInformacionContractual(event: DsCheckboxCustomEvent<boolean>): void {
+		this.informacionContractualAceptada.set(Boolean(event.detail));
 	}
 	protected actualizarMetodoPago(
-		event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>
+		event: DsSelectCustomEvent<string | string[] | null>
 	): void {
 		const codigo = event.detail;
 		if (!codigo || Array.isArray(codigo)) return;
@@ -189,13 +191,13 @@ export class StepP25DatosBancariosComponent implements OnInit {
 			this.metodoPrimerPago.set('');
 		}
 	}
-	protected actualizarPrimerPagoDiferente(event: Event): void {
-		const seleccionado = Boolean(parseCustomEvent(event));
+	protected actualizarPrimerPagoDiferente(event: DsCheckboxCustomEvent<boolean>): void {
+		const seleccionado = Boolean(event.detail);
 		this.primerPagoDiferente.set(seleccionado);
 		if (!seleccionado) this.metodoPrimerPago.set('');
 	}
 	protected actualizarMetodoPrimerPago(
-		event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>
+		event: DsSelectCustomEvent<string | string[] | null>
 	): void {
 		const codigo = event.detail;
 		this.metodoPrimerPago.set(!codigo || Array.isArray(codigo) ? '' : codigo);
@@ -205,7 +207,7 @@ export class StepP25DatosBancariosComponent implements OnInit {
 	}
 
 	protected actualizarPeriodicidadPago(
-		event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>
+		event: DsSelectCustomEvent<string | string[] | null>
 	): void {
 		const codigo = event.detail;
 		if (!codigo || Array.isArray(codigo) || codigo === this.periodicidadSeleccionada()) return;
@@ -241,7 +243,7 @@ export class StepP25DatosBancariosComponent implements OnInit {
 		if (!modalidadActual) return;
 
 		this.recalculando.set(true);
-		this.cotizacionService.cotizar().subscribe({
+		this.cotizacionService.cotizar({ cotizacionCompleta: false }).subscribe({
 			next: (cotizacion) => {
 				const escenario = cotizacion.escenarios.find((item) => item.codigo === modalidadActual.codigo);
 				if (escenario) {
@@ -310,7 +312,9 @@ export class StepP25DatosBancariosComponent implements OnInit {
 			this.iban(),
 			this.informacionContractualAceptada(),
 			this.metodoPago(),
-			this.primerPagoDiferente() ? this.metodoPrimerPago() : undefined
+			this.primerPagoDiferente() ? this.metodoPrimerPago() : undefined,
+			this.opcionMetodoPago()?.descripcion,
+			this.primerPagoDiferente() ? this.opcionMetodoPrimerPago()?.descripcion : undefined
 		);
 	}
 

@@ -19,9 +19,13 @@
 			"@mnv-autos-clientes/data": ["libs/data/src/index.ts"],
 			"@mnv-autos-clientes/features": ["libs/features/src/index.ts"],
 			"@mnv-autos-clientes/shared": ["libs/shared/src/index.ts"],
-			"@mnv-autos-clientes/ui": ["libs/ui/src/index.ts"],
-			"@mnv-autos-clientes/ui/button-example": ["libs/ui/button-example/src/index.ts"]
-		}
+			"@mnv-autos-clientes/ui": ["libs/ui/src/index.ts"]
+		},
+		"strict": false,
+		"noUncheckedSideEffectImports": false,
+		"types": ["*"],
+		"esModuleInterop": false,
+		"ignoreDeprecations": "6.0"
 	},
 	"exclude": ["node_modules", "tmp"]
 }

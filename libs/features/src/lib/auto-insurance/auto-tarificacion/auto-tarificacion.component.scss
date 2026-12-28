@@ -3,7 +3,7 @@
 }
 
 .progress-car {
-	--progress-car-half-size: calc(var(--bal-space-normal) + var(--bal-border-width-normal));
+	--progress-car-half-size: calc(var(--ds-alias-space-gap-base) + var(--ds-alias-border-width-base));
 
 	position: absolute;
 	top: 50%;
@@ -14,10 +14,14 @@
 	width: calc(var(--progress-car-half-size) + var(--progress-car-half-size));
 	height: calc(var(--progress-car-half-size) + var(--progress-car-half-size));
 	transform: translate(-50%, -50%);
-	border: calc(var(--bal-border-width-normal) + var(--bal-border-width-small)) solid var(--bal-color-primary);
-	border-radius: var(--bal-radius-rounded);
-	background: var(--bal-color-white);
+	border: calc(var(--ds-alias-border-width-base) + var(--ds-alias-border-width-hairline)) solid
+		var(--ds-alias-surface-primary);
+	border-radius: var(--ds-alias-radius-rounded);
+	background: var(--ds-alias-surface-white);
 	pointer-events: none;
-	transition: left var(--bal-animation-transition-duration) var(--bal-animation-transition-easing);
+	transition: left 0.3s ease;
 }
 
+.loading-card {
+	max-width: var(--ds-global-dimension-size-440);
+}

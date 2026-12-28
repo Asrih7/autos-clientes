@@ -6,14 +6,14 @@
 		(elementoClick)="onCardClick($event)"
 	></lib-grid-tarjetas>
 	@if (yearsSelect().length) {
-		<bal-select
-			placeholder="Selecciona un año"
+		<ds-select required="false"
+			[placeholder]="'tarificacion.generico.seleccionar_anio' | transloco"
 			[value]="selectedYear() ?? ''"
-			(balChange)="onSelectUpdate($event)"
+			(dsChange)="onSelectUpdate($event)"
 		>
 			@for (year of yearsSelect(); track year.id) {
-				<bal-select-option [value]="year.id" [label]="year.nombre">{{ year.nombre }}</bal-select-option>
+				<ds-select-option [value]="year.id">{{ year.nombre }}</ds-select-option>
 			}
-		</bal-select>
+		</ds-select>
 	}
 </div>

@@ -1,359 +1,274 @@
 <div class="flex flex-direction-column gap-normal" *transloco="let t; prefix: 'tarificacion.datosPersona'">
 	@if (mostrar('nif')) {
-		<bal-field [required]="obligatorio('nif')" [invalid]="esInvalido('nif')">
-			<bal-field-label htmlFor="nif" [required]="obligatorio('nif')">{{ t('nif.label') }}</bal-field-label>
-			<bal-field-control>
-				<bal-input
-					id="nif"
-					name="nif"
-					autocomplete="off"
-					maxlength="12"
-					[disabled]="bloqueado('nif')"
-					[required]="obligatorio('nif')"
-					[invalid]="esInvalido('nif')"
-					[placeholder]="t('nif.placeholder')"
-					[value]="datos().nif"
-					(balInput)="actualizarTexto('nif', $event)"
-				></bal-input>
-			</bal-field-control>
-			@if (esInvalido('nif')) {
-				<bal-field-message invalid="true">{{ t('errors.nif') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="nif"
+			name="nif"
+			autocomplete="off"
+			maxlength="12"
+			[label]="t('nif.label')"
+			[disabled]="bloqueado('nif')"
+			[required]="obligatorio('nif')"
+			[invalid]="esInvalido('nif')"
+			[invalidText]="t('errors.nif')"
+			[placeholder]="t('nif.placeholder')"
+			[value]="datos().nif"
+			(dsInput)="actualizarTexto('nif', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('nombre')) {
-		<bal-field required="true" [invalid]="esInvalido('nombre')">
-			<bal-field-label htmlFor="nombre" required="true">{{ t('nombre.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					id="nombre"
-					name="nombre"
-					autocomplete="given-name"
-					[disabled]="bloqueado('nombre')"
-					required="true"
-					[invalid]="esInvalido('nombre')"
-					[value]="datos().nombre"
-					(balInput)="actualizarTexto('nombre', $event)"
-				></bal-input
-			></bal-field-control>
-			@if (esInvalido('nombre')) {
-				<bal-field-message invalid="true">{{ t('errors.required') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="nombre"
+			name="nombre"
+			autocomplete="given-name"
+			required="true"
+			[label]="t('nombre.label')"
+			[disabled]="bloqueado('nombre')"
+			[invalid]="esInvalido('nombre')"
+			[invalidText]="t('errors.required')"
+			[value]="datos().nombre"
+			(dsInput)="actualizarTexto('nombre', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('primerApellido')) {
-		<bal-field required="true" [invalid]="esInvalido('primerApellido')">
-			<bal-field-label htmlFor="primerApellido" required="true">{{ t('primerApellido.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					id="primerApellido"
-					name="primerApellido"
-					autocomplete="family-name"
-					[disabled]="bloqueado('primerApellido')"
-					required="true"
-					[invalid]="esInvalido('primerApellido')"
-					[value]="datos().primerApellido"
-					(balInput)="actualizarTexto('primerApellido', $event)"
-				></bal-input
-			></bal-field-control>
-			@if (esInvalido('primerApellido')) {
-				<bal-field-message invalid="true">{{ t('errors.required') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="primerApellido"
+			name="primerApellido"
+			autocomplete="family-name"
+			required="true"
+			[label]="t('primerApellido.label')"
+			[disabled]="bloqueado('primerApellido')"
+			[invalid]="esInvalido('primerApellido')"
+			[invalidText]="t('errors.required')"
+			[value]="datos().primerApellido"
+			(dsInput)="actualizarTexto('primerApellido', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('segundoApellido')) {
-		<bal-field>
-			<bal-field-label htmlFor="segundoApellido">{{ t('segundoApellido.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					id="segundoApellido"
-					name="segundoApellido"
-					autocomplete="additional-name"
-					[disabled]="bloqueado('segundoApellido')"
-					[value]="datos().segundoApellido"
-					(balInput)="actualizarTexto('segundoApellido', $event)"
-				></bal-input
-			></bal-field-control>
-		</bal-field>
+		<ds-input
+			id="segundoApellido"
+			name="segundoApellido"
+			autocomplete="additional-name"
+			required="false"
+			[label]="t('segundoApellido.label')"
+			[disabled]="bloqueado('segundoApellido')"
+			[value]="datos().segundoApellido"
+			(dsInput)="actualizarTexto('segundoApellido', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('sexo')) {
-		<bal-field required="true" [invalid]="esInvalido('sexo')">
-			<bal-field-label required="true">{{ t('sexo.label') }}</bal-field-label>
-			<bal-field-control>
-				<bal-radio-group
-					name="sexo"
-					interface="button"
-					columns="2"
-					columnsMobile="1"
-					expanded="true"
-					[disabled]="bloqueado('sexo')"
-					required="true"
-					[invalid]="esInvalido('sexo')"
-					[value]="datos().sexo ?? undefined"
-					(balChange)="actualizarSexo($event)"
-				>
-					<bal-radio value="H">{{ t('sexo.hombre') }}</bal-radio>
-					<bal-radio value="M">{{ t('sexo.mujer') }}</bal-radio>
-				</bal-radio-group>
-			</bal-field-control>
-			@if (esInvalido('sexo')) {
-				<bal-field-message invalid="true">{{ t('errors.required') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-radio-group
+			name="sexo"
+			tile
+			cols="2"
+			colsMobile="1"
+			required="true"
+			[label]="t('sexo.label')"
+			[disabled]="bloqueado('sexo')"
+			[invalid]="esInvalido('sexo')"
+			[invalidText]="t('errors.required')"
+			[value]="datos().sexo ?? undefined"
+			(dsChange)="actualizarSexo($event)"
+		>
+			<ds-radio value="H">{{ t('sexo.hombre') }}</ds-radio>
+			<ds-radio value="M">{{ t('sexo.mujer') }}</ds-radio>
+		</ds-radio-group>
 	}
 
 	@if (mostrar('fechaNacimiento')) {
-		<bal-field required="true" [invalid]="esInvalido('fechaNacimiento')">
-			<bal-field-label htmlFor="fechaNacimiento" required="true">{{ t('fechaNacimiento.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-date
-					id="fechaNacimiento"
-					name="fechaNacimiento"
-					required="true"
-					triggerIcon="calendar"
-					[disabled]="bloqueado('fechaNacimiento')"
-					[min]="fechaNacimientoMinima"
-					[max]="fechaNacimientoMaxima"
-					[invalid]="esInvalido('fechaNacimiento')"
-					[value]="datos().fechaNacimiento"
-					(balChange)="actualizarFecha('fechaNacimiento', $event)"
-				></bal-date
-			></bal-field-control>
-			@if (esInvalido('fechaNacimiento')) {
-				<bal-field-message invalid="true">{{ t('errors.fechaNacimiento') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-datepicker
+			id="fechaNacimiento"
+			name="fechaNacimiento"
+			required="true"
+			[label]="t('fechaNacimiento.label')"
+			[disabled]="bloqueado('fechaNacimiento')"
+			[min]="fechaNacimientoMinima"
+			[max]="fechaNacimientoMaxima"
+			[invalid]="esInvalido('fechaNacimiento')"
+			[invalidText]="t('errors.fechaNacimiento')"
+			[value]="datos().fechaNacimiento"
+			(dsChange)="actualizarFecha('fechaNacimiento', $event)"
+		></ds-datepicker>
 	}
 
 	@if (mostrar('fechaEmisionCarnet')) {
-		<bal-field required="true" [invalid]="esInvalido('fechaEmisionCarnet')">
-			<bal-field-label htmlFor="fechaEmisionCarnet" required="true">{{
-				t('fechaEmisionCarnet.label')
-			}}</bal-field-label>
-			<bal-field-control
-				><bal-date
-					id="fechaEmisionCarnet"
-					name="fechaEmisionCarnet"
-					required="true"
-					triggerIcon="calendar"
-					[disabled]="bloqueado('fechaEmisionCarnet')"
-					[min]="fechaEmisionMinima()"
-					[max]="fechaEmisionMaxima"
-					[invalid]="esInvalido('fechaEmisionCarnet')"
-					[value]="datos().fechaEmisionCarnet"
-					(balChange)="actualizarFecha('fechaEmisionCarnet', $event)"
-				></bal-date
-			></bal-field-control>
-			@if (esInvalido('fechaEmisionCarnet')) {
-				<bal-field-message invalid="true">{{ t('errors.fechaEmisionCarnet') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-datepicker
+			id="fechaEmisionCarnet"
+			name="fechaEmisionCarnet"
+			required="true"
+			[label]="t('fechaEmisionCarnet.label')"
+			[disabled]="bloqueado('fechaEmisionCarnet')"
+			[min]="fechaEmisionMinima()"
+			[max]="fechaEmisionMaxima"
+			[invalid]="esInvalido('fechaEmisionCarnet')"
+			[invalidText]="t('errors.fechaEmisionCarnet')"
+			[value]="datos().fechaEmisionCarnet"
+			(dsChange)="actualizarFecha('fechaEmisionCarnet', $event)"
+		></ds-datepicker>
 	}
 
 	@if (mostrar('direccion')) {
-		<bal-field required="true" [invalid]="esInvalido('direccion')">
-			<bal-field-label htmlFor="direccion" required="true">{{ t('direccion.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					#direccionInput
-					id="direccion"
-					name="direccion"
-					autocomplete="street-address"
-					[disabled]="bloqueado('direccion')"
-					required="true"
-					[invalid]="esInvalido('direccion')"
-					[placeholder]="t('direccion.placeholder')"
-					[value]="datos().direccion"
-					(balInput)="actualizarDireccion($event)"
-				></bal-input
-			></bal-field-control>
-			@if (esInvalido('direccion')) {
-				<bal-field-message invalid="true">{{ t('errors.required') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			#direccionInput
+			id="direccion"
+			name="direccion"
+			autocomplete="street-address"
+			required="true"
+			[label]="t('direccion.label')"
+			[disabled]="bloqueado('direccion')"
+			[invalid]="esInvalido('direccion')"
+			[invalidText]="t('errors.required')"
+			[placeholder]="t('direccion.placeholder')"
+			[value]="datos().direccion"
+			(dsInput)="actualizarDireccion($event)"
+		></ds-input>
 	}
 
 	@if (mostrarCodigoPostalManual()) {
-		<bal-field required="true" [invalid]="esInvalido('codigoPostal')">
-			<bal-field-label htmlFor="codigoPostal" required="true">{{ t('codigoPostal.label') }}</bal-field-label>
-			<bal-field-control>
-				<bal-input
-					id="codigoPostal"
-					name="codigoPostal"
-					inputmode="numeric"
-					autocomplete="postal-code"
-					required="true"
-					maxlength="5"
-					pattern="[0-9]{5}"
-					allowedKeyPress="[0-9]"
-					[invalid]="esInvalido('codigoPostal')"
-					[value]="datos().codigoPostal ?? ''"
-					(balInput)="actualizarTexto('codigoPostal', $event)"
-				></bal-input>
-			</bal-field-control>
-			@if (esInvalido('codigoPostal')) {
-				<bal-field-message invalid="true">{{ t('errors.codigoPostal') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="codigoPostal"
+			name="codigoPostal"
+			inputmode="numeric"
+			autocomplete="postal-code"
+			required="true"
+			maxlength="5"
+			pattern="[0-9]{5}"
+			allowedKeyPress="[0-9]"
+			[label]="t('codigoPostal.label')"
+			[invalid]="esInvalido('codigoPostal')"
+			[invalidText]="t('errors.codigoPostal')"
+			[value]="datos().codigoPostal ?? ''"
+			(dsInput)="actualizarTexto('codigoPostal', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('numero')) {
-		<bal-field required="true" [invalid]="esInvalido('numero')">
-			<bal-field-label htmlFor="numero" required="true">{{ t('numero.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					id="numero"
-					name="numero"
-					autocomplete="address-line2"
-					[disabled]="bloqueado('numero')"
-					required="true"
-					[invalid]="esInvalido('numero')"
-					[value]="datos().numero"
-					(balInput)="actualizarNumero($event)"
-					(balBlur)="completarDireccionConNumero()"
-				></bal-input
-			></bal-field-control>
-			@if (esInvalido('numero')) {
-				<bal-field-message invalid="true">{{ t('errors.required') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="numero"
+			name="numero"
+			autocomplete="address-line2"
+			required="true"
+			[label]="t('numero.label')"
+			[disabled]="bloqueado('numero')"
+			[invalid]="esInvalido('numero')"
+			[invalidText]="t('errors.required')"
+			[value]="datos().numero"
+			(dsInput)="actualizarNumero($event)"
+			(dsBlur)="completarDireccionConNumero()"
+		></ds-input>
 	}
 
 	@if (mostrar('piso')) {
-		<bal-field
-			><bal-field-label htmlFor="piso">{{ t('piso.label') }}</bal-field-label
-			><bal-field-control>
-				<bal-input
-					id="piso"
-					name="piso"
-					[disabled]="bloqueado('piso')"
-					[value]="datos().piso"
-					(balInput)="actualizarTexto('piso', $event)"
-				></bal-input> </bal-field-control
-		></bal-field>
+		<ds-input
+			id="piso"
+			name="piso"
+			required="false"
+			[label]="t('piso.label')"
+			[disabled]="bloqueado('piso')"
+			[value]="datos().piso"
+			(dsInput)="actualizarTexto('piso', $event)"
+		></ds-input>
 	}
 	@if (mostrar('bloque')) {
-		<bal-field
-			><bal-field-label htmlFor="bloque">{{ t('bloque.label') }}</bal-field-label
-			><bal-field-control>
-				<bal-input
-					id="bloque"
-					name="bloque"
-					[disabled]="bloqueado('bloque')"
-					[value]="datos().bloque"
-					(balInput)="actualizarTexto('bloque', $event)"
-				></bal-input> </bal-field-control
-		></bal-field>
+		<ds-input
+			id="bloque"
+			name="bloque"
+			required="false"
+			[label]="t('bloque.label')"
+			[disabled]="bloqueado('bloque')"
+			[value]="datos().bloque"
+			(dsInput)="actualizarTexto('bloque', $event)"
+		></ds-input>
 	}
 	@if (mostrar('letra')) {
-		<bal-field
-			><bal-field-label htmlFor="letra">{{ t('letra.label') }}</bal-field-label
-			><bal-field-control>
-				<bal-input
-					id="letra"
-					name="letra"
-					maxlength="3"
-					[disabled]="bloqueado('letra')"
-					[value]="datos().letra"
-					(balInput)="actualizarTexto('letra', $event)"
-				></bal-input> </bal-field-control
-		></bal-field>
+		<ds-input
+			id="letra"
+			name="letra"
+			maxlength="3"
+			required="false"
+			[label]="t('letra.label')"
+			[disabled]="bloqueado('letra')"
+			[value]="datos().letra"
+			(dsInput)="actualizarTexto('letra', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('telefonoMovil')) {
 		<div class="flex mobile:flex-direction-column tablet:flex-direction-row gap-normal">
-			<bal-field class="mobile:w-full tablet:w-4" [invalid]="esInvalido('telefonoMovil')">
-				<bal-field-label htmlFor="paisTelefono">{{ t('telefono.prefijo') }}</bal-field-label>
-				<bal-field-control
-					><bal-select
-						id="paisTelefono"
-						name="paisTelefono"
-						filter="true"
-						[disabled]="bloqueado('telefonoMovil')"
-						required="true"
-						[invalid]="esInvalido('telefonoMovil')"
-						[value]="datos().paisTelefono"
-						[noDataLabel]="t('telefono.sinResultados')"
-						(balChange)="actualizarPaisTelefono($event)"
-					>
-						@for (opcion of prefijosTelefonicos; track opcion.codigoPais) {
-							<bal-select-option [value]="opcion.codigoPais" [label]="opcion.prefijo + ' (' + opcion.codigoPais + ')'">
-								{{ opcion.prefijo }} ({{ opcion.codigoPais }})
-							</bal-select-option>
-						}
-					</bal-select></bal-field-control
-				>
-			</bal-field>
-			<bal-field class="mobile:w-full tablet:w-8" required="true" [invalid]="esInvalido('telefonoMovil')">
-				<bal-field-label htmlFor="telefonoMovil" required="true">{{ t('telefono.label') }}</bal-field-label>
-				<bal-field-control
-					><bal-input
-						id="telefonoMovil"
-						name="telefonoMovil"
-						type="tel"
-						inputmode="numeric"
-						allowedKeyPress="[0-9]"
-						autocomplete="tel-national"
-						required="true"
-						maxlength="15"
-						[disabled]="bloqueado('telefonoMovil')"
-						[invalid]="esInvalido('telefonoMovil')"
-						[placeholder]="t('telefono.placeholder')"
-						[value]="datos().telefonoMovil"
-						(balInput)="actualizarTexto('telefonoMovil', $event)"
-					></bal-input
-				></bal-field-control>
-				@if (esInvalido('telefonoMovil')) {
-					<bal-field-message invalid="true">{{ t('errors.telefono') }}</bal-field-message>
+			<!-- TODO(ds-migrate): noDataLabel had no ds-* target: t('telefono.sinResultados') -->
+			<ds-select
+				id="paisTelefono"
+				name="paisTelefono"
+				class="mobile:w-full tablet:w-4"
+				required="true"
+				[label]="t('telefono.prefijo')"
+				[disabled]="bloqueado('telefonoMovil')"
+				[invalid]="esInvalido('telefonoMovil')"
+				[value]="datos().paisTelefono"
+				(dsChange)="actualizarPaisTelefono($event)"
+			>
+				@for (opcion of prefijosTelefonicos; track opcion.codigoPais) {
+					<ds-select-option [value]="opcion.codigoPais">
+						{{ opcion.prefijo }} ({{ opcion.codigoPais }})
+					</ds-select-option>
 				}
-			</bal-field>
+			</ds-select>
+			<ds-input
+				id="telefonoMovil"
+				name="telefonoMovil"
+				class="mobile:w-full tablet:w-8"
+				type="tel"
+				inputmode="numeric"
+				allowedKeyPress="[0-9]"
+				autocomplete="tel-national"
+				required="true"
+				maxlength="15"
+				[label]="t('telefono.label')"
+				[disabled]="bloqueado('telefonoMovil')"
+				[invalid]="esInvalido('telefonoMovil')"
+				[invalidText]="t('errors.telefono')"
+				[placeholder]="t('telefono.placeholder')"
+				[value]="datos().telefonoMovil"
+				(dsInput)="actualizarTexto('telefonoMovil', $event)"
+			></ds-input>
 		</div>
 	}
 
 	@if (mostrar('email')) {
-		<bal-field required="true" [invalid]="esInvalido('email')">
-			<bal-field-label htmlFor="email" required="true">{{ t('email.label') }}</bal-field-label>
-			<bal-field-control
-				><bal-input
-					id="email"
-					name="email"
-					type="email"
-					inputmode="email"
-					autocomplete="email"
-					[disabled]="bloqueado('email')"
-					required="true"
-					[invalid]="esInvalido('email')"
-					[placeholder]="t('email.placeholder')"
-					[value]="datos().email"
-					(balInput)="actualizarTexto('email', $event)"
-				></bal-input
-			></bal-field-control>
-			@if (esInvalido('email')) {
-				<bal-field-message invalid="true">{{ t('errors.email') }}</bal-field-message>
-			}
-		</bal-field>
+		<ds-input
+			id="email"
+			name="email"
+			type="email"
+			inputmode="email"
+			autocomplete="email"
+			required="true"
+			[label]="t('email.label')"
+			[disabled]="bloqueado('email')"
+			[invalid]="esInvalido('email')"
+			[invalidText]="t('errors.email')"
+			[placeholder]="t('email.placeholder')"
+			[value]="datos().email"
+			(dsInput)="actualizarTexto('email', $event)"
+		></ds-input>
 	}
 
 	@if (mostrar('privacidadAceptada')) {
-		<bal-field required="true" [invalid]="esInvalido('privacidadAceptada')">
-			<bal-field-control
-				><bal-checkbox
-					name="privacidadAceptada"
-					required="true"
-					[disabled]="bloqueado('privacidadAceptada')"
-					[invalid]="esInvalido('privacidadAceptada')"
-					[checked]="datos().privacidadAceptada"
-					(balChange)="actualizarPrivacidad($event)"
-					>{{ t('privacidad.label') }}</bal-checkbox
-				></bal-field-control
+		<ds-checkbox-group
+			name="privacidadAceptada"
+			[invalid]="esInvalido('privacidadAceptada')"
+			[invalidText]="t('errors.privacidad')"
+		>
+			<ds-checkbox
+				required="true"
+				[disabled]="bloqueado('privacidadAceptada')"
+				[invalid]="esInvalido('privacidadAceptada')"
+				[checked]="datos().privacidadAceptada"
+				(dsChange)="actualizarPrivacidad($event)"
+				>{{ t('privacidad.label') }}</ds-checkbox
 			>
-			@if (esInvalido('privacidadAceptada')) {
-				<bal-field-message invalid="true">{{ t('errors.privacidad') }}</bal-field-message>
-			}
-		</bal-field>
+		</ds-checkbox-group>
 	}
 </div>

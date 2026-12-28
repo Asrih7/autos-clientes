@@ -1,13 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import {
-	BalButton,
-	BalCard,
-	BalCardContent,
-	BalCheckbox,
-	BalHeading,
-	BalIcon,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+	DsButton,
+	DsCard,
+	DsCardContent,
+	DsCheckbox,
+	DsHeading,
+	DsIcon
+} from '@helvetia-design/angular';
+import type { DsCheckboxCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
 	CoberturaOpcional,
@@ -23,12 +23,12 @@ import { TranslocoDirective } from '@jsverse/transloco';
 @Component({
 	selector: 'lib-step-p18-coberturas-opcionales',
 	imports: [
-		BalButton,
-		BalCard,
-		BalCardContent,
-		BalCheckbox,
-		BalHeading,
-		BalIcon,
+		DsButton,
+		DsCard,
+		DsCardContent,
+		DsCheckbox,
+		DsHeading,
+		DsIcon,
 		HelpPopoverComponent,
 		VehiclePriceSummaryComponent,
 		TranslocoDirective
@@ -65,7 +65,7 @@ export class Step18CoberturasOpcionales {
 		this.precioTarificado() ?? getPrecioMostradoModalidad(this.modalidad(), this.contratacionStore.state())
 	);
 	protected readonly literalBoton = computed(() =>
-		this.recalculando() ? 'Recalculando...' : 'Siguiente'
+		this.recalculando() ? 'Recalculando...' : this.requiereRecalculo() ? 'Recalcular' : 'Siguiente'
 	);
 
 	constructor() {
@@ -92,8 +92,8 @@ export class Step18CoberturasOpcionales {
 		this.coberturasTarificadas.set([...initiallySelected]);
 	}
 
-	protected cambiarCobertura(cobertura: CoberturaOpcional, event: Event): void {
-		const marcada = Boolean(parseCustomEvent(event));
+	protected cambiarCobertura(cobertura: CoberturaOpcional, event: DsCheckboxCustomEvent<boolean>): void {
+		const marcada = Boolean(event.detail);
 		this.coberturasService.cambiarSeleccion(cobertura.codigo, marcada);
 
 		const codigoEscenario = this.modalidad()?.codigo;

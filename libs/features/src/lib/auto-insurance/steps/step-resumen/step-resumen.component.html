@@ -1,26 +1,26 @@
 <section class="resumen w-full" *transloco="let t; prefix: 'tarificacion.resumen'">
 	@if (errorContratacion()) {
-		<bal-notification color="danger" class="w-full" role="alert">
+		<ds-notification color="danger" class="w-full" role="alert">
 			{{ t('temporarily_unavailable') }}
-		</bal-notification>
+		</ds-notification>
 	} @else {
 	<header class="resumen__hero bg-primary-1 p-x-large mb-x-large">
 		<div class="resumen__hero-icon color-primary" aria-hidden="true">
-			<bal-icon name="check-circle" size="large"></bal-icon>
+			<ds-icon name="check-circle" size="xl"></ds-icon>
 		</div>
 		<div>
 			<p class="font-weight-bold color-primary m-0 mb-x-small">{{ t('eyebrow') }}</p>
-			<bal-heading level="h1" space="none" class="title text-xx-large">
+			<ds-heading level="h1" space="none" class="ds-title app-step-title">
 				{{ nombre() ? t('greeting_named', { name: nombre() }) : t('greeting') }}
-			</bal-heading>
-			<p class="text-large m-0 mt-small">{{ t('intro') }}</p>
+			</ds-heading>
+			<p class="app-step-subtitle">{{ t('intro') }}</p>
 		</div>
 	</header>
 
-	<bal-notification color="info" class="w-full mb-x-large">
+	<ds-notification color="info" class="w-full mb-x-large">
 		<strong>{{ t('status_title') }}</strong>
 		<p class="m-0">{{ t('status_body') }}</p>
-	</bal-notification>
+	</ds-notification>
 
 	@if (modalidad(); as seleccionada) {
 		<lib-vehicle-price-summary
@@ -34,86 +34,98 @@
 		></lib-vehicle-price-summary>
 	}
 
-	<div class="grid is-multiline align-items-stretch">
-		<div class="col mobile:is-12 desktop:is-7 flex">
-			<bal-card class="w-full h-full">
-				<bal-card-content class="p-large">
-					<bal-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{
+	<div class="ds-grid is-multiline align-items-stretch">
+		<div class="ds-col mobile:is-12 desktop:is-7 flex">
+			<ds-card class="w-full h-full">
+				<ds-card-content class="p-large">
+					<ds-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{
 						t('insurance_title')
-					}}</bal-heading>
-					<bal-data>
-						<bal-data-item>
-							<bal-data-label>{{ t('policy_number') }}</bal-data-label>
-							<bal-data-value>{{ numeroCotizacion() ?? t('pending_issuance') }}</bal-data-value>
-						</bal-data-item>
+					}}</ds-heading>
+					<ds-data>
+						<ds-data-item>
+							<ds-data-label>{{ t('policy_number') }}</ds-data-label>
+							<ds-data-value>{{ numeroPoliza() ?? t('pending_issuance') }}</ds-data-value>
+						</ds-data-item>
 						@if (modalidad(); as seleccionada) {
-							<bal-data-item>
-								<bal-data-label>{{ t('quoted_amount') }}</bal-data-label>
-							<bal-data-value>{{ precio() | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}</bal-data-value>
-							</bal-data-item>
+							<ds-data-item>
+								<ds-data-label>{{ t('quoted_amount') }}</ds-data-label>
+								<ds-data-value>{{ precio() | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}</ds-data-value>
+							</ds-data-item>
 						}
-						<bal-data-item>
-							<bal-data-label>{{ t('start_date') }}</bal-data-label>
-							<bal-data-value>{{ fechaInicio() || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-						<bal-data-item>
-							<bal-data-label>{{ t('renewal_date') }}</bal-data-label>
-							<bal-data-value>{{ t('pending_issuance') }}</bal-data-value>
-						</bal-data-item>
-						<bal-data-item>
-							<bal-data-label>{{ t('bank_account') }}</bal-data-label>
-							<bal-data-value>{{ cuenta() || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-						<bal-data-item>
-							<bal-data-label>{{ t('email') }}</bal-data-label>
-							<bal-data-value multiline="true">{{ email() || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-						<bal-data-item>
-							<bal-data-label>{{ t('phone') }}</bal-data-label>
-							<bal-data-value>{{ telefono() || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-					</bal-data>
-				</bal-card-content>
-			</bal-card>
+						<ds-data-item>
+							<ds-data-label>{{ t('start_date') }}</ds-data-label>
+							<ds-data-value>{{ fechaInicio() || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+						<ds-data-item>
+							<ds-data-label>{{ t('renewal_date') }}</ds-data-label>
+							<ds-data-value>{{ t('pending_issuance') }}</ds-data-value>
+						</ds-data-item>
+						<ds-data-item>
+							<ds-data-label>{{ t('payment_method') }}</ds-data-label>
+							<ds-data-value>{{ medioPago() || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+						@if (esPagoDomiciliado()) {
+							<ds-data-item>
+								<ds-data-label>{{ t('bank_account') }}</ds-data-label>
+								<ds-data-value>{{ cuenta() || t('unavailable') }}</ds-data-value>
+							</ds-data-item>
+						}
+						@if (medioPrimerPago()) {
+							<ds-data-item>
+								<ds-data-label>{{ t('first_payment_method') }}</ds-data-label>
+								<ds-data-value>{{ medioPrimerPago() }}</ds-data-value>
+							</ds-data-item>
+						}
+						<ds-data-item multiline="true">
+							<ds-data-label>{{ t('email') }}</ds-data-label>
+							<ds-data-value>{{ email() || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+						<ds-data-item>
+							<ds-data-label>{{ t('phone') }}</ds-data-label>
+							<ds-data-value>{{ telefono() || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+					</ds-data>
+				</ds-card-content>
+			</ds-card>
 		</div>
-		<div class="col mobile:is-12 desktop:is-5 flex">
-			<bal-card class="w-full h-full">
-				<bal-card-content class="p-large">
-					<bal-heading level="h2" visualLevel="h3" space="none" class="mb-small">{{
+		<div class="ds-col mobile:is-12 desktop:is-5 flex">
+			<ds-card class="w-full h-full">
+				<ds-card-content class="p-large">
+					<ds-heading level="h2" visualLevel="h3" space="none" class="mb-small">{{
 						t('next_steps_title')
-					}}</bal-heading>
+					}}</ds-heading>
 					<p class="m-0 mb-large">{{ t('next_steps_intro') }}</p>
 					<ul class="resumen__steps">
 						<li class="flex align-items-start gap-small mb-normal">
-							<bal-icon name="document" size="small" class="color-primary" aria-hidden="true"></bal-icon>
+							<ds-icon name="document" size="sm" class="color-primary" aria-hidden="true"></ds-icon>
 							<span>{{ t('registration_document') }}</span>
 						</li>
 						<li class="flex align-items-start gap-small mb-normal">
-							<bal-icon name="document" size="small" class="color-primary" aria-hidden="true"></bal-icon>
+							<ds-icon name="document" size="sm" class="color-primary" aria-hidden="true"></ds-icon>
 							<span>{{ t('driving_licenses') }}</span>
 						</li>
 					</ul>
 					<p class="m-0 mb-small">{{ t('email_intro') }}</p>
-					<a class="resumen__email color-primary font-weight-bold" href="mailto:produccion_auto@caser.es">
+					<a class="resumen__email app-focus-ring color-primary font-weight-bold" href="mailto:produccion_auto@caser.es">
 						produccion_auto&#64;caser.es
 					</a>
 					<p class="text-small m-0 mt-small">{{ t('policy_subject_note') }}</p>
 					<p class="m-0 mt-large">{{ t('documents_note') }}</p>
-				</bal-card-content>
-			</bal-card>
+				</ds-card-content>
+			</ds-card>
 		</div>
 	</div>
 
-	<bal-card class="w-full mt-large">
-		<bal-card-content class="p-large">
-			<bal-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{ t('coverages_title') }}</bal-heading>
-			<div class="grid is-multiline">
-				<div class="col mobile:is-12 tablet:is-6">
-					<h3 class="title text-large m-0 mb-normal">{{ t('included_coverages') }}</h3>
+	<ds-card class="w-full mt-large">
+		<ds-card-content class="p-large">
+			<ds-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{ t('coverages_title') }}</ds-heading>
+			<div class="ds-grid is-multiline">
+				<div class="ds-col mobile:is-12 tablet:is-6">
+					<h3 class="ds-title app-block-title m-0 mb-normal">{{ t('included_coverages') }}</h3>
 					<ul class="resumen__coverages">
 						@for (cobertura of coberturasIncluidas(); track cobertura.codigo) {
 							<li class="flex align-items-start gap-small mb-small">
-								<bal-icon name="check" size="small" class="color-primary" aria-hidden="true"></bal-icon>
+								<ds-icon name="check" size="sm" class="color-primary" aria-hidden="true"></ds-icon>
 								<span>{{ cobertura.descripcion }}</span>
 							</li>
 						} @empty {
@@ -121,12 +133,12 @@
 						}
 					</ul>
 				</div>
-				<div class="col mobile:is-12 tablet:is-6">
-					<h3 class="title text-large m-0 mb-normal">{{ t('optional_coverages') }}</h3>
+				<div class="ds-col mobile:is-12 tablet:is-6">
+					<h3 class="ds-title app-block-title m-0 mb-normal">{{ t('optional_coverages') }}</h3>
 					<ul class="resumen__coverages">
 						@for (cobertura of coberturasOpcionales(); track cobertura.codigo) {
 							<li class="flex align-items-start gap-small mb-small">
-								<bal-icon name="check" size="small" class="color-primary" aria-hidden="true"></bal-icon>
+								<ds-icon name="check" size="sm" class="color-primary" aria-hidden="true"></ds-icon>
 								<span>{{ cobertura.descripcion }}</span>
 							</li>
 						} @empty {
@@ -135,83 +147,83 @@
 					</ul>
 				</div>
 			</div>
-		</bal-card-content>
-	</bal-card>
+		</ds-card-content>
+	</ds-card>
 
-	<div class="grid is-multiline align-items-stretch mt-large">
-		<div class="col mobile:is-12 desktop:is-7 flex">
-			<bal-card class="w-full h-full">
-				<bal-card-content class="p-large">
-					<bal-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{
+	<div class="ds-grid is-multiline align-items-stretch mt-large">
+		<div class="ds-col mobile:is-12 desktop:is-7 flex">
+			<ds-card class="w-full h-full">
+				<ds-card-content class="p-large">
+					<ds-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{
 						t('participants_title')
-					}}</bal-heading>
+					}}</ds-heading>
 					@for (persona of intervinientes(); track persona.rol; let last = $last) {
 						<div class="resumen__person" [class.border-bottom-grey]="!last">
-							<h3 class="title text-large m-0 mb-small">{{ t('roles.' + persona.rol) }}</h3>
+							<h3 class="ds-title app-block-title m-0 mb-small">{{ t('roles.' + persona.rol) }}</h3>
 							@if (persona.esTomador) {
 								<p class="m-0">{{ t('same_policyholder') }}</p>
 							} @else {
-								<bal-data>
-									<bal-data-item>
-										<bal-data-label>{{ t('full_name') }}</bal-data-label>
-										<bal-data-value multiline="true">{{ persona.nombre || t('unavailable') }}</bal-data-value>
-									</bal-data-item>
-									<bal-data-item>
-										<bal-data-label>{{ t('document_id') }}</bal-data-label>
-										<bal-data-value>{{ persona.documento || t('unavailable') }}</bal-data-value>
-									</bal-data-item>
-									<bal-data-item>
-										<bal-data-label>{{ t('birth_date') }}</bal-data-label>
-										<bal-data-value>{{ persona.fechaNacimiento || t('unavailable') }}</bal-data-value>
-									</bal-data-item>
-									<bal-data-item>
-										<bal-data-label>{{ t('license_date') }}</bal-data-label>
-										<bal-data-value>{{ persona.fechaCarnet || t('unavailable') }}</bal-data-value>
-									</bal-data-item>
-								</bal-data>
+								<ds-data>
+									<ds-data-item multiline="true">
+										<ds-data-label>{{ t('full_name') }}</ds-data-label>
+										<ds-data-value>{{ persona.nombre || t('unavailable') }}</ds-data-value>
+									</ds-data-item>
+									<ds-data-item>
+										<ds-data-label>{{ t('document_id') }}</ds-data-label>
+										<ds-data-value>{{ persona.documento || t('unavailable') }}</ds-data-value>
+									</ds-data-item>
+									<ds-data-item>
+										<ds-data-label>{{ t('birth_date') }}</ds-data-label>
+										<ds-data-value>{{ persona.fechaNacimiento || t('unavailable') }}</ds-data-value>
+									</ds-data-item>
+									<ds-data-item>
+										<ds-data-label>{{ t('license_date') }}</ds-data-label>
+										<ds-data-value>{{ persona.fechaCarnet || t('unavailable') }}</ds-data-value>
+									</ds-data-item>
+								</ds-data>
 							}
 						</div>
 					}
-				</bal-card-content>
-			</bal-card>
+				</ds-card-content>
+			</ds-card>
 		</div>
-		<div class="col mobile:is-12 desktop:is-5 flex">
-			<bal-card class="w-full h-full">
-				<bal-card-content class="p-large">
-					<bal-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{ t('vehicle_title') }}</bal-heading>
-					<bal-data>
-						<bal-data-item>
-							<bal-data-label>{{ t('brand') }}</bal-data-label>
-							<bal-data-value>{{ vehiculo().marca || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-						<bal-data-item>
-							<bal-data-label>{{ t('model') }}</bal-data-label>
-							<bal-data-value>{{ vehiculo().modelo || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
+		<div class="ds-col mobile:is-12 desktop:is-5 flex">
+			<ds-card class="w-full h-full">
+				<ds-card-content class="p-large">
+					<ds-heading level="h2" visualLevel="h3" space="none" class="mb-large">{{ t('vehicle_title') }}</ds-heading>
+					<ds-data>
+						<ds-data-item>
+							<ds-data-label>{{ t('brand') }}</ds-data-label>
+							<ds-data-value>{{ vehiculo().marca || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+						<ds-data-item>
+							<ds-data-label>{{ t('model') }}</ds-data-label>
+							<ds-data-value>{{ vehiculo().modelo || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
 						@if (vehiculo().version) {
-							<bal-data-item>
-								<bal-data-label>{{ t('version') }}</bal-data-label>
-								<bal-data-value multiline="true">{{ vehiculo().version }}</bal-data-value>
-							</bal-data-item>
+							<ds-data-item multiline="true">
+								<ds-data-label>{{ t('version') }}</ds-data-label>
+								<ds-data-value>{{ vehiculo().version }}</ds-data-value>
+							</ds-data-item>
 						}
 						@if (vehiculo().puertas) {
-							<bal-data-item>
-								<bal-data-label>{{ t('doors') }}</bal-data-label>
-								<bal-data-value>{{ vehiculo().puertas }}</bal-data-value>
-							</bal-data-item>
+							<ds-data-item>
+								<ds-data-label>{{ t('doors') }}</ds-data-label>
+								<ds-data-value>{{ vehiculo().puertas }}</ds-data-value>
+							</ds-data-item>
 						}
-						<bal-data-item>
-							<bal-data-label>{{ t('registration') }}</bal-data-label>
-							<bal-data-value>{{ vehiculoSlice().matricula || t('unavailable') }}</bal-data-value>
-						</bal-data-item>
-					</bal-data>
-				</bal-card-content>
-			</bal-card>
+						<ds-data-item>
+							<ds-data-label>{{ t('registration') }}</ds-data-label>
+							<ds-data-value>{{ vehiculoSlice().matricula || t('unavailable') }}</ds-data-value>
+						</ds-data-item>
+					</ds-data>
+				</ds-card-content>
+			</ds-card>
 		</div>
 	</div>
 
 	<div class="flex justify-content-center mt-x-large">
-		<bal-button color="info" outlined="true" (click)="volver()">{{ t('review_details') }}</bal-button>
+		<ds-button color="secondary" (click)="volver()">{{ t('review_details') }}</ds-button>
 	</div>
 	}
 </section>

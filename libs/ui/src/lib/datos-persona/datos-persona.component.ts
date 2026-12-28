@@ -13,20 +13,23 @@ import {
 	signal,
 	viewChild
 } from '@angular/core';
+import type {
+	DsCheckboxCustomEvent,
+	DsDatepickerCustomEvent,
+	DsInputCustomEvent,
+	DsRadioGroupCustomEvent,
+	DsSelectCustomEvent
+} from '@helvetia-design/core';
 import {
-	BalCheckbox,
-	BalDate,
-	BalField,
-	BalFieldControl,
-	BalFieldLabel,
-	BalFieldMessage,
-	BalInput,
-	BalRadio,
-	BalRadioGroup,
-	BalSelect,
-	BalSelectOption,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+	DsCheckbox,
+	DsCheckboxGroup,
+	DsDatepicker,
+	DsInput,
+	DsRadio,
+	DsRadioGroup,
+	DsSelect,
+	DsSelectOption
+} from '@helvetia-design/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
 	DatosPersona,
@@ -46,17 +49,14 @@ import {
 	selector: 'lib-datos-persona',
 	host: { class: 'w-full' },
 	imports: [
-		BalCheckbox,
-		BalDate,
-		BalField,
-		BalFieldControl,
-		BalFieldLabel,
-		BalFieldMessage,
-		BalInput,
-		BalRadio,
-		BalRadioGroup,
-		BalSelect,
-		BalSelectOption,
+		DsCheckbox,
+		DsCheckboxGroup,
+		DsDatepicker,
+		DsInput,
+		DsRadio,
+		DsRadioGroup,
+		DsSelect,
+		DsSelectOption,
 		TranslocoDirective
 	],
 	templateUrl: './datos-persona.component.html',
@@ -64,7 +64,7 @@ import {
 })
 export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestroy {
 	private readonly googlePlaces = inject(GooglePlacesAutocompleteService);
-	private readonly direccionInput = viewChild<unknown, ElementRef<BalInputHost>>('direccionInput', {
+	private readonly direccionInput = viewChild<unknown, ElementRef<DsInputHost>>('direccionInput', {
 		read: ElementRef
 	});
 	readonly datos = model.required<DatosPersona>();
@@ -133,9 +133,9 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 		return this.mostrarErrores() && this.resultadoValidacion().camposInvalidos.has(campo);
 	}
 
-	protected actualizarTexto(campo: CampoTextoDatosPersona, event: Event): void {
+	protected actualizarTexto(campo: CampoTextoDatosPersona, event: DsInputCustomEvent<string | null>): void {
 		if (this.bloqueado(campo)) return;
-		const rawValue = parseCustomEvent(event)?.toString() ?? '';
+		const rawValue = event.detail ?? '';
 		let value = campo === 'telefonoMovil' ? normalizarTelefonoMovil(rawValue) : rawValue;
 		if (campo === 'codigoPostal') value = rawValue.replace(/\D/g, '').slice(0, 5);
 		if (campo === 'nif' || campo === 'letra') value = value.toUpperCase();
@@ -143,10 +143,10 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 		this.actualizarDatos({ [campo]: value });
 	}
 
-	protected actualizarDireccion(event: Event): void {
+	protected actualizarDireccion(event: DsInputCustomEvent<string | null>): void {
 		if (this.bloqueado('direccion')) return;
 
-		const direccion = parseCustomEvent(event)?.toString() ?? '';
+		const direccion = event.detail ?? '';
 		const borrarNumero = !direccion.trim() && this.direccionSeleccionadaDesdeGoogle && this.mostrar('numero');
 		this.direccionSeleccionadaDesdeGoogle = false;
 		this.direccionBusqueda = direccion;
@@ -157,7 +157,7 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 		this.actualizarDatos({ direccion, codigoPostal: '', ...(borrarNumero ? { numero: '' } : {}) });
 	}
 
-	protected actualizarNumero(event: Event): void {
+	protected actualizarNumero(event: DsInputCustomEvent<string | null>): void {
 		this.actualizarTexto('numero', event);
 		this.ultimoNumeroResuelto = '';
 		this.requiereCodigoPostalManual.set(false);
@@ -185,33 +185,33 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 		this.actualizarDatos({ codigoPostal: '' });
 	}
 
-	protected actualizarSexo(event: Event): void {
+	protected actualizarSexo(event: DsRadioGroupCustomEvent<unknown>): void {
 		if (this.bloqueado('sexo')) return;
 
-		const value = parseCustomEvent(event)?.toString() ?? '';
+		const value = String(event.detail ?? '');
 		this.actualizarDatos({ sexo: value === 'H' || value === 'M' ? value : null });
 	}
 
-	protected actualizarFecha(campo: 'fechaNacimiento' | 'fechaEmisionCarnet', event: Event): void {
+	protected actualizarFecha(campo: 'fechaNacimiento' | 'fechaEmisionCarnet', event: DsDatepickerCustomEvent<string | null>): void {
 		if (this.bloqueado(campo)) return;
 
-		this.actualizarDatos({ [campo]: parseCustomEvent(event)?.toString() ?? '' });
+		this.actualizarDatos({ [campo]: event.detail ?? '' });
 	}
 
-	protected actualizarPaisTelefono(event: Event): void {
+	protected actualizarPaisTelefono(event: DsSelectCustomEvent<string | string[] | null>): void {
 		if (this.bloqueado('telefonoMovil')) return;
 
-		const codigoPais = parseCustomEvent(event)?.toString() ?? '';
+		const codigoPais = event.detail?.toString() ?? '';
 		const opcion = this.prefijosTelefonicos.find((prefijo) => prefijo.codigoPais === codigoPais);
 		if (!opcion) return;
 
 		this.actualizarDatos({ paisTelefono: opcion.codigoPais, prefijoTelefono: opcion.prefijo });
 	}
 
-	protected actualizarPrivacidad(event: Event): void {
+	protected actualizarPrivacidad(event: DsCheckboxCustomEvent<boolean>): void {
 		if (this.bloqueado('privacidadAceptada')) return;
 
-		this.actualizarDatos({ privacidadAceptada: Boolean(parseCustomEvent(event)) });
+		this.actualizarDatos({ privacidadAceptada: Boolean(event.detail) });
 	}
 
 	private actualizarDatos(cambios: Partial<DatosPersona>): void {
@@ -232,7 +232,7 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 		const primerCampoInvalido = campos.find((campo) => this.resultadoValidacion().camposInvalidos.has(campo));
 		if (!primerCampoInvalido) return;
 
-		const control = document.getElementById(primerCampoInvalido) as BalFocusableControl | null;
+		const control = document.getElementById(primerCampoInvalido) as DsFocusableControl | null;
 		if (!control) return;
 
 		if (typeof control.getInputElement === 'function') {
@@ -284,11 +284,11 @@ export class DatosPersonaComponent implements AfterViewInit, OnChanges, OnDestro
 	}
 }
 
-interface BalInputHost extends HTMLElement {
+interface DsInputHost extends HTMLElement {
 	getInputElement(): Promise<HTMLInputElement>;
 }
 
-interface BalFocusableControl extends HTMLElement {
+interface DsFocusableControl extends HTMLElement {
 	getInputElement?: () => Promise<HTMLInputElement>;
 }
 

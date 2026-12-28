@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BalButton, BalHeading } from '@baloise/ds-angular';
+import { DsButton, DsHeading } from '@helvetia-design/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { ContratacionStore, getPrecioMostradoModalidad, RolesStore, VehiculoStore } from '@mnv-autos-clientes/data';
@@ -8,7 +8,7 @@ import { VehiclePriceSummaryComponent } from '@mnv-autos-clientes/ui';
 @Component({
 	selector: 'lib-step-p19-propietario-conductor',
 	host: { class: 'w-full' },
-	imports: [BalButton, BalHeading, TranslocoDirective, VehiclePriceSummaryComponent],
+	imports: [DsButton, DsHeading, TranslocoDirective, VehiclePriceSummaryComponent],
 	templateUrl: './step-p19-propietario-conductor.component.html'
 })
 export class StepP19PropietarioConductorComponent {

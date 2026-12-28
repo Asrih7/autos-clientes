@@ -1,0 +1,57 @@
+{
+	"extraKnownMarketplaces": {
+		"nx-claude-plugins": {
+			"source": {
+				"source": "github",
+				"repo": "nrwl/nx-ai-agents-config"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"nx@nx-claude-plugins": true
+	},
+	"sandbox": {
+		"filesystem": {
+			"allowRead": [
+				"/tmp/.nx",
+				"~/.nx"
+			],
+			"allowWrite": [
+				"/tmp/.nx",
+				"~/.nx"
+			]
+		},
+		"network": {
+			"allowUnixSockets": [
+				"/tmp/.nx",
+				"~/.nx"
+			]
+		}
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-gate.js\"",
+						"timeout": 1800
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-on-edit.js\"",
+						"timeout": 60
+					}
+				]
+			}
+		]
+	}
+}

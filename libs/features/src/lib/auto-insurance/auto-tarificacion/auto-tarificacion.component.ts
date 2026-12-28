@@ -1,17 +1,17 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {
-	BalButton,
-	BalCard,
-	BalCardContent,
-	BalHeading,
-	BalIcon,
-	BalProgressBar,
-	BalSpinner,
-	BalTag,
-	BalTagGroup
-} from '@baloise/ds-angular';
-import { balBrandIconCarGreen } from '@baloise/ds-brand-icons';
+	DsButton,
+	DsCard,
+	DsCardContent,
+	DsHeading,
+	DsIcon,
+	DsProgressBar,
+	DsSpinner,
+	DsTag,
+	DsTagGroup
+} from '@helvetia-design/angular';
+import { BrandIconCarGreen } from '@helvetia-design/assets';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService, InsuranceFlowService, LoadingService } from '@mnv-autos-clientes/core';
 import { HelpPopoverComponent } from '@mnv-autos-clientes/ui';
@@ -20,18 +20,17 @@ import { HelpPopoverComponent } from '@mnv-autos-clientes/ui';
 	selector: 'lib-auto-tarificacion',
 	imports: [
 		RouterOutlet,
-		BalButton,
-		BalIcon,
-		BalProgressBar,
-		BalSpinner,
-		BalTagGroup,
-		BalTag,
+		DsButton,
+		DsIcon,
+		DsProgressBar,
+		DsSpinner,
+		DsTagGroup,
+		DsTag,
 		HelpPopoverComponent,
 		TranslocoDirective,
-		BalCard,
-		BalCardContent,
-		BalSpinner,
-		BalHeading
+		DsCard,
+		DsCardContent,
+		DsHeading
 	],
 	templateUrl: './auto-tarificacion.component.html',
 	styleUrl: './auto-tarificacion.component.scss'
@@ -42,7 +41,7 @@ export class AutoTarificacionComponent {
 	private readonly loadingService = inject(LoadingService);
 
 	protected readonly isLoading = this.loadingService.isLoading;
-	protected readonly iconoCoche = balBrandIconCarGreen;
+	protected readonly iconoCoche = BrandIconCarGreen;
 
 	progressPercentage = computed(() => {
 		const current = this.navigation.currentStep();

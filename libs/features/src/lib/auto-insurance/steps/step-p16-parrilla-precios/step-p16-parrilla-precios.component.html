@@ -1,14 +1,14 @@
 <section
-	class="grid is-multiline justify-content-center w-full mt-large px-xx-large mobile:px-normal"
+	class="ds-grid is-multiline justify-content-center w-full mt-large px-xx-large mobile:px-normal"
 	*transloco="let t; prefix: 'tarificacion.p16'"
 >
-	<header class="col is-12 flex flex-direction-column align-items-center text-center mb-xx-large">
-		<bal-heading level="h1" space="none" class="title text-xx-large">
+	<header class="ds-col is-12 flex flex-direction-column align-items-center text-center mb-xx-large">
+		<ds-heading level="h1" space="none" class="ds-title app-step-title">
 			{{ t('title') }}
-		</bal-heading>
+		</ds-heading>
 	</header>
 
-	<div class="col is-12 mb-x-large">
+	<div class="ds-col is-12 mb-x-large">
 		<lib-vehicle-price-summary
 			[vehicleTitle]="tituloVehiculo() ?? t('vehicle_fallback')"
 			[vehicleDetail]="detalleVehiculo()"
@@ -19,87 +19,93 @@
 		></lib-vehicle-price-summary>
 	</div>
 
-	<div class="col is-12 flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
-		<bal-button square="true" color="info" icon="nav-go-left" (click)="volver()"></bal-button>
-		<bal-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">
+	<div class="ds-col is-12 flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<ds-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">
 			{{ t('subtitle') }}
-		</bal-heading>
+		</ds-heading>
 	</div>
 
 	@if (errorTarificacion()) {
-		<bal-notification color="danger" class="w-full" role="alert">
+		<ds-notification color="danger" class="w-full" role="alert">
 			{{ t('temporarily_unavailable') }}
-		</bal-notification>
+		</ds-notification>
 	}
 	@else {
 		@if (mostrarSelectorFraccionamiento()) {
-			<div class="col is-12 flex justify-content-center mb-large">
+			<div class="ds-col is-12 flex justify-content-center mb-large">
 				<div class="mobile:w-full tablet:w-6 desktop:w-4">
-					<label for="periodo-cobro" class="text-medium font-weight-bold mb-small">{{ t('fractioned_payment_question') }}</label>
-					<bal-select
+					<ds-select
 						id="periodo-cobro"
+						required="false"
+						[label]="t('fractioned_payment_question')"
 						[value]="periodicidadSeleccionada()"
-						(balChange)="cambiarPeriodoCobro($event)"
+						(dsChange)="cambiarPeriodoCobro($event)"
 					>
 						@for (periodoCobro of periodosCobro(); track periodoCobro.codigo) {
-							<bal-select-option [value]="periodoCobro.codigo" [label]="periodoCobro.descripcion">
+							<ds-select-option [value]="periodoCobro.codigo">
 								{{ periodoCobro.descripcion }}
-							</bal-select-option>
+							</ds-select-option>
 						}
-					</bal-select>
+					</ds-select>
 				</div>
 			</div>
 		}
 		@for (grupo of grupos(); track grupo.codigo) {
 			@let seleccionada = modalidadSeleccionada(grupo);
-			<div class="col mobile:is-12 tablet:is-6 desktop:is-4 flex">
-				<bal-card class="w-full flex flex-direction-column">
-					<bal-card-content class="flex flex-direction-column align-items-center text-center border-bottom-grey p-large">
-						<h2 class="title text-xx-large m-0">{{ grupo.descripcion }}</h2>
+			<div class="ds-col mobile:is-12 tablet:is-6 desktop:is-4 flex">
+				<ds-card class="w-full flex flex-direction-column">
+					<ds-card-content class="flex flex-direction-column align-items-center text-center border-bottom-grey p-large">
+						<h2 class="ds-title app-step-title m-0">{{ grupo.descripcion }}</h2>
 						<p class="text-xx-large font-weight-bold color-primary m-0">{{ formatearPrecio(importeMostrado(seleccionada)) }}</p>
-					</bal-card-content>
+					</ds-card-content>
 
-					<bal-card-content class="flex-1 p-large">
+					<ds-card-content class="flex-1 p-large">
 						<div class="flex flex-direction-column gap-small mb-large">
 							@for (cobertura of seleccionada.coberturasIncluidas; track cobertura.codigo) {
 								<span class="flex align-items-start gap-small">
-									<bal-icon name="check" size="small" class="color-primary"></bal-icon>
+									<ds-icon name="check" size="sm" class="color-primary"></ds-icon>
 									{{ cobertura.descripcion }}
 								</span>
 							}
 						</div>
 
 						@if (grupo.esTodoRiesgo) {
-							<label [for]="'franquicia-' + grupo.codigo" class="text-medium font-weight-bold mb-small">Franquicia</label>
-							<bal-select [id]="'franquicia-' + grupo.codigo" [value]="seleccionada.codigo" (balChange)="cambiarFranquicia(grupo, $event)">
+							<ds-select
+								[id]="'franquicia-' + grupo.codigo"
+								required="false"
+								[label]="t('franquicia')"
+								[value]="seleccionada.codigo"
+								(dsChange)="cambiarFranquicia(grupo, $event)"
+							>
 								@for (modalidad of grupo.modalidades; track modalidad.codigo) {
-									<bal-select-option [value]="modalidad.codigo" [label]="literalFranquicia(modalidad)">
+									<ds-select-option [value]="modalidad.codigo">
 										{{ literalFranquicia(modalidad) }}
-									</bal-select-option>
+									</ds-select-option>
 								}
-							</bal-select>
+							</ds-select>
 						} @else {
 							<div class="flex flex-direction-column gap-small">
 								@for (modalidad of grupo.modalidades.slice(1); track modalidad.codigo; let indice = $index) {
-									<bal-checkbox
+									<ds-checkbox
 										[checked]="modalidadEstaSeleccionada(grupo, modalidad)"
 										[disabled]="debeDeshabilitar(grupo, indice + 1)"
-										(balChange)="cambiarModalidad(grupo, modalidad)"
+										(dsChange)="cambiarModalidad(grupo, modalidad)"
 									>
 										{{ modalidad.descripcion }}
-									</bal-checkbox>
+									</ds-checkbox>
 								}
 							</div>
 						}
-					</bal-card-content>
+					</ds-card-content>
 
-					<bal-card-content class="p-large pt-none">
-						<bal-button color="primary" expanded="true" (click)="contratar(grupo)">Contratar</bal-button>
-					</bal-card-content>
-				</bal-card>
+					<ds-card-content class="p-large pt-none">
+						<ds-button color="primary" wide="true" (click)="contratar(grupo)">{{ t('contratar') }}</ds-button>
+					</ds-card-content>
+				</ds-card>
 			</div>
 		}
-		<div class="col is-12 mt-large">
+		<div class="ds-col is-12 mt-large">
 			<lib-guardar-presupuesto
 				prefijoTraduccion="tarificacion.p16"
 				[emailInicial]="emailPresupuesto()"

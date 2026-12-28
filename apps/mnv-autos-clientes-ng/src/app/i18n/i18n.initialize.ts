@@ -1,16 +1,16 @@
-import { BalConfigService } from '@baloise/ds-angular';
-import { BalConfigState, BalLanguage, onBalConfigChange } from '@baloise/ds-core';
+import { DsConfigService } from '@helvetia-design/angular';
+import { DsConfigState, DsLanguage, onDsConfigChange } from '@helvetia-design/core';
 import { TranslocoService } from '@jsverse/transloco';
 
-export function initializeI18n(transloco: TranslocoService, balConfig: BalConfigService) {
+export function initializeI18n(transloco: TranslocoService, dsConfig: DsConfigService) {
 	return (): Promise<void> => {
-		const activeLanguage = transloco.getActiveLang() as BalLanguage;
-		const allowedLanguages = transloco.getAvailableLangs() as BalLanguage[];
+		const activeLanguage = transloco.getActiveLang() as DsLanguage;
+		const allowedLanguages = transloco.getAvailableLangs() as DsLanguage[];
 
-		balConfig.setLanguage(activeLanguage);
-		balConfig.setAllowedLanguages(allowedLanguages);
+		dsConfig.setLanguage(activeLanguage);
+		dsConfig.setAllowedLanguages(allowedLanguages);
 
-		onBalConfigChange((config: BalConfigState) => {
+		onDsConfigChange((config: DsConfigState) => {
 			const available = transloco.getAvailableLangs() as string[];
 			if (transloco.getActiveLang() !== config.language && available.includes(config.language)) {
 				transloco.setActiveLang(config.language);
@@ -18,7 +18,7 @@ export function initializeI18n(transloco: TranslocoService, balConfig: BalConfig
 		});
 
 		transloco.langChanges$.subscribe((value) => {
-			balConfig.setLanguage(value as BalLanguage);
+			dsConfig.setLanguage(value as DsLanguage);
 		});
 
 		return Promise.resolve();

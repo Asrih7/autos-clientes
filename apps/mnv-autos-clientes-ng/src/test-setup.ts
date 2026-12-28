@@ -5,7 +5,7 @@ import { setupTestBed } from '@analogjs/vitest-angular/setup-testbed';
 // Allow self-signed certificates in test environment (corporate network)
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
-// Mock HTMLCanvasElement.getContext for jsdom (used by Lottie animations in Baloise DS)
+// Mock HTMLCanvasElement.getContext for jsdom (used by Lottie animations in Helvetia DS)
 Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
 	value: () => ({
 		fillStyle: '',

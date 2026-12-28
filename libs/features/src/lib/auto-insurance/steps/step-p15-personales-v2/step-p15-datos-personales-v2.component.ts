@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { BalButton, BalCard, BalCardContent, BalCheckbox, BalField, BalFieldControl, BalFieldMessage, parseCustomEvent } from '@baloise/ds-angular';
+import { DsButton, DsCard, DsCardContent, DsCheckbox, DsCheckboxGroup } from '@helvetia-design/angular';
+import type { DsCheckboxCustomEvent } from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { CorePersistenceStore } from '@mnv-autos-clientes/data';
@@ -14,9 +15,8 @@ import { DatosPersonaComponent } from '@mnv-autos-clientes/ui';
 @Component({
 	selector: 'lib-step-p15-datos-personales-v2',
 	host: { class: 'w-full' },
-	imports: [BalButton, BalCard, BalCardContent, BalCheckbox, BalField, BalFieldControl, BalFieldMessage, DatosPersonaComponent, TranslocoDirective],
-	templateUrl: './step-p15-datos-personales-v2.component.html',
-	styleUrl: './step-p15-datos-personales-v2.component.scss'
+	imports: [DsButton, DsCard, DsCardContent, DsCheckbox, DsCheckboxGroup, DatosPersonaComponent, TranslocoDirective],
+	templateUrl: './step-p15-datos-personales-v2.component.html'
 })
 export class StepP15DatosPersonalesV2Component {
 	private readonly navigation = inject(InsuranceNavigationService);
@@ -69,12 +69,12 @@ export class StepP15DatosPersonalesV2Component {
 		});
 	}
 
-	protected actualizarPrivacidad(event: Event): void {
-		this.actualizarDatos({ ...this.datos(), privacidadAceptada: Boolean(parseCustomEvent(event)) });
+	protected actualizarPrivacidad(event: DsCheckboxCustomEvent<boolean>): void {
+		this.actualizarDatos({ ...this.datos(), privacidadAceptada: Boolean(event.detail) });
 	}
 
 	private focusPrivacyCheckbox(): void {
-		(document.querySelector('bal-checkbox[name="privacidadAceptada"]') as HTMLElement | null)?.focus();
+		(document.querySelector('ds-checkbox-group[name="privacidadAceptada"] ds-checkbox') as HTMLElement | null)?.focus();
 	}
 
 }

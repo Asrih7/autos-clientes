@@ -1,17 +1,17 @@
 import { Component, computed, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import {
-	BalButton,
-	BalCard,
-	BalCardContent,
-	BalData,
-	BalDataItem,
-	BalDataLabel,
-	BalDataValue,
-	BalHeading,
-	BalIcon,
-	BalNotification
-} from '@baloise/ds-angular';
+	DsButton,
+	DsCard,
+	DsCardContent,
+	DsData,
+	DsDataItem,
+	DsDataLabel,
+	DsDataValue,
+	DsHeading,
+	DsIcon,
+	DsNotification
+} from '@helvetia-design/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
@@ -49,16 +49,16 @@ interface IntervinienteResumen {
 @Component({
 	selector: 'lib-step-resumen',
 	imports: [
-		BalButton,
-		BalCard,
-		BalCardContent,
-		BalData,
-		BalDataItem,
-		BalDataLabel,
-		BalDataValue,
-		BalHeading,
-		BalIcon,
-		BalNotification,
+		DsButton,
+		DsCard,
+		DsCardContent,
+		DsData,
+		DsDataItem,
+		DsDataLabel,
+		DsDataValue,
+		DsHeading,
+		DsIcon,
+		DsNotification,
 		CurrencyPipe,
 		TranslocoDirective,
 		VehiclePriceSummaryComponent
@@ -81,13 +81,25 @@ export class StepResumenComponent {
 
 	protected readonly modalidad = computed(() => this.contratacionSlice().modalidadSeleccionada ?? null);
 	protected readonly precio = computed(() => getPrecioMostradoModalidad(this.modalidad(), this.contratacionSlice()));
-	protected readonly numeroCotizacion = computed(() => this.contratacionSlice().contratacionRealizada?.numeroCotizacion);
+	protected readonly numeroPoliza = computed(() => this.contratacionSlice().contratacionRealizada?.numPoliza);
 	protected readonly errorContratacion = computed(() => this.contratacionSlice().errorContratacion === true);
 
 	protected readonly tomador = computed(() => assembleDatosTomador(this.coreStore.globalSnapshot()));
 	protected readonly nombre = computed(() => this.tomador().nombre.trim());
 	protected readonly fechaInicio = computed(() => formatearFechaIso(this.contratacionSlice().fechaEfectoPoliza));
 	protected readonly cuenta = computed(() => enmascararIban(this.contratacionSlice().iban));
+	protected readonly medioPago = computed(() => {
+		const contratacion = this.contratacionSlice();
+		return contratacion.metodoPagoDescripcion ?? this.descripcionMedioPago(contratacion.metodoPago);
+	});
+	protected readonly medioPrimerPago = computed(() => {
+		const contratacion = this.contratacionSlice();
+		return contratacion.metodoPrimerPagoDescripcion ?? this.descripcionMedioPago(contratacion.metodoPrimerPago);
+	});
+	protected readonly esPagoDomiciliado = computed(() => {
+		const codigo = this.contratacionSlice().metodoPago?.toUpperCase() ?? '';
+		return codigo === 'BANC' || codigo === 'CUENTA_BANCARIA' || codigo.includes('DOMICIL') || codigo.includes('CUENTA');
+	});
 	protected readonly email = computed(() => enmascararEmail(this.tomador().email));
 	protected readonly telefono = computed(() =>
 		enmascararTelefono(this.tomador().prefijoTelefono, this.tomador().telefonoMovil)
@@ -184,5 +196,20 @@ export class StepResumenComponent {
 			fechaNacimiento: formatearFechaIso(persona.fechaNacimiento),
 			fechaCarnet: formatearFechaIso(persona.fechaEmisionCarnet)
 		};
+	}
+
+	private descripcionMedioPago(codigo?: string): string {
+		switch (codigo?.toUpperCase()) {
+			case 'BANC':
+			case 'CUENTA_BANCARIA':
+				return 'Cuenta bancaria';
+			case 'CARD':
+			case 'TARJETA':
+				return 'Pago con tarjeta';
+			case 'BIZUM':
+				return 'Pago con Bizum';
+			default:
+				return codigo ?? '';
+		}
 	}
 }

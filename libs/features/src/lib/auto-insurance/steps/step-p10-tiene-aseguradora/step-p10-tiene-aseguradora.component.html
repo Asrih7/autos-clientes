@@ -1,24 +1,22 @@
 <div class="flex flex-direction-column align-items-center justify-content-center w-full py-xx-large gap-large">
 	<div class="flex justify-content-center gap-normal w-max mobile:w-full mobile:flex-direction-column">
-		<bal-button
+		<ds-button
 			class="w-20rem mobile:w-full"
-			[expanded]="true"
-			[color]="respuestaSeleccionada() === true ? 'primary' : 'info'"
-			[outlined]="respuestaSeleccionada() !== true"
+			[wide]="true"
+			[color]="respuestaSeleccionada() === true ? 'primary' : 'secondary'"
 			(click)="seleccionarRespuesta(true)"
 		>
 			Sí
-		</bal-button>
+		</ds-button>
 
-		<bal-button
+		<ds-button
 			class="w-20rem mobile:w-full"
-			[expanded]="true"
-			[color]="respuestaSeleccionada() === false ? 'primary' : 'info'"
-			[outlined]="respuestaSeleccionada() !== false"
+			[wide]="true"
+			[color]="respuestaSeleccionada() === false ? 'primary' : 'secondary'"
 			(click)="seleccionarRespuesta(false)"
 		>
 			No
-		</bal-button>
+		</ds-button>
 	</div>
 
 </div>

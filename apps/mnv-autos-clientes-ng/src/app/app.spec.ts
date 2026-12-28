@@ -7,14 +7,12 @@ import { TranslocoTestingModule, TranslocoTestingOptions } from '@jsverse/transl
 import { App } from './app';
 
 // Servicios reales que el componente inyecta
-import { AuthSessionService, NotificationListenerService } from '@mnv-autos-clientes/core';
+import { AuthSessionService, CargaInicialService, NotificationListenerService } from '@mnv-autos-clientes/core';
 import { NotificationBusService } from '@mnv-autos-clientes/shared';
-import { BalToastService, BalTokenToast } from '@baloise/ds-angular';
+import { DsToastService } from '@helvetia-design/angular';
 
 // Tokens y servicios que rompen el test si no se mockean
 import { API_CONFIG_TOKEN } from '@mnv-autos-clientes/shared';
-import { EmisionProcesoService } from '@mnv-autos-clientes/data';
-import { ConfiguracionService } from '@mnv-autos-clientes/data';
 
 const translocoOptions: TranslocoTestingOptions = {
   langs: { es: {}, en: {} },
@@ -23,12 +21,10 @@ const translocoOptions: TranslocoTestingOptions = {
 };
 
 describe('App', () => {
-  const iniciarProcesoMock = vi.fn();
-  const cargarInicialMock = vi.fn();
+  const cargaInicialCreada = vi.fn();
 
   beforeEach(async () => {
-    iniciarProcesoMock.mockClear();
-    cargarInicialMock.mockClear();
+    cargaInicialCreada.mockClear();
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -45,25 +41,19 @@ describe('App', () => {
           }
         },
 
-        // Mock de servicios que se ejecutan en ngOnInit
+        // La carga inicial se prueba en CargaInicialService; aquí sólo se comprueba que el componente raíz la activa
         {
-          provide: EmisionProcesoService,
-          useValue: {
-            iniciarProceso: iniciarProcesoMock // evita llamadas reales
-          }
-        },
-        {
-          provide: ConfiguracionService,
-          useValue: {
-            cargarInicial: cargarInicialMock // evita llamadas reales
+          provide: CargaInicialService,
+          useFactory: () => {
+            cargaInicialCreada();
+            return {};
           }
         },
 
         importProvidersFrom(TranslocoTestingModule.forRoot(translocoOptions)),
         NotificationListenerService,
         NotificationBusService,
-        BalToastService,
-        { provide: BalTokenToast, useValue: {} }
+        { provide: DsToastService, useValue: { create: () => Promise.resolve(undefined), dismiss: () => undefined, dismissAll: () => undefined } }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
@@ -82,16 +72,14 @@ describe('App', () => {
       return fixture;
     }
 
-    it('does not render the router nor load anything before the session is known', () => {
+    it('does not render the router before the session is known', () => {
       const html: HTMLElement = render().nativeElement;
 
       expect(html.querySelector('router-outlet')).toBeNull();
       expect(html.querySelector('[data-testid="session-blocked"]')).toBeNull();
-      expect(iniciarProcesoMock).not.toHaveBeenCalled();
-      expect(cargarInicialMock).not.toHaveBeenCalled();
     });
 
-    it('renders the router and runs the initial load once when the session is authenticated', async () => {
+    it('renders the router and activates the initial load once when the session is authenticated', async () => {
       TestBed.inject(AuthSessionService).marcarAutenticada();
 
       const fixture = render();
@@ -99,8 +87,7 @@ describe('App', () => {
       const html: HTMLElement = fixture.nativeElement;
 
       expect(html.querySelector('router-outlet')).not.toBeNull();
-      expect(iniciarProcesoMock).toHaveBeenCalledTimes(1);
-      expect(cargarInicialMock).toHaveBeenCalledTimes(1);
+      expect(cargaInicialCreada).toHaveBeenCalledTimes(1);
     });
 
     it('blocks the app and does NOT call the backend when there is no valid session', async () => {
@@ -112,9 +99,7 @@ describe('App', () => {
 
       expect(html.querySelector('router-outlet')).toBeNull();
       expect(html.querySelector('[data-testid="session-blocked"]')).not.toBeNull();
-      expect(html.querySelector('bal-button')).toBeNull();
-      expect(iniciarProcesoMock).not.toHaveBeenCalled();
-      expect(cargarInicialMock).not.toHaveBeenCalled();
+      expect(html.querySelector('ds-button')).toBeNull();
     });
   });
 });

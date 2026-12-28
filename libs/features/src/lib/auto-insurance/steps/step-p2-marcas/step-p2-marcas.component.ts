@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BalSelect, BalSelectOption } from '@baloise/ds-angular';
+import { DsSelect, DsSelectOption } from '@helvetia-design/angular';
+import type { DsSelectCustomEvent } from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { Marca, P2MarcasService } from '@mnv-autos-clientes/data';
@@ -8,9 +9,8 @@ import { ElementoGrid, GridTarjetasComponent } from '@mnv-autos-clientes/ui';
 
 @Component({
 	selector: 'lib-step-p2-marcas',
-	imports: [BalSelect, BalSelectOption, TranslocoDirective, GridTarjetasComponent],
-	templateUrl: './step-p2-marcas.component.html',
-	styleUrl: './step-p2-marcas.component.scss'
+	imports: [DsSelect, DsSelectOption, TranslocoDirective, GridTarjetasComponent],
+	templateUrl: './step-p2-marcas.component.html'
 })
 export class StepP2MarcasComponent implements OnInit {
 	private readonly marcasService = inject(P2MarcasService);
@@ -37,9 +37,11 @@ export class StepP2MarcasComponent implements OnInit {
 		this.navigation.next();
 	}
 
-	protected onSelectUpdate(event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>): void {
+	protected onSelectUpdate(event: DsSelectCustomEvent<string | string[] | null>): void {
 		const marcaIdSelected = event.detail;
 		if (!marcaIdSelected) return;
+		// ds-select también emite dsChange al fijar el valor desde código; el select heredado solo emitía por acción del usuario.
+		if (marcaIdSelected === this.marcaSeleccionada()?.id) return;
 
 		const marcaObjeto = this.marcasSelect().find((m) => m.id === marcaIdSelected);
 		if (marcaObjeto) {

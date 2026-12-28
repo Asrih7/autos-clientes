@@ -1,5 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { BalSelect, BalSelectOption } from '@baloise/ds-angular';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { DsSelect, DsSelectOption } from '@helvetia-design/angular';
+import type { DsSelectCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { Aseguradora, P11AseguradorasService } from '@mnv-autos-clientes/data';
 import { ElementoGrid, GridTarjetasComponent } from '@mnv-autos-clientes/ui';
@@ -7,9 +9,8 @@ import { ElementoGrid, GridTarjetasComponent } from '@mnv-autos-clientes/ui';
 @Component({
 	selector: 'lib-step-p11-lista-aseguradoras',
 	host: { class: 'w-full' },
-	imports: [BalSelect, BalSelectOption, GridTarjetasComponent],
-	templateUrl: './step-p11-lista-aseguradoras.component.html',
-	styleUrl: './step-p11-lista-aseguradoras.component.scss'
+	imports: [DsSelect, DsSelectOption, GridTarjetasComponent, TranslocoPipe],
+	templateUrl: './step-p11-lista-aseguradoras.component.html'
 })
 export class StepP11ListaAseguradorasComponent implements OnInit {
 	private readonly aseguradorasService = inject(P11AseguradorasService);
@@ -36,9 +37,11 @@ export class StepP11ListaAseguradorasComponent implements OnInit {
 		});
 	}
 
-	protected onSelectUpdate(event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>): void {
+	protected onSelectUpdate(event: DsSelectCustomEvent<string | string[] | null>): void {
 		const id = event.detail;
 		if (!id || Array.isArray(id)) return;
+		// ds-select también emite dsChange al fijar el valor desde código; el select heredado solo emitía por acción del usuario.
+		if (id === this.aseguradoraSeleccionada()?.id) return;
 
 		const aseguradora = this.aseguradorasSelect().find((item) => item.id === id);
 		if (aseguradora) this.seleccionarAseguradora(aseguradora);

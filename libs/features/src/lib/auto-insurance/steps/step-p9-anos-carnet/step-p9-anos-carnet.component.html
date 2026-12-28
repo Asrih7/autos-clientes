@@ -1,15 +1,25 @@
 <div class="flex flex-direction-column align-items-center justify-content-center w-full py-xx-large gap-large">
 	<div class="flex align-items-center justify-content-center gap-large w-max mobile:w-full">
-		<bal-button color="info" square="true" [disabled]="edadCarnet() <= 18" (click)="disminuirEdad()">-</bal-button>
+		<ds-button color="secondary" square="true" [disabled]="edadCarnet() <= 18" (click)="disminuirEdad()">-</ds-button>
 		<div class="w-18rem mobile:w-auto mobile:flex-1 mobile:min-w-0">
-			<bal-input class="w-full" type="number" min="18" [value]="edadCarnet()" [invalid]="showError() && edadInvalida()" (balInput)="onAgeInput($event)"></bal-input>
+			<ds-input
+				class="w-full"
+				required="false"
+				type="number"
+				min="18"
+				[value]="edadCarnet().toString()"
+				[invalid]="showError() && edadInvalida()"
+				(dsInput)="onAgeInput($event)"
+			></ds-input>
 		</div>
-		<bal-button color="info" square="true" (click)="aumentarEdad()">+</bal-button>
+		<ds-button color="secondary" square="true" (click)="aumentarEdad()">+</ds-button>
 	</div>
 
 	@if (showError() && errorMessage()) {
-		<span class="text-hint text-small font-weight-bold color-danger">{{ errorMessage() }}</span>
+		<span class="text-hint text-small font-weight-bold color-danger">{{ errorMessage()! | transloco }}</span>
 	}
 
-	<bal-button color="primary" [disabled]="edadInvalida()" (click)="avanzar()">Siguiente</bal-button>
+	<ds-button color="primary" [disabled]="edadInvalida()" (click)="avanzar()">{{
+		'tarificacion.navigation.next' | transloco
+	}}</ds-button>
 </div>

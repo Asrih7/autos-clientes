@@ -3,8 +3,9 @@
 		<div class="flex justify-content-center w-max mobile:w-full mobile:flex-direction-column mobile:gap-normal gap-none">
 			<div class="flex flex-direction-column w-14rem mobile:w-full mobile:min-w-0">
 				<span class="text-small text-grey mb-xx-small">{{ t('day') }}</span>
-				<bal-input
+				<ds-input
 					class="w-full"
+					required="false"
 					#dayInput
 					[attr.aria-label]="t('day')"
 					autofocus="true"
@@ -13,13 +14,14 @@
 					maxlength="2"
 					placeholder="DD"
 					[value]="day()"
-					(balInput)="onDayInput($event)"
-				></bal-input>
+					(dsInput)="onDayInput($event)"
+				></ds-input>
 			</div>
 			<div class="flex flex-direction-column w-14rem mobile:w-full mobile:min-w-0">
 				<span class="text-small text-grey mb-xx-small">{{ t('month') }}</span>
-				<bal-input
+				<ds-input
 					class="w-full"
+					required="false"
 					#monthInput
 					[attr.aria-label]="t('month')"
 					type="text"
@@ -27,22 +29,23 @@
 					maxlength="2"
 					placeholder="MM"
 					[value]="month()"
-					(balInput)="onMonthInput($event)"
-				></bal-input>
+					(dsInput)="onMonthInput($event)"
+				></ds-input>
 			</div>
 			<div class="flex flex-direction-column w-14rem mobile:w-full mobile:min-w-0">
 				<span class="text-small text-grey mb-xx-small">{{ t('year') }}</span>
-				<bal-input
+				<ds-input
 					class="w-full"
+					required="false"
 					#yearInput
 					[attr.aria-label]="t('year')"
 					type="text"
 					inputmode="numeric"
 					maxlength="4"
-					placeholder="AAAA"
+					[placeholder]="'tarificacion.generico.formato_anio' | transloco"
 					[value]="year()"
-					(balInput)="onYearInput($event)"
-				></bal-input>
+					(dsInput)="onYearInput($event)"
+				></ds-input>
 			</div>
 		</div>
 

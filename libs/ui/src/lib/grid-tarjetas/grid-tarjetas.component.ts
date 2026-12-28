@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { BalCard, BalCardContent } from '@baloise/ds-angular';
+import { DsCard, DsCardContent } from '@helvetia-design/angular';
 
 /** Maximum number of cards rendered by the standard 5-column, 3-row grid. */
 export const GRID_TARJETAS_DEFAULT_MAX_ELEMENTOS = 15;
@@ -14,7 +14,7 @@ export interface ElementoGrid {
 
 @Component({
 	selector: 'lib-grid-tarjetas',
-	imports: [BalCard, BalCardContent],
+	imports: [DsCard, DsCardContent],
 	templateUrl: './grid-tarjetas.component.html',
 	styleUrl: './grid-tarjetas.component.scss'
 })

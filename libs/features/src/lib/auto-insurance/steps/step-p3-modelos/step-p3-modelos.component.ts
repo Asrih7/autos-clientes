@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BalSelect, BalSelectOption } from '@baloise/ds-angular';
+import { DsSelect, DsSelectOption } from '@helvetia-design/angular';
+import type { DsSelectCustomEvent } from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { Modelo, P3ModelosService } from '@mnv-autos-clientes/data';
@@ -8,9 +9,8 @@ import { GridTarjetasComponent } from '@mnv-autos-clientes/ui';
 
 @Component({
 	selector: 'lib-step-p3-modelos',
-	imports: [TranslocoDirective, GridTarjetasComponent, BalSelect, BalSelectOption],
-	templateUrl: './step-p3-modelos.component.html',
-	styleUrl: './step-p3-modelos.component.scss'
+	imports: [TranslocoDirective, GridTarjetasComponent, DsSelect, DsSelectOption],
+	templateUrl: './step-p3-modelos.component.html'
 })
 export class StepP3ModelosComponent implements OnInit {
 	private readonly modelosService = inject(P3ModelosService);
@@ -27,7 +27,11 @@ export class StepP3ModelosComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.modelosService.obtenerModelosDisponibles().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+		// El servicio ya publica el motivo en errorMsg; evita que el error llegue sin gestionar.
+		this.modelosService
+			.obtenerModelosDisponibles()
+			.pipe(takeUntilDestroyed(this.destroyRef))
+			.subscribe({ error: () => undefined });
 	}
 
 	protected onCardClick(modelo: Modelo): void {
@@ -35,9 +39,11 @@ export class StepP3ModelosComponent implements OnInit {
 		this.navigation.next();
 	}
 
-	protected onSelectUpdate(event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>): void {
+	protected onSelectUpdate(event: DsSelectCustomEvent<string | string[] | null>): void {
 		const idSelected = event.detail;
 		if (!idSelected) return;
+		// ds-select también emite dsChange al fijar el valor desde código; el select heredado solo emitía por acción del usuario.
+		if (idSelected === this.modeloSeleccionado()?.id) return;
 
 		const modeloObjeto = this.modelosSelect().find((m) => m.id === idSelected);
 		if (modeloObjeto) {

@@ -26,7 +26,7 @@ describe('GridTarjetasComponent', () => {
 		fixture.componentRef.setInput('elementos', [{ id: '1', nombre: 'Marca' }]);
 		fixture.detectChanges();
 
-		const card: HTMLElement | null = fixture.nativeElement.querySelector('bal-card');
+		const card: HTMLElement | null = fixture.nativeElement.querySelector('ds-card');
 		expect(card?.getAttribute('tabindex')).toBe('0');
 		card?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 

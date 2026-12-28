@@ -66,7 +66,9 @@ export function registrarDatosPagoContratacion(
 	iban: string,
 	aceptada: boolean,
 	metodoPago: string,
-	metodoPrimerPago?: string
+	metodoPrimerPago?: string,
+	metodoPagoDescripcion?: string,
+	metodoPrimerPagoDescripcion?: string
 ): ContratacionSlice {
 	return {
 		...slice,
@@ -75,6 +77,8 @@ export function registrarDatosPagoContratacion(
 		iban: iban,
 		metodoPago,
 		metodoPrimerPago,
+		metodoPagoDescripcion,
+		metodoPrimerPagoDescripcion,
 		aceptaciones: {
 			...slice?.aceptaciones,
 			privacidadContratacionAceptada: aceptada,

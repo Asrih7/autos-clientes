@@ -13,18 +13,26 @@ export class CotizacionService extends BaseApiService {
 	private readonly contratacionStore = inject(ContratacionStore);
 	private readonly cache = new Map<string, Observable<CotizacionResponseDto>>();
 
-	cotizar({ incluirEscenarioSeleccionado = true }: { incluirEscenarioSeleccionado?: boolean } = {}): Observable<CotizacionResponseDto> {
+	cotizar(
+		{
+			incluirEscenarioSeleccionado = true,
+			cotizacionCompleta = false
+		}: { incluirEscenarioSeleccionado?: boolean; cotizacionCompleta?: boolean } = {}
+	): Observable<CotizacionResponseDto> {
 		return defer(() => {
 			const body: GestionProyectoRequestDto = mapToCotizacionRequest(this.coreStore.globalSnapshot(), {
 				incluirEscenarioSeleccionado
 			});
-			const cacheKey = JSON.stringify(body);
+			const cacheKey = JSON.stringify({ body, cotizacionCompleta });
 
 			if (this.cache.has(cacheKey)) {
 				return this.cache.get(cacheKey)!;
 			}
 
-			const request$ = this.invocarAutos<CotizacionApiResponseDto>('POST', 'emision/cotizar', { body }).pipe(
+			const request$ = this.invocarAutos<CotizacionApiResponseDto>('POST', 'emision/cotizar', {
+				body,
+				params: { cotizacionCompleta }
+			}).pipe(
 				map((response) => response.body?.salidaPrecio ?? response.salidaPrecio ?? (response as CotizacionResponseDto)),
 				tap((cotizacion) => this.contratacionStore.guardarCotizacionResponse(cotizacion)),
 				shareReplay(1)

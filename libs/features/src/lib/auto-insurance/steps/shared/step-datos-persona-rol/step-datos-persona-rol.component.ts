@@ -1,16 +1,14 @@
 import { Component, computed, inject, input, OnInit, signal, viewChild } from '@angular/core';
 import {
-	BalButton,
-	BalCard,
-	BalCardContent,
-	BalCheckbox,
-	BalField,
-	BalFieldControl,
-	BalFieldMessage,
-	BalHeading,
-	BalNotification,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+	DsButton,
+	DsCard,
+	DsCardContent,
+	DsCheckbox,
+	DsCheckboxGroup,
+	DsHeading,
+	DsNotification
+} from '@helvetia-design/angular';
+import type { DsCheckboxCustomEvent } from '@helvetia-design/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
@@ -35,15 +33,13 @@ import { DatosPersonaComponent, VehiclePriceSummaryComponent } from '@mnv-autos-
 	selector: 'lib-step-datos-persona-rol',
 	host: { class: 'flex w-full' },
 	imports: [
-		BalButton,
-		BalCard,
-		BalCardContent,
-		BalCheckbox,
-		BalField,
-		BalFieldControl,
-		BalFieldMessage,
-		BalHeading,
-		BalNotification,
+		DsButton,
+		DsCard,
+		DsCardContent,
+		DsCheckbox,
+		DsCheckboxGroup,
+		DsHeading,
+		DsNotification,
 		DatosPersonaComponent,
 		TranslocoDirective,
 		VehiclePriceSummaryComponent
@@ -109,8 +105,8 @@ export class StepDatosPersonaRolComponent implements OnInit {
 		this.rolesStore.guardarDatosPersonaRol(this.rol(), datos);
 	}
 
-	protected actualizarPrivacidad(event: Event): void {
-		this.actualizarDatos({ ...this.datos(), privacidadAceptada: Boolean(parseCustomEvent(event)) });
+	protected actualizarPrivacidad(event: DsCheckboxCustomEvent<boolean>): void {
+		this.actualizarDatos({ ...this.datos(), privacidadAceptada: Boolean(event.detail) });
 	}
 
 	protected volver(): void {
@@ -151,7 +147,7 @@ export class StepDatosPersonaRolComponent implements OnInit {
 	private recalcularPrecio(): void {
 		if (this.recalculando()) return;
 		this.recalculando.set(true);
-		this.cotizacion.cotizar().subscribe({
+		this.cotizacion.cotizar({ cotizacionCompleta: false }).subscribe({
 			next: (respuesta) => {
 				const modalidadActual = this.modalidad();
 				const escenario = respuesta.escenarios.find((item) => item.codigo === modalidadActual?.codigo);
@@ -174,7 +170,7 @@ export class StepDatosPersonaRolComponent implements OnInit {
 	}
 
 	private focusPrivacyCheckbox(): void {
-		(document.querySelector('bal-checkbox[name="privacidadAceptada"]') as HTMLElement | null)?.focus();
+		(document.querySelector('ds-checkbox-group[name="privacidadAceptada"] ds-checkbox') as HTMLElement | null)?.focus();
 	}
 
 	protected tituloVehiculo(): string {

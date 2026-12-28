@@ -9,6 +9,7 @@
 		"build": {
 			"executor": "@angular/build:application",
 			"outputs": ["{options.outputPath}"],
+			"defaultConfiguration": "production",
 			"options": {
 				"outputPath": {
 					"base": "dist/repository",
@@ -36,10 +37,17 @@
 						"glob": "**/*",
 						"input": "libs/shared/src/lib/assets/images/aseguradoras",
 						"output": "assets/images/aseguradoras"
+					},
+					{
+						"glob": "*.{woff,woff2}",
+						"input": "node_modules/@helvetia-design/assets/src/fonts",
+						"output": "assets/fonts"
 					}
 				],
-
-				"styles": ["apps/mnv-autos-clientes-ng/src/styles.scss"]
+				"styles": ["apps/mnv-autos-clientes-ng/src/styles.scss"],
+				"stylePreprocessorOptions": {
+					"includePaths": ["node_modules"]
+				}
 			},
 			"configurations": {
 				"docker": {
@@ -77,15 +85,18 @@
 					"extractLicenses": false,
 					"sourceMap": true
 				}
-			},
-			"defaultConfiguration": "production"
+			}
 		},
 		"serve": {
 			"continuous": true,
 			"executor": "@angular/build:dev-server",
+			"defaultConfiguration": "development",
+			"readyWhen": {
+				"signal": true
+			},
 			"options": {
-        		"proxyConfig": "apps/mnv-autos-clientes-ng/proxy.config.json"
-      		},
+				"proxyConfig": "apps/mnv-autos-clientes-ng/proxy.config.json"
+			},
 			"configurations": {
 				"production": {
 					"buildTarget": "mnv-autos-clientes-ng:build:production"
@@ -93,11 +104,20 @@
 				"development": {
 					"buildTarget": "mnv-autos-clientes-ng:build:development"
 				}
-			},
-			"defaultConfiguration": "development"
+			}
 		},
 		"lint": {
-			"executor": "@nx/eslint:lint"
+			"inputs": [
+				"default",
+				"^default",
+				"{workspaceRoot}/.eslintrc.json",
+				"{workspaceRoot}/.eslintignore",
+				"{workspaceRoot}/eslint.config.mjs",
+				"{workspaceRoot}/tools/eslint-rules/**/*",
+				{
+					"externalDependencies": ["eslint"]
+				}
+			]
 		},
 		"serve-static": {
 			"continuous": true,
@@ -107,7 +127,11 @@
 				"port": 4200,
 				"staticFilePath": "dist/repository",
 				"spa": true
-			}
+			},
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"]
 		}
 	}
 }

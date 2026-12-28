@@ -1,20 +1,34 @@
 <div class="flex align-items-center flex-direction-column">
-    <div class="flex w-full gap-large py-xx-large px-xxxx-large mobile:flex-direction-column mobile:px-normal mobile:py-large">
-        <bal-dropdown class="mobile:w-full" placeholder="Mes" [value]="selectedMonth()" (balChange)="onChangeMonth($event)">
-            @for (month of _months; track $index) {
-            <bal-option [value]="$index + 1" [label]="month">
-                {{ month }}
-            </bal-option>
-            }
-        </bal-dropdown>
+	<div
+		class="flex w-full gap-large py-xx-large px-xxxx-large mobile:flex-direction-column mobile:px-normal mobile:py-large"
+	>
+		<ds-select
+			class="mobile:w-full"
+			required="false"
+			[placeholder]="'tarificacion.p4.mes' | transloco"
+			[value]="selectedMonth()?.toString() ?? null"
+			(dsChange)="onChangeMonth($event)"
+		>
+			@for (mes of _meses; track mes) {
+				<ds-select-option [value]="mes.toString()">
+					{{ 'tarificacion.p4.meses.' + (mes - 1) | transloco }}
+				</ds-select-option>
+			}
+		</ds-select>
 
-        <bal-dropdown class="mobile:w-full" placeholder="Año" [value]="selectedYear()" (balChange)="onChangeYear($event)">
-            @for (year of _years; track year) {
-            <bal-option [value]="year" [label]="year.toString()">
-                {{ year }}
-            </bal-option>
-            }
-        </bal-dropdown>
-    </div>
-    <bal-button color="primary" (click)="avanzar()">Siguiente</bal-button>
+		<ds-select
+			class="mobile:w-full"
+			required="false"
+			[placeholder]="'tarificacion.p4.anio' | transloco"
+			[value]="selectedYear()?.toString() ?? null"
+			(dsChange)="onChangeYear($event)"
+		>
+			@for (year of _years; track year) {
+				<ds-select-option [value]="year.toString()">
+					{{ year }}
+				</ds-select-option>
+			}
+		</ds-select>
+	</div>
+	<ds-button color="primary" (click)="avanzar()">{{ 'tarificacion.navigation.next' | transloco }}</ds-button>
 </div>

@@ -1,14 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BalButton, BalCard, BalCardContent, BalInput } from '@baloise/ds-angular';
+import { DsButton, DsCard, DsCardContent, DsInput } from '@helvetia-design/angular';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { P6VersionesService, CarVersion } from '@mnv-autos-clientes/data';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
 	selector: 'lib-step-p6-versiones',
-	imports: [BalButton, BalCard, BalCardContent, BalInput, TranslocoDirective],
+	imports: [DsButton, DsCard, DsCardContent, DsInput, TranslocoDirective],
 	templateUrl: './step-p6-versiones.component.html',
-	styleUrl: './step-p6-versiones.component.scss'
+	styleUrl: './step-p6-versiones.component.scss',
+	host: { class: 'block w-full' }
 })
 export class StepP6VersionesComponent {
 	protected readonly navigation = inject(InsuranceNavigationService);
@@ -61,7 +62,7 @@ export class StepP6VersionesComponent {
 	 * @param ev Evento emitido por el campo de entrada.
 	 */
 	onInputUpdate(ev: CustomEvent): void {
-		this.filterValue.set(String(ev.detail));
+		this.filterValue.set(String(ev.detail ?? ''));
 	}
 
 	/**

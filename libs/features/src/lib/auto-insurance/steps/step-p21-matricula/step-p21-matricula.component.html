@@ -13,65 +13,57 @@
 	></lib-vehicle-price-summary>
 
 	<div class="flex align-items-center w-full border-bottom-grey pb-normal mb-xx-large">
-		<bal-button square="true" color="info" icon="nav-go-left" (click)="volver()"></bal-button>
-		<h2 class="title text-x-large m-0 ml-normal mobile:flex-1 mobile:min-w-0 mobile-step-title">
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<h2 class="ds-title app-section-title m-0 ml-normal mobile:flex-1 mobile:min-w-0 mobile-step-title">
 			{{ t('form_title') }}
 		</h2>
-		<bal-button
+		<ds-button
 			class="ml-auto"
 			square="true"
-			color="info"
-			icon="nav-go-right"
+			color="secondary"
+			icon="caret-right"
 			[disabled]="!puedeAvanzar()"
 			(click)="continuar()"
-		></bal-button>
+		></ds-button>
 	</div>
 
 	<div class="flex flex-direction-column align-items-center w-full">
 		<div class="w-full tablet:w-6">
-			<bal-field required="true" [invalid]="matriculaInvalida() || !!errorMatricula()">
-				<bal-field-label htmlFor="matricula" required="true">{{ t('registration') }}</bal-field-label>
-				<bal-field-control
-					><bal-input
-						id="matricula"
-						type="text"
-						[value]="matricula()"
-						[invalid]="matriculaInvalida() || !!errorMatricula()"
-						[placeholder]="t('registration_placeholder')"
-						(balInput)="actualizarMatricula($event)"
-					></bal-input
-				></bal-field-control>
-				@if (matriculaInvalida()) {
-					<bal-field-message invalid="true">{{ t('required') }}</bal-field-message>
-				}
-				@if (errorMatricula() === 'no-coincide') {
-					<bal-field-message invalid="true">{{ t('registration_vehicle_mismatch') }}</bal-field-message>
-				}
-				@if (errorMatricula() === 'consulta') {
-					<bal-field-message invalid="true">{{ t('registration_validation_error') }}</bal-field-message>
-				}
-			</bal-field>
+			<ds-input
+				class="w-full"
+				id="matricula"
+				type="text"
+				required="true"
+				[label]="t('registration')"
+				[value]="matricula()"
+				[invalid]="matriculaInvalida() || !!errorMatricula()"
+				[invalidText]="
+					matriculaInvalida()
+						? t('required')
+						: errorMatricula() === 'no-coincide'
+							? t('registration_vehicle_mismatch')
+							: errorMatricula() === 'consulta'
+								? t('registration_validation_error')
+								: ''
+				"
+				[placeholder]="t('registration_placeholder')"
+				(dsInput)="actualizarMatricula($event)"
+			></ds-input>
 
-			<bal-field required="true" [invalid]="fechaInvalida()">
-				<bal-field-label htmlFor="fecha-matricula" required="true">{{ t('date_label') }}</bal-field-label>
-				<bal-field-control
-					><bal-date
-						id="fecha-matricula"
-						required="true"
-						triggerIcon="calendar"
-						[value]="fechaMatriculacion()"
-						[invalid]="fechaInvalida()"
-						(balChange)="actualizarFecha($event)"
-					></bal-date
-				></bal-field-control>
-				@if (fechaInvalida()) {
-					<bal-field-message invalid="true">{{ t('date_invalid') }}</bal-field-message>
-				}
-			</bal-field>
+			<ds-datepicker
+				class="w-full"
+				id="fecha-matricula"
+				required="true"
+				[label]="t('date_label')"
+				[value]="fechaMatriculacion()"
+				[invalid]="fechaInvalida()"
+				[invalidText]="fechaInvalida() ? t('date_invalid') : ''"
+				(dsChange)="actualizarFecha($event)"
+			></ds-datepicker>
 		</div>
 	</div>
 
 	<div class="flex justify-content-center mt-x-large">
-		<bal-button color="primary" [disabled]="!puedeAvanzar()" (click)="continuar()">{{ t('next') }}</bal-button>
+		<ds-button color="primary" [disabled]="!puedeAvanzar()" (click)="continuar()">{{ t('next') }}</ds-button>
 	</div>
 </section>

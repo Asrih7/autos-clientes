@@ -3,8 +3,8 @@
 	*transloco="let t; prefix: 'tarificacion.p19'"
 >
 	<div class="flex flex-direction-column align-items-center text-center mb-xx-large">
-		<bal-heading level="h1" space="none" class="title text-xx-large">{{ t('title') }}</bal-heading>
-		<p class="text-large m-0 mt-small">{{ t('subtitle') }}</p>
+		<ds-heading level="h1" space="none" class="ds-title app-step-title">{{ t('title') }}</ds-heading>
+		<p class="app-step-subtitle">{{ t('subtitle') }}</p>
 	</div>
 
 	<lib-vehicle-price-summary
@@ -18,44 +18,42 @@
 	></lib-vehicle-price-summary>
 
 	<div class="flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
-		<bal-button square="true" color="info" icon="nav-go-left" (click)="volver()"></bal-button>
-		<bal-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">{{ t('form_title') }}</bal-heading>
-		<bal-button
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<ds-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">{{ t('form_title') }}</ds-heading>
+		<ds-button
 			class="ml-auto"
 			square="true"
-			color="info"
-			icon="nav-go-right"
+			color="secondary"
+			icon="caret-right"
 			[disabled]="!puedeContinuar()"
 			(click)="continuar()"
-		></bal-button>
+		></ds-button>
 	</div>
 
 	<div class="flex flex-direction-column mobile:w-full tablet:w-8 desktop:w-6 align-self-center gap-x-large">
 		<section class="flex flex-direction-column gap-large" aria-labelledby="tomador-conductor-principal">
-			<bal-heading id="tomador-conductor-principal" level="h3" visualLevel="h4" space="none">
+			<ds-heading id="tomador-conductor-principal" level="h3" visualLevel="h4" space="none">
 				{{ t('conductor_question') }}
-			</bal-heading>
+			</ds-heading>
 			<div class="flex justify-content-center gap-normal w-full mobile:flex-direction-column">
-				<bal-button
+				<ds-button
 					class="w-20rem mobile:w-full"
-					[expanded]="true"
-					[color]="esTomadorConductorPrincipal() === false ? 'primary' : 'info'"
-					[outlined]="esTomadorConductorPrincipal() !== false"
+					[wide]="true"
+					[color]="esTomadorConductorPrincipal() === false ? 'primary' : 'secondary'"
 					[attr.aria-pressed]="esTomadorConductorPrincipal() === false"
 					(click)="seleccionarTomadorConductorPrincipal(false)"
 				>
 					{{ t('no') }}
-				</bal-button>
-				<bal-button
+				</ds-button>
+				<ds-button
 					class="w-20rem mobile:w-full"
-					[expanded]="true"
-					[color]="esTomadorConductorPrincipal() === true ? 'primary' : 'info'"
-					[outlined]="esTomadorConductorPrincipal() !== true"
+					[wide]="true"
+					[color]="esTomadorConductorPrincipal() === true ? 'primary' : 'secondary'"
 					[attr.aria-pressed]="esTomadorConductorPrincipal() === true"
 					(click)="seleccionarTomadorConductorPrincipal(true)"
 				>
 					{{ t('yes') }}
-				</bal-button>
+				</ds-button>
 			</div>
 		</section>
 
@@ -63,30 +61,28 @@
 			class="flex flex-direction-column gap-large border-top-grey pt-x-large"
 			aria-labelledby="tomador-propietario"
 		>
-			<bal-heading id="tomador-propietario" level="h3" visualLevel="h4" space="none">
+			<ds-heading id="tomador-propietario" level="h3" visualLevel="h4" space="none">
 				{{ t('owner_question') }}
-			</bal-heading>
+			</ds-heading>
 			<div class="flex justify-content-center gap-normal w-full mobile:flex-direction-column">
-				<bal-button
+				<ds-button
 					class="w-20rem mobile:w-full"
-					[expanded]="true"
-					[color]="esTomadorPropietarioVehiculo() === false ? 'primary' : 'info'"
-					[outlined]="esTomadorPropietarioVehiculo() !== false"
+					[wide]="true"
+					[color]="esTomadorPropietarioVehiculo() === false ? 'primary' : 'secondary'"
 					[attr.aria-pressed]="esTomadorPropietarioVehiculo() === false"
 					(click)="seleccionarTomadorPropietarioVehiculo(false)"
 				>
 					{{ t('no') }}
-				</bal-button>
-				<bal-button
+				</ds-button>
+				<ds-button
 					class="w-20rem mobile:w-full"
-					[expanded]="true"
-					[color]="esTomadorPropietarioVehiculo() === true ? 'primary' : 'info'"
-					[outlined]="esTomadorPropietarioVehiculo() !== true"
+					[wide]="true"
+					[color]="esTomadorPropietarioVehiculo() === true ? 'primary' : 'secondary'"
 					[attr.aria-pressed]="esTomadorPropietarioVehiculo() === true"
 					(click)="seleccionarTomadorPropietarioVehiculo(true)"
 				>
 					{{ t('yes') }}
-				</bal-button>
+				</ds-button>
 			</div>
 		</section>
 	</div>

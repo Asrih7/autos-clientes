@@ -1,12 +1,15 @@
+import type { DsConfigService } from '@helvetia-design/angular';
+import type { DsConfigState } from '@helvetia-design/core';
+import type { TranslocoService } from '@jsverse/transloco';
 import { Subject } from 'rxjs';
 import { initializeI18n } from './i18n.initialize';
 
-// Mock @baloise/ds-core module to capture the onBalConfigChange callback
-let balConfigChangeCallback: ((config: any) => void) | null = null;
+// Mock @helvetia-design/core module to capture the onDsConfigChange callback
+let dsConfigChangeCallback: ((config: Partial<DsConfigState>) => void) | null = null;
 
-vi.mock('@baloise/ds-core', () => ({
-	onBalConfigChange: vi.fn((callback: (config: any) => void) => {
-		balConfigChangeCallback = callback;
+vi.mock('@helvetia-design/core', () => ({
+	onDsConfigChange: vi.fn((callback: (config: Partial<DsConfigState>) => void) => {
+		dsConfigChangeCallback = callback;
 	})
 }));
 
@@ -18,13 +21,17 @@ describe('initializeI18n', () => {
 		langChanges$: Subject<string>;
 	};
 
-	let mockBalConfig: {
+	let mockDsConfig: {
 		setLanguage: ReturnType<typeof vi.fn>;
 		setAllowedLanguages: ReturnType<typeof vi.fn>;
 	};
 
+	// Único punto donde se adapta el mock parcial al tipo real del servicio
+	const asTransloco = () => mockTransloco as unknown as TranslocoService;
+	const asDsConfig = () => mockDsConfig as unknown as DsConfigService;
+
 	beforeEach(() => {
-		balConfigChangeCallback = null;
+		dsConfigChangeCallback = null;
 
 		mockTransloco = {
 			getActiveLang: vi.fn().mockReturnValue('es'),
@@ -33,7 +40,7 @@ describe('initializeI18n', () => {
 			langChanges$: new Subject<string>()
 		};
 
-		mockBalConfig = {
+		mockDsConfig = {
 			setLanguage: vi.fn(),
 			setAllowedLanguages: vi.fn()
 		};
@@ -44,78 +51,78 @@ describe('initializeI18n', () => {
 	});
 
 	describe('Initialization', () => {
-		it('should set the active Transloco language on Baloise DS', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+		it('should set the active Transloco language on Helvetia DS', async () => {
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
-			expect(mockBalConfig.setLanguage).toHaveBeenCalledWith('es');
+			expect(mockDsConfig.setLanguage).toHaveBeenCalledWith('es');
 		});
 
-		it('should set the available Transloco languages on Baloise DS', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+		it('should set the available Transloco languages on Helvetia DS', async () => {
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
-			expect(mockBalConfig.setAllowedLanguages).toHaveBeenCalledWith(['es', 'en']);
+			expect(mockDsConfig.setAllowedLanguages).toHaveBeenCalledWith(['es', 'en']);
 		});
 
 		it('should return a resolved Promise', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await expect(init()).resolves.toBeUndefined();
 		});
 	});
 
-	describe('Baloise DS → Transloco sync (onBalConfigChange)', () => {
-		it('should change Transloco language when Baloise DS switches to an available language', async () => {
+	describe('Helvetia DS → Transloco sync (onDsConfigChange)', () => {
+		it('should change Transloco language when Helvetia DS switches to an available language', async () => {
 			mockTransloco.getActiveLang.mockReturnValue('es');
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
-			// Simulate user clicking 'en' in the Baloise DS footer
-			balConfigChangeCallback?.({ language: 'en' });
+			// Simulate user clicking 'en' in the Helvetia DS footer
+			dsConfigChangeCallback?.({ language: 'en' });
 
 			expect(mockTransloco.setActiveLang).toHaveBeenCalledWith('en');
 		});
 
-		it('should NOT change Transloco language when Baloise DS proposes an unavailable language (e.g. "de")', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+		it('should NOT change Transloco language when Helvetia DS proposes an unavailable language (e.g. "de")', async () => {
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
-			// Simulate Baloise DS initializing with 'de' (default for CH region)
-			balConfigChangeCallback?.({ language: 'de' });
+			// Simulate Helvetia DS initializing with 'de' (default for CH region)
+			dsConfigChangeCallback?.({ language: 'de' });
 
 			expect(mockTransloco.setActiveLang).not.toHaveBeenCalled();
 		});
 
 		it('should NOT change language if Transloco already has that language active', async () => {
 			mockTransloco.getActiveLang.mockReturnValue('es');
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
-			// Baloise DS notifies 'es' but it is already active in Transloco
-			balConfigChangeCallback?.({ language: 'es' });
+			// Helvetia DS notifies 'es' but it is already active in Transloco
+			dsConfigChangeCallback?.({ language: 'es' });
 
 			expect(mockTransloco.setActiveLang).not.toHaveBeenCalled();
 		});
 	});
 
-	describe('Transloco → Baloise DS sync (langChanges$)', () => {
-		it('should update Baloise DS language when Transloco changes language', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+	describe('Transloco → Helvetia DS sync (langChanges$)', () => {
+		it('should update Helvetia DS language when Transloco changes language', async () => {
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
 			// Simulate Transloco switching to 'en'
 			mockTransloco.langChanges$.next('en');
 
-			expect(mockBalConfig.setLanguage).toHaveBeenCalledWith('en');
+			expect(mockDsConfig.setLanguage).toHaveBeenCalledWith('en');
 		});
 
-		it('should sync any available language to Baloise DS', async () => {
-			const init = initializeI18n(mockTransloco as any, mockBalConfig as any);
+		it('should sync any available language to Helvetia DS', async () => {
+			const init = initializeI18n(asTransloco(), asDsConfig());
 			await init();
 
 			mockTransloco.langChanges$.next('es');
 
-			expect(mockBalConfig.setLanguage).toHaveBeenCalledWith('es');
+			expect(mockDsConfig.setLanguage).toHaveBeenCalledWith('es');
 		});
 	});
 });

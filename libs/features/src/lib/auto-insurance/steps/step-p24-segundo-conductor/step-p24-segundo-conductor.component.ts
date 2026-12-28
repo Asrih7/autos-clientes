@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BalButton, BalHeading } from '@baloise/ds-angular';
+import { DsButton, DsHeading } from '@helvetia-design/angular';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { ContratacionStore, getPrecioMostradoModalidad, RolesStore, VehiculoStore } from '@mnv-autos-clientes/data';
@@ -7,7 +7,7 @@ import { HelpPopoverComponent, VehiclePriceSummaryComponent } from '@mnv-autos-c
 
 @Component({
 	selector: 'lib-step-p24-segundo-conductor',
-	imports: [BalButton, BalHeading, HelpPopoverComponent, VehiclePriceSummaryComponent, TranslocoDirective],
+	imports: [DsButton, DsHeading, HelpPopoverComponent, VehiclePriceSummaryComponent, TranslocoDirective],
 	templateUrl: './step-p24-segundo-conductor.component.html',
 	host: { class: 'w-full' }
 })

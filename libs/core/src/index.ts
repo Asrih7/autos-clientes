@@ -13,4 +13,5 @@ export * from './lib/services/auth-session.service';
 export * from './lib/navigation/insurance-navigation.service';
 export * from './lib/services/loading.service';
 export * from './lib/services/notification-listener.service';
+export * from './lib/services/carga-inicial.service';
 export * from './lib/services/insurance-flow.service';

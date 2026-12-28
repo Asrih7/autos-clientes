@@ -6,7 +6,11 @@
 		}
 	},
 	"tarificacion": {
-		"navigation": { "help": "Show help", "back": "Back", "next": "Next" },
+		"navigation": {
+			"help": "Show help",
+			"back": "Back",
+			"next": "Next"
+		},
 		"steps": {
 			"busqueda": "Tell us how to find your vehicle",
 			"marca": "Select your vehicle's make",
@@ -28,8 +32,8 @@
 			"coberturas-opcionales": "Online car insurance purchase",
 			"matricula": "Enter vehicle details",
 			"segundo-conductor": "Online car insurance purchase",
-			"tomador": "Policyholder details"
-			,"datos-bancarios": "Online car insurance purchase"
+			"tomador": "Policyholder details",
+			"datos-bancarios": "Online car insurance purchase"
 		},
 		"tooltips": {
 			"fecha-primera-matriculacion": "Select the year of the vehicle's first registration.",
@@ -65,21 +69,45 @@
 				"label": "NIF",
 				"placeholder": "e.g. 12345678Z"
 			},
-			"nombre": { "label": "First name" },
-			"primerApellido": { "label": "First surname" },
-			"segundoApellido": { "label": "Second surname (Optional)" },
-			"sexo": { "label": "Sex", "hombre": "Man", "mujer": "Woman" },
-			"fechaNacimiento": { "label": "Date of birth" },
-			"fechaEmisionCarnet": { "label": "Driving licence issue date" },
+			"nombre": {
+				"label": "First name"
+			},
+			"primerApellido": {
+				"label": "First surname"
+			},
+			"segundoApellido": {
+				"label": "Second surname (Optional)"
+			},
+			"sexo": {
+				"label": "Sex",
+				"hombre": "Man",
+				"mujer": "Woman"
+			},
+			"fechaNacimiento": {
+				"label": "Date of birth"
+			},
+			"fechaEmisionCarnet": {
+				"label": "Driving licence issue date"
+			},
 			"direccion": {
 				"label": "Address",
 				"placeholder": "e.g. 6 Maestro Alonso Street, Madrid, Spain"
 			},
-			"codigoPostal": { "label": "Postcode" },
-			"numero": { "label": "Number" },
-			"piso": { "label": "Floor (Optional)" },
-			"bloque": { "label": "Block (Optional)" },
-			"letra": { "label": "Door (Optional)" },
+			"codigoPostal": {
+				"label": "Postcode"
+			},
+			"numero": {
+				"label": "Number"
+			},
+			"piso": {
+				"label": "Floor (Optional)"
+			},
+			"bloque": {
+				"label": "Block (Optional)"
+			},
+			"letra": {
+				"label": "Door (Optional)"
+			},
 			"telefono": {
 				"prefijo": "Country code",
 				"label": "Mobile phone",
@@ -154,12 +182,14 @@
 			"temporarily_unavailable": "Temporarily unavailable. Please try again later.",
 			"not_insurable": "We are sorry, but with the information provided we cannot offer you a quote because the risk is not insurable by our company.",
 			"not_insurable_prefix": "We are sorry, but with the information provided we cannot offer you a quote because",
-			"not_insurable_risk": "the risk is not insurable by our company."
+			"not_insurable_risk": "the risk is not insurable by our company.",
+			"contratar": "Get this policy",
+			"franquicia": "Deductible"
 		},
 		"p17": {
 			"title": "Online car insurance purchase",
 			"subtitle": "You are very close to enjoying Caser Auto.",
-			"save_quote_title": "Save your quote and retrieve it wherever and whenever you want.",
+			"save_quote_title": "Save your quote and retrieve it whenever you want.",
 			"save_quote_description": "We only need your email address to send you an email with your personalised prices.",
 			"save_quote_button": "Save quote",
 			"save_quote_saving": "Saving...",
@@ -184,9 +214,7 @@
 			"next": "Next",
 			"recalculate": "Recalculate",
 			"recalculating": "Recalculating...",
-			"save_quote_title": "Save your quote and retrieve it whenever you want.",
 			"save_quote_body": "We only need your email address to send you an email with your personalised prices.",
-			"save_quote_button": "Save quote",
 			"email_label": "Email*",
 			"privacy_label": "I have read and accept the privacy policy*",
 			"email_invalid": "Enter a valid email address.",
@@ -275,6 +303,8 @@
 			"start_date": "Planned start date",
 			"renewal_date": "Renewal date",
 			"bank_account": "Bank account",
+			"payment_method": "Payment method",
+			"first_payment_method": "First payment method",
 			"email": "Email address",
 			"phone": "Phone number",
 			"unavailable": "Not available",
@@ -331,7 +361,12 @@
 			"registration": "Registration",
 			"modality": "Selected policy option",
 			"finish": "Continue",
-			"success": "The vehicle owner's details have been saved successfully."
+			"success": "The vehicle owner's details have been saved successfully.",
+			"privacy_notice": "HELVETIA CORPORATE INSURANCE & SERVICES DE SEGUROS Y REASEGUROS S.A., as data controller, will process your personal data because it is essential to assess your insurance application and provide you with a quote, as well as to contact you to provide additional information or resolve questions relating to the insurance you are interested in. This processing is lawful because it is necessary to enter into a contract or to take pre-contractual steps. Your data will be retained for one month from the preparation of the quote and erased within ten days from the date on which you state that you do not wish to take out the insurance policy for which you requested a quote. You can find out how to exercise your rights of access, rectification, erasure, portability, restriction and objection to processing, and obtain additional detailed information, on our website:",
+			"privacy_notice_link": "https://www.caser.es/politica-de-privacidad",
+			"privacy_accept_prefix": "I have read and accept the",
+			"privacy_accept_link": "privacy policy",
+			"privacy_accept_error": "You must accept the privacy policy to continue."
 		},
 		"p28": {
 			"title": "Online car insurance purchase",
@@ -340,7 +375,12 @@
 			"registration": "Registration",
 			"modality": "Selected policy option",
 			"finish": "Continue",
-			"success": "The vehicle driver's details have been saved successfully."
+			"success": "The vehicle driver's details have been saved successfully.",
+			"privacy_notice": "HELVETIA CORPORATE INSURANCE & SERVICES DE SEGUROS Y REASEGUROS S.A., as data controller, will process your personal data because it is essential to assess your insurance application and provide you with a quote, as well as to contact you to provide additional information or resolve questions relating to the insurance you are interested in. This processing is lawful because it is necessary to enter into a contract or to take pre-contractual steps. Your data will be retained for one month from the preparation of the quote and erased within ten days from the date on which you state that you do not wish to take out the insurance policy for which you requested a quote. You can find out how to exercise your rights of access, rectification, erasure, portability, restriction and objection to processing, and obtain additional detailed information, on our website:",
+			"privacy_notice_link": "https://www.caser.es/politica-de-privacidad",
+			"privacy_accept_prefix": "I have read and accept the",
+			"privacy_accept_link": "privacy policy",
+			"privacy_accept_error": "You must accept the privacy policy to continue."
 		},
 		"p29": {
 			"title": "Online car insurance purchase",
@@ -441,13 +481,23 @@
 					"q": "Once my car insurance is purchased, will I receive any documentation by email?",
 					"a": "A few minutes after purchasing, you will receive a link in your email to sign and download your documentation. This process is very easy, as we will send an SMS to your mobile phone to sign. You will be able to download your general conditions, policy schedule, and green card."
 				}
-			]
+			],
+			"notification_messages": {
+				"success_200": "Vehicle found successfully.",
+				"not_found_404": "No vehicle was found with the data provided.",
+				"generic_error": "There was a problem searching for the vehicle.",
+				"invalid_plate": "The license plate entered is not valid.",
+				"validation_error": "An error occurred while validating the license plate number. Please try again later."
+			}
 		},
 		"step2": {
 			"loading_texto": "Loading brand catalogue...",
 			"titulo": "Select your vehicle's make",
 			"label_otras_marcas": "Other makes:",
-			"placeholder_select": "Select a make..."
+			"placeholder_select": "Select a make...",
+			"notification_messages": {
+				"generic_error": "There was a problem retrieving the list of brands."
+			}
 		},
 		"step6": {
 			"boton_buscar": "Search",
@@ -462,7 +512,73 @@
 				"potencia": "POWER",
 				"puertas": "DOORS",
 				"fabricacion": "PRODUCTION START"
+			},
+			"notification_messages": {
+				"200_success": "Versions found successfully.",
+				"404_not_found": "No versions were found for the data entered.",
+				"generic_error": "There was a problem searching for versions."
 			}
+		},
+		"recuperar": {
+			"cargando_titulo": "Retrieving your quote",
+			"cargando_texto": "We are loading your saved data.",
+			"error_titulo": "We could not retrieve the quote",
+			"error_texto": "Check the link or start a new quote.",
+			"nueva_cotizacion": "New quote"
+		},
+		"p4": {
+			"mes": "Month",
+			"anio": "Year",
+			"meses": [
+				"January",
+				"February",
+				"March",
+				"April",
+				"May",
+				"June",
+				"July",
+				"August",
+				"September",
+				"October",
+				"November",
+				"December"
+			]
+		},
+		"p9": {
+			"error_edad_minima": "The minimum age to get a driving licence is 18.",
+			"error_fecha_nacimiento": "Enter a valid date of birth first.",
+			"error_fecha_carnet": "The date the licence was obtained must be earlier than today."
+		},
+		"p11": {
+			"no_encuentras": "Can't find your company?",
+			"placeholder_aseguradora": "Select your insurer"
+		},
+		"generico": {
+			"seleccionar_opcion": "Select an option",
+			"seleccionar_anio": "Select a year",
+			"formato_anio": "YYYY",
+			"loading_texto": "Loading, please wait..."
+		},
+		"tag_precio": "Your price",
+		"step3": {
+			"otros_modelos": "Other models",
+			"notification_messages": {
+				"generic_error": "There was a problem retrieving the list of models."
+			},
+			"placeholder_select": "Select a model..."
+		},
+		"step5": {
+			"titulo_combustible": "Choose the fuel type",
+			"titulo_puertas": "Choose the number of doors",
+			"titulo_asientos": "Choose the number of seats"
+		}
+	},
+	"notifications": {
+		"heading": {
+			"success": "Success",
+			"info": "Information",
+			"warning": "Warning",
+			"error": "An error occurred"
 		}
 	}
 }

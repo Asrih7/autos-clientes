@@ -14,7 +14,7 @@ export class P17PolizaActualService {
 	recalcular(modalidad: Modalidad, ultimosDigitosPoliza: string): Observable<Modalidad> {
 		// Fuente temporal: sustituir por la llamada de retarificación de BO.
 		console.info('Retarificación mock P17', { ultimosDigitosPoliza });
-		return this.cotizacionService.cotizar().pipe(
+		return this.cotizacionService.cotizar({ cotizacionCompleta: false }).pipe(
 			map((respuesta) => {
 				const escenario = respuesta.escenarios.find((item) => item.codigo === modalidad.codigo);
 				return escenario 

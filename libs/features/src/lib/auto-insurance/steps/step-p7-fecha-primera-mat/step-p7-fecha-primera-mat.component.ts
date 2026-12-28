@@ -1,14 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
-import { BalSelect, BalSelectOption } from '@baloise/ds-angular';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { DsSelect, DsSelectOption } from '@helvetia-design/angular';
+import type { DsSelectCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { VehiculoStore } from '@mnv-autos-clientes/data';
 import { ElementoGrid, GRID_TARJETAS_DEFAULT_MAX_ELEMENTOS, GridTarjetasComponent } from '@mnv-autos-clientes/ui';
 
 @Component({
 	selector: 'lib-step-p7-fecha-primera-mat',
-	imports: [BalSelect, BalSelectOption, GridTarjetasComponent],
+	imports: [DsSelect, DsSelectOption, GridTarjetasComponent, TranslocoPipe],
 	templateUrl: './step-p7-fecha-primera-mat.component.html',
-	styleUrl: './step-p7-fecha-primera-mat.component.scss',
 	host: { class: 'w-full' }
 })
 export class StepP7FechaPrimeraMatComponent {
@@ -41,9 +42,11 @@ export class StepP7FechaPrimeraMatComponent {
 		this.selectYear(year);
 	}
 
-	protected onSelectUpdate(event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>): void {
+	protected onSelectUpdate(event: DsSelectCustomEvent<string | string[] | null>): void {
 		const yearId = event.detail;
 		if (!yearId || Array.isArray(yearId)) return;
+		// ds-select también emite dsChange al fijar el valor desde código; el select heredado solo emitía por acción del usuario.
+		if (yearId === this.selectedYear()) return;
 
 		const year = this.yearsSelect().find((item) => item.id === yearId);
 		if (year) this.selectYear(year);

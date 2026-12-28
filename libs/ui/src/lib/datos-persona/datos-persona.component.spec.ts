@@ -16,8 +16,8 @@ describe('DatosPersonaComponent', () => {
 			resolverDireccion: vi.fn().mockResolvedValue(null)
 		};
 
-		await customElements.whenDefined('bal-input');
-		stubBalInputNativeElement();
+		await customElements.whenDefined('ds-input');
+		stubDsInputNativeElement();
 
 		await TestBed.configureTestingModule({
 			imports: [
@@ -34,19 +34,18 @@ describe('DatosPersonaComponent', () => {
 
 	it('renders only the configured fields in their generic order', () => {
 		const { fixture } = createComponent(['nif', 'direccion', 'numero', 'email']);
-		const ids = [...fixture.nativeElement.querySelectorAll('bal-input')].map((input: Element) => input.id);
+		const ids = [...fixture.nativeElement.querySelectorAll('ds-input')].map((input: Element) => input.id);
 
 		expect(ids).toEqual(['nif', 'direccion', 'numero', 'email']);
-		expect(fixture.nativeElement.querySelector('bal-checkbox')).toBeNull();
+		expect(fixture.nativeElement.querySelector('ds-checkbox')).toBeNull();
 	});
 
 	it('keeps hidden values and defaults the searchable country selector to Spain', () => {
 		const datos = { ...DATOS_PERSONA_VACIOS, nombre: 'Ana' };
 		const { component, fixture } = createComponent(['telefonoMovil'], datos);
-		const select = fixture.nativeElement.querySelector('bal-select');
+		const select = fixture.nativeElement.querySelector('ds-select');
 
 		expect(select.value).toBe('ESP');
-		expect(select.filter).toBe('true');
 		expect(fixture.nativeElement.textContent).toContain('+34 (ESP)');
 
 		fixture.componentRef.setInput('camposVisibles', []);
@@ -58,7 +57,7 @@ describe('DatosPersonaComponent', () => {
 		const { component, fixture } = createComponent(['telefonoMovil']);
 		const telefonoInput = fixture.nativeElement.querySelector('#telefonoMovil') as HTMLElement;
 
-		telefonoInput.dispatchEvent(new CustomEvent('balInput', { detail: '612abc-34' }));
+		telefonoInput.dispatchEvent(new CustomEvent('dsInput', { detail: '612abc-34' }));
 		fixture.detectChanges();
 
 		expect(telefonoInput.getAttribute('allowedKeyPress')).toBe('[0-9]');
@@ -74,8 +73,8 @@ describe('DatosPersonaComponent', () => {
 			aplicarDireccionGoogle: (direccion: { direccion: string; numero: string }) => void;
 		};
 
-		access.actualizarTexto('nif', new CustomEvent('balInput', { detail: 'X1234567L' }));
-		access.actualizarDireccion(new CustomEvent('balInput', { detail: 'Calle Alcalá' }));
+		access.actualizarTexto('nif', new CustomEvent('dsInput', { detail: 'X1234567L' }));
+		access.actualizarDireccion(new CustomEvent('dsInput', { detail: 'Calle Alcalá' }));
 		access.aplicarDireccionGoogle({ direccion: 'Calle Google', numero: '10' });
 		await fixture.whenStable();
 
@@ -87,11 +86,11 @@ describe('DatosPersonaComponent', () => {
 
 	it('renders sex as a two-option button group', () => {
 		const { fixture } = createComponent(['sexo']);
-		const group = fixture.nativeElement.querySelector('bal-radio-group');
-		const radios = [...fixture.nativeElement.querySelectorAll('bal-radio')];
+		const group = fixture.nativeElement.querySelector('ds-radio-group');
+		const radios = [...fixture.nativeElement.querySelectorAll('ds-radio')];
 
-		expect(group.interface).toBe('button');
-		expect(group.columns).toBe(2);
+		expect(group.hasAttribute('tile')).toBe(true);
+		expect(group.getAttribute('cols')).toBe('2');
 		expect(radios).toHaveLength(2);
 		expect(radios.map((radio: Element) => radio.textContent?.trim())).toEqual(['Hombre', 'Mujer']);
 	});
@@ -103,17 +102,17 @@ describe('DatosPersonaComponent', () => {
 		const access = component as unknown as { actualizarTexto: (field: 'email', event: Event) => void };
 
 		fixture.detectChanges();
-		expect(fixture.nativeElement.textContent).toContain('Correo inválido');
+		expect(fixture.nativeElement.querySelector('#email').invalidText).toBe('Correo inválido');
 
-		access.actualizarTexto('email', new CustomEvent('balInput', { detail: 'persona@example.com' }));
+		access.actualizarTexto('email', new CustomEvent('dsInput', { detail: 'persona@example.com' }));
 		fixture.detectChanges();
 
 		expect(component.datos().email).toBe('persona@example.com');
 		expect(validity).toHaveBeenLastCalledWith(true);
-		expect(fixture.nativeElement.querySelector('bal-field-message')).toBeNull();
+		expect((fixture.nativeElement.querySelector('#email') as HTMLElement & { invalid?: boolean }).invalid).toBeFalsy();
 	});
 
-	it('connects Google Autocomplete to the native Baloise input', async () => {
+	it('connects Google Autocomplete to the native Helvetia input', async () => {
 		const { fixture } = createComponent(['direccion', 'numero']);
 
 		await fixture.whenStable();
@@ -144,7 +143,7 @@ describe('DatosPersonaComponent', () => {
 		const { component } = createComponent(['direccion']);
 		const access = component as unknown as { actualizarDireccion: (event: Event) => void };
 
-		access.actualizarDireccion(new CustomEvent('balInput', { detail: 'Calle sin resultados' }));
+		access.actualizarDireccion(new CustomEvent('dsInput', { detail: 'Calle sin resultados' }));
 
 		expect(component.datos().direccion).toBe('Calle sin resultados');
 	});
@@ -163,7 +162,7 @@ describe('DatosPersonaComponent', () => {
 		expect(fixture.nativeElement.querySelector('#codigoPostal')).toBeNull();
 
 		googlePlaces.resolverDireccion.mockResolvedValueOnce(null);
-		access.actualizarNumero(new CustomEvent('balInput', { detail: '6' }));
+		access.actualizarNumero(new CustomEvent('dsInput', { detail: '6' }));
 		await access.completarDireccionConNumero();
 		fixture.detectChanges();
 
@@ -184,7 +183,7 @@ describe('DatosPersonaComponent', () => {
 		});
 
 		access.aplicarDireccionGoogle({ direccion: 'Calle Mayor', numero: '', codigoPostal: '' });
-		access.actualizarNumero(new CustomEvent('balInput', { detail: '1' }));
+		access.actualizarNumero(new CustomEvent('dsInput', { detail: '1' }));
 		await access.completarDireccionConNumero();
 
 		expect(googlePlaces.resolverDireccion).toHaveBeenCalledWith('Calle Mayor', '1');
@@ -207,10 +206,10 @@ describe('DatosPersonaComponent', () => {
 	}
 });
 
-function stubBalInputNativeElement(): void {
-	const BalInput = customElements.get('bal-input');
-	if (!BalInput) throw new Error('bal-input no está registrado en el entorno de pruebas');
-	Object.defineProperty(BalInput.prototype, 'getInputElement', {
+function stubDsInputNativeElement(): void {
+	const DsInputElement = customElements.get('ds-input');
+	if (!DsInputElement) throw new Error('ds-input no está registrado en el entorno de pruebas');
+	Object.defineProperty(DsInputElement.prototype, 'getInputElement', {
 		configurable: true,
 		value: async function (this: HTMLElement): Promise<HTMLInputElement> {
 			return (this.querySelector('input') as HTMLInputElement | null) ?? document.createElement('input');

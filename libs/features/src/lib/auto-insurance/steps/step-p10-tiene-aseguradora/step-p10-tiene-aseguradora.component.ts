@@ -1,14 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
-import { BalButton } from '@baloise/ds-angular';
+import { DsButton } from '@helvetia-design/angular';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { HistorialRiesgoStore } from '@mnv-autos-clientes/data';
 
 @Component({
 	selector: 'lib-step-p10-tiene-aseguradora',
-	host: { class: 'w-full' },
-	imports: [BalButton],
-	templateUrl: './step-p10-tiene-aseguradora.component.html',
-	styleUrl: './step-p10-tiene-aseguradora.component.scss'
+	host: { class: 'block w-full' },
+	imports: [DsButton],
+	templateUrl: './step-p10-tiene-aseguradora.component.html'
 })
 export class StepP10TieneAseguradoraComponent {
 	private readonly historialRiesgoStore = inject(HistorialRiesgoStore);

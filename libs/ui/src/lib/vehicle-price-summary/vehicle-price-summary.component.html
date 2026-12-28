@@ -1,6 +1,6 @@
-<bal-card class="summary-card w-full">
-    <bal-card-content class="summary-card__content grid is-multiline p-none">
-        <div class="summary-card__vehicle col mobile:is-12 tablet:is-8 p-large">
+<ds-card class="summary-card w-full overflow-hidden">
+    <ds-card-content class="summary-card__content align-items-stretch ds-grid is-multiline p-none">
+        <div class="summary-card__vehicle ds-col mobile:is-12 tablet:is-8 p-large">
             <p class="text-large font-weight-bold text-uppercase m-0">{{ vehicleTitle() }}</p>
             @if (vehicleDetail()) {
                 <p class="m-0">{{ vehicleDetail() }}</p>
@@ -10,12 +10,12 @@
             }
         </div>
         <div
-            class="summary-card__amount col mobile:is-12 tablet:is-4 bg-grey-light flex flex-direction-column align-items-center justify-content-center p-large mobile:h-auto"
+            class="summary-card__amount ds-col mobile:is-12 tablet:is-4 bg-grey-light flex flex-direction-column align-items-center justify-content-center p-large mobile:h-auto"
             [class.h-8rem]="!registration()"
             [class.h-10rem]="!!registration()"
         >
             @if (modifyLabel()) {
-                <bal-button color="info" outlined="true" (click)="modify.emit()">{{ modifyLabel() }}</bal-button>
+                <ds-button color="secondary" (click)="modify.emit()">{{ modifyLabel() }}</ds-button>
             } @else {
                 @if (modality()) {
                     <span class="text-large">{{ modality() }}</span>
@@ -25,5 +25,5 @@
                 }
             }
         </div>
-    </bal-card-content>
-</bal-card>
+    </ds-card-content>
+</ds-card>

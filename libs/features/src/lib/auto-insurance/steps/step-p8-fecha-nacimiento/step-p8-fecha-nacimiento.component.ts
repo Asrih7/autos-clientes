@@ -1,6 +1,7 @@
-import { AfterViewInit, Component, computed, inject, signal, viewChild } from '@angular/core';
-import { BalInput, parseCustomEvent } from '@baloise/ds-angular';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { AfterViewInit, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { DsInput } from '@helvetia-design/angular';
+import type { DsInputCustomEvent } from '@helvetia-design/core';
+import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { CorePersistenceStore, AutoInsuranceState } from '@mnv-autos-clientes/data';
 import {
@@ -14,10 +15,9 @@ import {
 
 @Component({
 	selector: 'lib-step-p8-fecha-nacimiento',
-	host: { class: 'w-full' },
-	imports: [BalInput, TranslocoDirective],
-	templateUrl: './step-p8-fecha-nacimiento.component.html',
-	styleUrl: './step-p8-fecha-nacimiento.component.scss'
+	host: { class: 'block w-full' },
+	imports: [DsInput, TranslocoDirective, TranslocoPipe],
+	templateUrl: './step-p8-fecha-nacimiento.component.html'
 })
 export class StepP8FechaNacimientoComponent implements AfterViewInit {
 	private readonly coreStore = inject(CorePersistenceStore);
@@ -29,9 +29,9 @@ export class StepP8FechaNacimientoComponent implements AfterViewInit {
 	protected readonly showError = signal<boolean>(false);
 	protected readonly minimumBirthDate = computed(() => formatDate(getMinimumBirthDate()));
 
-	private readonly dayInput = viewChild<BalInput>('dayInput');
-	private readonly monthInput = viewChild<BalInput>('monthInput');
-	private readonly yearInput = viewChild<BalInput>('yearInput');
+	private readonly dayInput = viewChild<unknown, ElementRef<HTMLDsInputElement>>('dayInput', { read: ElementRef });
+	private readonly monthInput = viewChild<unknown, ElementRef<HTMLDsInputElement>>('monthInput', { read: ElementRef });
+	private readonly yearInput = viewChild<unknown, ElementRef<HTMLDsInputElement>>('yearInput', { read: ElementRef });
 
 	protected readonly errorMessage = computed(() => {
 		const data = this.getFormData();
@@ -60,22 +60,22 @@ export class StepP8FechaNacimientoComponent implements AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		requestAnimationFrame(() => void this.dayInput()?.setFocus());
+		requestAnimationFrame(() => void this.dayInput()?.nativeElement.setFocus());
 	}
 
-	protected onDayInput(event: Event): void {
+	protected onDayInput(event: DsInputCustomEvent<string | null>): void {
 		this.day.set(this.getNumericValue(event).slice(0, 2));
 		this.persistValue();
 		if (this.day().length === 2) this.focusInput(this.monthInput());
 	}
 
-	protected onMonthInput(event: Event): void {
+	protected onMonthInput(event: DsInputCustomEvent<string | null>): void {
 		this.month.set(this.getNumericValue(event).slice(0, 2));
 		this.persistValue();
 		if (this.month().length === 2) this.focusInput(this.yearInput());
 	}
 
-	protected onYearInput(event: Event): void {
+	protected onYearInput(event: DsInputCustomEvent<string | null>): void {
 		this.year.set(this.getNumericValue(event).slice(0, 4));
 		this.persistValue();
 		this.advanceWhenDateIsValid();
@@ -125,16 +125,13 @@ export class StepP8FechaNacimientoComponent implements AfterViewInit {
 		};
 	}
 
-	private getNumericValue(event: Event): string {
-		const parsedEvent = parseCustomEvent(event);
-		if (!parsedEvent) return '';
-
-		return getNumericValue(parsedEvent);
+	private getNumericValue(event: DsInputCustomEvent<string | null>): string {
+		return getNumericValue(event.detail);
 	}
 
-	private focusInput(input: BalInput | undefined): void {
+	private focusInput(input: ElementRef<HTMLDsInputElement> | undefined): void {
 		if (!input) return;
 
-		requestAnimationFrame(() => void input.setFocus());
+		requestAnimationFrame(() => void input.nativeElement.setFocus());
 	}
 }

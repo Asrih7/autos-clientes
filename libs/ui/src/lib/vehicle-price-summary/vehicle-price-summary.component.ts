@@ -1,12 +1,13 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
-import { BalButton, BalCard, BalCardContent } from '@baloise/ds-angular';
+import { DsButton, DsCard, DsCardContent } from '@helvetia-design/angular';
 
 @Component({
 	selector: 'lib-vehicle-price-summary',
-	imports: [BalButton, BalCard, BalCardContent, CurrencyPipe],
+	imports: [DsButton, DsCard, DsCardContent, CurrencyPipe],
 	templateUrl: './vehicle-price-summary.component.html',
-	styleUrl: './vehicle-price-summary.component.scss'
+	styleUrl: './vehicle-price-summary.component.scss',
+	host: { class: 'block' }
 })
 export class VehiclePriceSummaryComponent {
 	vehicleTitle = input.required<string>();

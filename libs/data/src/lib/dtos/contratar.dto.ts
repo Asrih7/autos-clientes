@@ -1,5 +1,5 @@
 export interface ContratarResponseDto {
-	identificadorCotizacion: number;
-	versionCotizacion: number;
-	numeroCotizacion: number;
+	lineaNegocio: string;
+	idPoliza: string;
+	numPoliza: string;
 }

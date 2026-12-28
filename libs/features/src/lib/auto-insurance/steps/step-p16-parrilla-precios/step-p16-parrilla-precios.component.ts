@@ -1,16 +1,17 @@
 import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-	BalButton,
-	BalCard,
-	BalCardContent,
-	BalCheckbox,
-	BalHeading,
-	BalIcon,
-	BalNotification,
-	BalSelect,
-	BalSelectOption
-} from '@baloise/ds-angular';
+	DsButton,
+	DsCard,
+	DsCardContent,
+	DsCheckbox,
+	DsHeading,
+	DsIcon,
+	DsNotification,
+	DsSelect,
+	DsSelectOption
+} from '@helvetia-design/angular';
+import type { DsSelectCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
 	ContratacionStore,
@@ -28,21 +29,21 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
 	selector: 'lib-step-p16-parrilla-precios',
 	imports: [
-		BalButton,
-		BalCard,
-		BalCardContent,
-		BalCheckbox,
-		BalHeading,
-		BalIcon,
-		BalNotification,
-		BalSelect,
-		BalSelectOption,
+		DsButton,
+		DsCard,
+		DsCardContent,
+		DsCheckbox,
+		DsHeading,
+		DsIcon,
+		DsNotification,
+		DsSelect,
+		DsSelectOption,
 		GuardarPresupuestoComponent,
 		VehiclePriceSummaryComponent,
 		TranslocoDirective
 	],
 	templateUrl: './step-p16-parrilla-precios.component.html',
-	styleUrl: './step-p16-parrilla-precios.component.scss'
+	host: { class: 'block w-full' }
 })
 export class StepP16ParrillaPreciosComponent implements OnInit {
 	protected readonly modalidadesService = inject(P16ModalidadesService);
@@ -117,17 +118,17 @@ export class StepP16ParrillaPreciosComponent implements OnInit {
 
 	protected cambiarFranquicia(
 		grupo: GrupoModalidades,
-		event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>
+		event: DsSelectCustomEvent<string | string[] | null>
 	): void {
 		const codigo = event.detail;
-		if (codigo && !Array.isArray(codigo)) {
+		if (codigo && !Array.isArray(codigo) && codigo !== this.modalidadSeleccionada(grupo).codigo) {
 			this.modalidadesService.seleccionarModalidadPorCodigo(grupo, codigo);
 			this.guardarImporteSeleccionado(grupo);
 		}
 	}
 
 	protected cambiarPeriodoCobro(
-		event: BalEvents.BalSelectCustomEvent<string | string[] | undefined>
+		event: DsSelectCustomEvent<string | string[] | null>
 	): void {
 		const codigo = event.detail;
 		if (!codigo || Array.isArray(codigo) || codigo === this.periodicidadSeleccionada()) return;

@@ -1,32 +1,32 @@
-<h3 class="bal-heading my-normal">{{'tarificacion.step5.titulo_combustible' | transloco}}</h3>
-<div class="grid">
+<ds-heading level="h3" space="none" class="my-normal">{{'tarificacion.step5.titulo_combustible' | transloco}}</ds-heading>
+<div class="ds-grid">
     @for (fuel of fuels(); track $index) {
-    <div class="col is-one-fifth">
-        <button class="button is-secondary w-full h-5rem" [class.is-active]="selectedFuelId() === fuel.id"
-            (click)="onClick(fuel.id, 'fuel')">{{ fuel.nombre }}</button>
+    <div class="ds-col is-one-fifth">
+        <ds-button class="w-full h-5rem" wide="true" [color]="selectedFuelId() === fuel.id ? 'primary' : 'secondary'"
+            (click)="onClick(fuel.id, 'fuel')">{{ fuel.nombre }}</ds-button>
     </div>
     }
 </div>
 
-<h3 class="bal-heading my-normal">{{'tarificacion.step5.titulo_puertas' | transloco}}</h3>
-<div class="grid">
+<ds-heading level="h3" space="none" class="my-normal">{{'tarificacion.step5.titulo_puertas' | transloco}}</ds-heading>
+<div class="ds-grid">
     @for (door of doors(); track $index) {
-    <div class="col is-one-fifth">
-        <button class="button is-secondary w-full h-5rem" [class.is-active]="selectedDoorId() === door.id"
-            (click)="onClick(door.id, 'door')">{{ door.nombre }}</button>
+    <div class="ds-col is-one-fifth">
+        <ds-button class="w-full h-5rem" wide="true" [color]="selectedDoorId() === door.id ? 'primary' : 'secondary'"
+            (click)="onClick(door.id, 'door')">{{ door.nombre }}</ds-button>
     </div>
     }
 </div>
 
-<h3 class="bal-heading my-normal">{{'tarificacion.step5.titulo_asientos' | transloco}}</h3>
-<div class="grid">
+<ds-heading level="h3" space="none" class="my-normal">{{'tarificacion.step5.titulo_asientos' | transloco}}</ds-heading>
+<div class="ds-grid">
     @for (seat of seats(); track $index) {
-    <div class="col is-one-fifth">
-        <button class="button is-secondary w-full h-5rem" [class.is-active]="selectedSeatId() === seat.id"
-            (click)="onClick(seat.id, 'seat')">{{ seat.nombre }}</button>
+    <div class="ds-col is-one-fifth">
+        <ds-button class="w-full h-5rem" wide="true" [color]="selectedSeatId() === seat.id ? 'primary' : 'secondary'"
+            (click)="onClick(seat.id, 'seat')">{{ seat.nombre }}</ds-button>
     </div>
     }
 </div>
 
-<bal-button color="primary" [disabled]="!this.navigation.canGoForward()"
-    (click)="this.navigation.next()">Siguiente</bal-button>
+<ds-button color="primary" [disabled]="!this.navigation.canGoForward()"
+    (click)="this.navigation.next()">{{ 'tarificacion.navigation.next' | transloco }}</ds-button>

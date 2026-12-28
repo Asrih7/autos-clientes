@@ -1,48 +1,20 @@
-// SASS mixins and SASS variables (must be first @use rules)
-@use '@baloise/ds-styles/sass/mixins';
-@use 'styles/_vars' as vars;
-
-// Resets CSS for all browser
-@use '@baloise/ds-styles/css/normalize';
-@use '@baloise/ds-styles/css/structure';
-
-// Custom font faces
-@use '@baloise/ds-styles/css/font';
-
+@use '@helvetia-design/tokens/css/base';
 // Core CSS with CSS variables, always required
-@use '@baloise/ds-styles/css/core';
+@use '@helvetia-design/styles/css/design-system.local';
 
 // CSS utilities classes (optional)
-@use '@baloise/ds-styles/css/utilities/background';
-@use '@baloise/ds-styles/css/utilities/border';
-@use '@baloise/ds-styles/css/utilities/elevation';
-@use '@baloise/ds-styles/css/utilities/flex';
-@use '@baloise/ds-styles/css/utilities/interaction';
-@use '@baloise/ds-styles/css/utilities/layout';
-@use '@baloise/ds-styles/css/utilities/sizing';
-@use '@baloise/ds-styles/css/utilities/spacing';
-@use '@baloise/ds-styles/css/utilities/typography';
+@use '@helvetia-design/styles/css/utilities';
+@use 'styles/responsive-utils';
 
-// CSS for tables https://design.baloise.dev/?path=/docs/components-data-display-table--documentation
-
-// Project fonts
-@import 'styles/fonts.css';
+// Tokens y clases semanticas de la app (siempre despues de Helvetia)
+@use 'styles/app-tokens';
+@use 'styles/app-components';
 
 html {
-	font-size: vars.$font-size-default;
-	font-family: vars.$font-family-regular;
-	background-color: var(#{vars.$color-background-white});
+	// Excepcion intencionada: escala raiz de la app (14px). Todos los tokens rem --ds-* derivan de ella.
+	font-size: 14px;
 }
 
 body {
-	margin: 0px;
-}
-
-@include mixins.mobile {
-	.mobile-step-title {
-		min-width: 0;
-		overflow-wrap: anywhere;
-		font-size: var(--bal-text-size-large) !important;
-		line-height: var(--bal-line-height-large) !important;
-	}
+	margin: 0;
 }

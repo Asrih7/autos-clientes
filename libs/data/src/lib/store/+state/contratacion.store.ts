@@ -118,7 +118,9 @@ export class ContratacionStore {
 		iban: string,
 		privacidadAceptada: boolean,
 		metodoPago: string,
-		metodoPrimerPago?: string
+		metodoPrimerPago?: string,
+		metodoPagoDescripcion?: string,
+		metodoPrimerPagoDescripcion?: string
 	): void {
 		this.coreStore.updateGlobalSlice((state) => ({
 			...state,
@@ -129,7 +131,9 @@ export class ContratacionStore {
 				iban,
 				privacidadAceptada,
 				metodoPago,
-				metodoPrimerPago
+				metodoPrimerPago,
+				metodoPagoDescripcion,
+				metodoPrimerPagoDescripcion
 			)
 		}));
 	}

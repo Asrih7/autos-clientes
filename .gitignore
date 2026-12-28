@@ -47,7 +47,7 @@ apps/mnv-autos-clientes-ng/src/assets/config/app-info.json
 .github/instructions/nx.instructions.md
 
 .angular
-.claude
+.claude/settings.local.json
 .playwright-mcp
 
 vite.config.*.timestamp*
@@ -55,5 +55,6 @@ vitest.config.*.timestamp*
 
 __screenshots__/
 
-# graphify-axet
-.graphify/
+.nx/polygraph
+.nx/self-healing
+.nx/migrate-runs

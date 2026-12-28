@@ -60,9 +60,8 @@ export class P16ModalidadesService {
 		}
 
 		this.cotizacionService
-			// La parrilla siempre calcula todos los precios: el motor no admite
-			// escenarios en esta llamada, aunque exista una selección previa.
-			.cotizar({ incluirEscenarioSeleccionado: false })
+			// La parrilla necesita todas las modalidades y no envía ningún escenario.
+			.cotizar({ incluirEscenarioSeleccionado: false, cotizacionCompleta: true })
 			.pipe(
 				map((respuesta) => this.mapearModalidades(respuesta)),
 				catchError(() => {

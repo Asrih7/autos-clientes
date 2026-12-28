@@ -1,16 +1,5 @@
-:host {
-	display: block;
-}
-
-.summary-card {
-	overflow: hidden;
-}
-
-.summary-card__content {
-	align-items: stretch;
-}
-
 .summary-card__vehicle,
 .summary-card__amount {
-	min-height: 6.5rem;
+	// Token mas cercano disponible (6rem; el valor anterior era 6.5rem).
+	min-height: var(--ds-global-dimension-space-96);
 }

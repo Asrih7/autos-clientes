@@ -76,10 +76,10 @@ describe('StepP6VersionesComponent', () => {
 	});
 
 	it('selecciona la versión desde la tarjeta móvil con el mismo flujo que la tabla', () => {
-		const button: HTMLElement | null = fixture.nativeElement.querySelector('bal-card bal-button');
+		const button: HTMLElement | null = fixture.nativeElement.querySelector('ds-card ds-button');
 		expect(button).not.toBeNull();
 		button?.click();
-		expect(seleccionarVersion).toHaveBeenCalledWith('3', '2020');
+		expect(seleccionarVersion).toHaveBeenCalledWith(version);
 		expect(siguiente).toHaveBeenCalledOnce();
 	});
 });

@@ -1,11 +1,6 @@
-import { AfterViewInit, Component, computed, effect, inject, signal, viewChildren } from '@angular/core';
-import {
-	BalButton,
-	BalHeading,
-	BalInput,
-	BalNotification,
-	parseCustomEvent
-} from '@baloise/ds-angular';
+import { AfterViewInit, Component, computed, effect, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { DsButton, DsHeading, DsInput, DsNotification } from '@helvetia-design/angular';
+import type { DsInputCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import {
 	ContratacionStore,
@@ -22,10 +17,10 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
 	selector: 'lib-step-p17-contratacion',
 	imports: [
-		BalButton,
-		BalHeading,
-		BalInput,
-		BalNotification,
+		DsButton,
+		DsHeading,
+		DsInput,
+		DsNotification,
 		HelpPopoverComponent,
 		TranslocoDirective,
 		VehiclePriceSummaryComponent,
@@ -60,7 +55,7 @@ export class StepP17ContratacionComponent implements AfterViewInit {
 	protected readonly precio = computed(() => getPrecioMostradoModalidad(this.modalidad(), this.contratacionStore.state()));
 	protected readonly emailPresupuesto = computed(() => this.coreStore.datosFormularioActivo().email);
 
-	private readonly polizaInputs = viewChildren<BalInput>('polizaInput');
+	private readonly polizaInputs = viewChildren<unknown, ElementRef<HTMLDsInputElement>>('polizaInput', { read: ElementRef });
 
 	constructor() {
 		const metadata = this.coreStore.metadata();
@@ -89,8 +84,8 @@ export class StepP17ContratacionComponent implements AfterViewInit {
 		if (!this.poliza()) this.enfocarDigito(0);
 	}
 
-	protected actualizarDigito(indice: number, event: Event): void {
-		const digito = (parseCustomEvent(event)?.toString() ?? '').replace(/\D/g, '').slice(-1);
+	protected actualizarDigito(indice: number, event: DsInputCustomEvent<string | null>): void {
+		const digito = (event.detail ?? '').replace(/\D/g, '').slice(-1);
 		this.actualizarValor(indice, digito);
 		if (digito && indice < 4) this.enfocarDigito(indice + 1);
 		if (digito && indice === 4) this.enfocarBotonContinuar();
@@ -251,7 +246,7 @@ export class StepP17ContratacionComponent implements AfterViewInit {
 	}
 
 	private enfocarDigito(indice: number): void {
-		requestAnimationFrame(() => void this.polizaInputs()?.[indice]?.setFocus());
+		requestAnimationFrame(() => void this.polizaInputs()?.[indice]?.nativeElement.setFocus());
 	}
 
 	private enfocarBotonContinuar(): void {

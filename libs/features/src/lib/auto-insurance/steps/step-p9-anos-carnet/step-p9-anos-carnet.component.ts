@@ -1,15 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BalButton, BalInput, parseCustomEvent } from '@baloise/ds-angular';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { DsButton, DsInput } from '@helvetia-design/angular';
+import type { DsInputCustomEvent } from '@helvetia-design/core';
 import { InsuranceNavigationService } from '@mnv-autos-clientes/core';
 import { CorePersistenceStore, AutoInsuranceState, HistorialRiesgoStore } from '@mnv-autos-clientes/data';
 import { getNumericValue, parseBirthDate, isValidDrivingLicenceAge } from '@mnv-autos-clientes/shared';
 
 @Component({
 	selector: 'lib-step-p9-anos-carnet',
-	host: { class: 'w-full' },
-	imports: [BalButton, BalInput],
-	templateUrl: './step-p9-anos-carnet.component.html',
-	styleUrl: './step-p9-anos-carnet.component.scss'
+	host: { class: 'block w-full' },
+	imports: [DsButton, DsInput, TranslocoPipe],
+	templateUrl: './step-p9-anos-carnet.component.html'
 })
 export class StepP9AnosCarnetComponent {
 	private readonly historialRiesgoStore = inject(HistorialRiesgoStore);
@@ -22,15 +23,15 @@ export class StepP9AnosCarnetComponent {
 
 	protected readonly errorMessage = computed(() => {
 		const currentFullSnapshot = this.getFormData();
-		
+
 		if (this.edadInvalida()) {
-			return 'La edad mínima para obtener el carné es 18 años.';
+			return 'tarificacion.p9.error_edad_minima';
 		}
 		if (!parseBirthDate(currentFullSnapshot)) {
-			return 'Introduce primero una fecha de nacimiento válida.';
+			return 'tarificacion.p9.error_fecha_nacimiento';
 		}
 		if (!isValidDrivingLicenceAge(currentFullSnapshot, currentFullSnapshot.historialRiesgo.edadObtencionCarnet)) {
-			return 'La fecha de obtención del carné debe ser anterior a la fecha actual.';
+			return 'tarificacion.p9.error_fecha_carnet';
 		}
 
 		return null;
@@ -38,7 +39,7 @@ export class StepP9AnosCarnetComponent {
 
 	constructor() {
 		const edadGuardada = this.historialRiesgoStore.state().edadObtencionCarnet;
-		
+
 		if (edadGuardada !== undefined) {
 			this.edadCarnet.set(Math.max(18, edadGuardada));
 		} else {
@@ -46,8 +47,8 @@ export class StepP9AnosCarnetComponent {
 		}
 	}
 
-	protected onAgeInput(event: Event): void {
-		const parsedEvent = parseCustomEvent(event);
+	protected onAgeInput(event: DsInputCustomEvent<string | null>): void {
+		const parsedEvent = event.detail;
 		if (!parsedEvent) {
 			this.edadCarnet.set(0);
 			this.persistValue();
@@ -74,7 +75,7 @@ export class StepP9AnosCarnetComponent {
 	avanzar(): void {
 		this.showError.set(true);
 		this.persistValue();
-		
+
 		if (this.edadInvalida() || !isValidDrivingLicenceAge(this.getFormData(), this.edadCarnet())) return;
 
 		this.navigation.next();

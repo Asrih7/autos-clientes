@@ -1,0 +1,59 @@
+@use '@helvetia-design/styles/scss/mixins' as ds;
+
+// Titulos: se combinan con .ds-title y ajustan sus variables --heading-* (hooks del DS).
+.app-step-title,
+.app-hero-title,
+.app-section-title,
+.app-block-title {
+	--heading-font-family: var(--app-title-font-family);
+	--heading-font-weight: var(--app-title-font-weight);
+	--heading-line-height: var(--app-title-line-height);
+	--heading-color: var(--app-title-color);
+}
+
+.app-step-title {
+	--heading-font-size: var(--app-title-font-size);
+}
+
+.app-hero-title {
+	--heading-font-size: var(--app-hero-title-font-size);
+}
+
+.app-section-title {
+	--heading-font-size: var(--app-section-title-font-size);
+}
+
+.app-block-title {
+	--heading-font-size: var(--app-block-title-font-size);
+}
+
+.app-step-subtitle {
+	margin: var(--app-subtitle-space-top) 0 0;
+	font-family: var(--app-subtitle-font-family);
+	font-size: var(--app-subtitle-font-size);
+	font-weight: var(--app-subtitle-font-weight);
+	line-height: var(--app-subtitle-line-height);
+	color: var(--app-subtitle-color);
+}
+
+@include ds.mobile {
+	.mobile-step-title {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font-size: var(--app-title-font-size-mobile) !important;
+		line-height: var(--app-title-line-height-mobile) !important;
+	}
+}
+
+// Anillo de foco de teclado (el "* 1px" convierte en px los tamanos sin unidad del DS).
+.app-focus-ring:focus-visible {
+	outline: none;
+	box-shadow:
+		0 0 0 calc(var(--ds-alias-interaction-focus-size-inner) * 1px) var(--ds-alias-interaction-focus-color-border),
+		0 0 0 calc(var(--ds-alias-interaction-focus-size-outer) * 1px) var(--ds-alias-interaction-focus-color-base);
+}
+
+// Caja con scroll para listas cortas.
+.app-scroll-box {
+	max-height: var(--ds-global-dimension-space-128);
+}
