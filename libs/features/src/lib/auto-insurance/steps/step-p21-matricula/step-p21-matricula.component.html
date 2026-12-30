@@ -1,0 +1,69 @@
+<section
+	class="flex flex-direction-column w-full px-xx-large py-x-large mobile:px-normal"
+	*transloco="let t; prefix: 'tarificacion.p21'"
+>
+	<lib-vehicle-price-summary
+		class="mb-x-large"
+		[vehicleTitle]="tituloVehiculo()"
+		[vehicleDetail]="detalleVehiculo()"
+		[registrationLabel]="t('registration')"
+		[registration]="matricula()"
+		[modality]="modalidad()?.descripcion ?? t('modality')"
+		[amount]="precio()"
+	></lib-vehicle-price-summary>
+
+	<div class="flex align-items-center w-full border-bottom-grey pb-normal mb-xx-large">
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<h2 class="ds-title app-section-title m-0 ml-normal mobile:flex-1 mobile:min-w-0 mobile-step-title">
+			{{ t('form_title') }}
+		</h2>
+		<ds-button
+			class="ml-auto"
+			square="true"
+			color="secondary"
+			icon="caret-right"
+			[disabled]="!puedeAvanzar()"
+			(click)="continuar()"
+		></ds-button>
+	</div>
+
+	<div class="flex flex-direction-column align-items-center w-full">
+		<div class="w-full tablet:w-6">
+			<ds-input
+				class="w-full"
+				id="matricula"
+				type="text"
+				required="true"
+				[label]="t('registration')"
+				[value]="matricula()"
+				[invalid]="matriculaInvalida() || !!errorMatricula()"
+				[invalidText]="
+					matriculaInvalida()
+						? t('required')
+						: errorMatricula() === 'no-coincide'
+							? t('registration_vehicle_mismatch')
+							: errorMatricula() === 'consulta'
+								? t('registration_validation_error')
+								: ''
+				"
+				[placeholder]="t('registration_placeholder')"
+				(dsInput)="actualizarMatricula($event)"
+			></ds-input>
+
+			<ds-datepicker
+				class="w-full"
+				id="fecha-matricula"
+				required="true"
+				[label]="t('date_label')"
+				[value]="fechaMatriculacion()"
+				[invalid]="fechaInvalida()"
+				[invalidText]="fechaInvalida() ? t('date_invalid') : ''"
+				(dsChange)="actualizarFecha($event)"
+			></ds-datepicker>
+		</div>
+	</div>
+
+	<div class="flex justify-content-center mt-x-large">
+		<ds-button color="primary" [disabled]="!puedeAvanzar()" (click)="continuar()">{{ t('next') }}</ds-button>
+	</div>
+</section>

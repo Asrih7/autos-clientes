@@ -1,0 +1,23 @@
+{
+	"name": "features",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/features/src",
+	"prefix": "lib",
+	"projectType": "library",
+	"tags": ["scope:features"],
+	"targets": {
+		"lint": {
+			"inputs": [
+				"default",
+				"^default",
+				"{workspaceRoot}/.eslintrc.json",
+				"{workspaceRoot}/.eslintignore",
+				"{workspaceRoot}/eslint.config.mjs",
+				"{workspaceRoot}/tools/eslint-rules/**/*",
+				{
+					"externalDependencies": ["eslint"]
+				}
+			]
+		}
+	}
+}

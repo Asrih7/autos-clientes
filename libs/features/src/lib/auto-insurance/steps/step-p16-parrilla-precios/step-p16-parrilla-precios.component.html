@@ -1,0 +1,125 @@
+<section
+	class="ds-grid is-multiline align-items-stretch justify-content-center w-full mt-large px-xx-large mobile:px-normal"
+	*transloco="let t; prefix: 'tarificacion.p16'"
+>
+	<header class="ds-col is-12 flex flex-direction-column align-items-center text-center mb-xx-large">
+		<ds-heading level="h1" space="none" class="ds-title app-step-title">
+			{{ t('title') }}
+		</ds-heading>
+	</header>
+
+	<div class="ds-col is-12 mb-x-large">
+		<lib-vehicle-price-summary
+			[vehicleTitle]="tituloVehiculo() ?? t('vehicle_fallback')"
+			[vehicleDetail]="detalleVehiculo()"
+			[registrationLabel]="t('registration')"
+			[registration]="matriculaVehiculo()"
+			[modifyLabel]="t('modify_data')"
+			(modify)="modificarDatos()"
+		></lib-vehicle-price-summary>
+	</div>
+
+	<div class="ds-col is-12 flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<ds-heading level="h2" visualLevel="h3" space="none" class="ml-normal mobile:flex-1 mobile:min-w-0">
+			{{ t('subtitle') }}
+		</ds-heading>
+	</div>
+
+	@if (errorTarificacion()) {
+		<ds-notification color="danger" class="w-full" role="alert">
+			{{ t('temporarily_unavailable') }}
+		</ds-notification>
+	}
+	@else {
+		@if (mostrarSelectorFraccionamiento()) {
+			<div class="ds-col is-12 flex justify-content-center mb-large">
+				<div class="mobile:w-full tablet:w-6 desktop:w-4">
+					<ds-select
+						id="periodo-cobro"
+						required="false"
+						[label]="t('fractioned_payment_question')"
+						[value]="periodicidadSeleccionada()"
+						(dsChange)="cambiarPeriodoCobro($event)"
+					>
+						@for (periodoCobro of periodosCobro(); track periodoCobro.codigo) {
+							<ds-select-option [value]="periodoCobro.codigo">
+								{{ periodoCobro.descripcion }}
+							</ds-select-option>
+						}
+					</ds-select>
+				</div>
+			</div>
+		}
+		<div class="ds-col is-12">
+			<div class="ds-grid is-multiline align-items-stretch justify-content-center w-full">
+				@for (grupo of grupos(); track grupo.codigo) {
+					@let seleccionada = modalidadSeleccionada(grupo);
+					<div class="ds-col mobile:is-12 tablet:is-6 desktop:is-4 flex flex-direction-column align-self-stretch">
+						<ds-card class="w-full" [fullheight]="true">
+							<ds-card-content class="flex flex-direction-column">
+								<div class="flex flex-direction-column align-items-center text-center border-bottom-grey p-normal">
+									<h2 class="ds-title app-step-title m-0">{{ grupo.descripcion }}</h2>
+									<p class="text-xx-large font-weight-bold color-primary m-0">{{ formatearPrecio(importeMostrado(seleccionada)) }}</p>
+								</div>
+
+								<div class="flex-1 p-normal">
+									<div class="flex flex-direction-column gap-small mb-normal">
+										@for (cobertura of seleccionada.coberturasIncluidas; track cobertura.codigo) {
+											<span class="flex align-items-start gap-small">
+												<ds-icon name="check" size="sm" class="color-primary"></ds-icon>
+												{{ cobertura.descripcion }}
+											</span>
+										}
+									</div>
+
+									@if (grupo.esTodoRiesgo) {
+										<ds-select
+											[id]="'franquicia-' + grupo.codigo"
+											required="false"
+											[label]="t('franquicia')"
+											[value]="seleccionada.codigo"
+											(dsChange)="cambiarFranquicia(grupo, $event)"
+										>
+											@for (modalidad of grupo.modalidades; track modalidad.codigo) {
+												<ds-select-option [value]="modalidad.codigo">
+													{{ literalFranquicia(modalidad) }}
+												</ds-select-option>
+											}
+										</ds-select>
+									} @else {
+										<div class="flex flex-direction-column gap-small">
+											@for (modalidad of grupo.modalidades.slice(1); track modalidad.codigo; let indice = $index) {
+												<ds-checkbox
+													[checked]="modalidadEstaSeleccionada(grupo, modalidad)"
+													[disabled]="debeDeshabilitar(grupo, indice + 1)"
+													(dsChange)="cambiarModalidad(grupo, modalidad)"
+												>
+													{{ modalidad.descripcion }}
+												</ds-checkbox>
+											}
+										</div>
+									}
+								</div>
+
+								<div class="p-normal pt-none">
+									<ds-button color="primary" wide="true" (click)="contratar(grupo)">{{ t('contratar') }}</ds-button>
+								</div>
+							</ds-card-content>
+						</ds-card>
+					</div>
+				}
+			</div>
+		</div>
+		<div class="ds-col is-12 mt-large">
+			<lib-guardar-presupuesto
+				prefijoTraduccion="tarificacion.p16"
+				[emailInicial]="emailPresupuesto()"
+				[guardando]="guardandoPresupuesto()"
+				[guardado]="presupuestoGuardado()"
+				[error]="errorGuardarPresupuesto()"
+				(guardar)="guardarPresupuesto($event)"
+			></lib-guardar-presupuesto>
+		</div>
+	}
+</section>

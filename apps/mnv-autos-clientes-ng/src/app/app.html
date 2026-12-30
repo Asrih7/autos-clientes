@@ -1,0 +1,15 @@
+@if (session.isAuthenticated()) {
+  <div class="ds-container h-full">
+    <router-outlet></router-outlet>
+  </div>
+} @else if (session.status() === 'unauthenticated') {
+  <div class="session-blocked-page ds-container flex justify-content-center align-items-center" *transloco="let t; prefix: 'auth.sesion'">
+    <ds-card class="session-blocked w-full" space="lg" data-testid="session-blocked">
+      <ds-card-content class="flex flex-direction-column align-items-center text-align-center">
+        <ds-icon name="alert-triangle" color="warning" size="xl" class="mb-normal" aria-hidden="true"></ds-icon>
+        <ds-heading level="h2" space="bottom">{{ t('titulo') }}</ds-heading>
+        <ds-text>{{ t('descripcion') }}</ds-text>
+      </ds-card-content>
+    </ds-card>
+  </div>
+}

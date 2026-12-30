@@ -1,0 +1,149 @@
+<section
+	class="flex flex-direction-column w-full px-xx-large py-x-large mobile:px-normal"
+	*transloco="let t; prefix: 'tarificacion.p25'"
+>
+	<div class="flex flex-direction-column align-items-center text-center mb-xx-large">
+		<ds-heading level="h1" space="none" class="ds-title app-step-title">{{ t('title') }}</ds-heading>
+		<p class="app-step-subtitle">{{ t('subtitle') }}</p>
+	</div>
+
+	<lib-vehicle-price-summary
+		class="mb-x-large"
+		[vehicleTitle]="tituloVehiculo()"
+		[vehicleDetail]="detalleVehiculo()"
+		[registrationLabel]="t('registration')"
+		[registration]="vehiculoStore.state().matricula ?? ''"
+		[modality]="modalidad()?.descripcion ?? t('modality')"
+		[amount]="precio()"
+	></lib-vehicle-price-summary>
+
+	<div class="flex align-items-center w-full border-bottom-grey pb-normal mb-x-large">
+		<ds-button square="true" color="secondary" icon="caret-left" (click)="volver()"></ds-button>
+		<div class="flex align-items-center gap-small ml-normal mobile:flex-1 mobile:min-w-0">
+			<ds-heading level="h2" visualLevel="h3" space="none">
+				{{ tituloMetodoPago() || t(esCuentaBancaria() ? 'form_title' : 'tooltip') }}
+			</ds-heading>
+			<lib-help-popover [text]="t('tooltip')"></lib-help-popover>
+		</div>
+	</div>
+
+	@if (mostrarSelectorFraccionamiento()) {
+		<div class="mobile:w-full tablet:w-8 desktop:w-6 align-self-center mb-x-large">
+			<ds-select
+				id="periodo-cobro"
+				required="false"
+				[label]="t('fractioned_payment_question')"
+				[value]="periodicidadSeleccionada()"
+				(dsChange)="actualizarPeriodicidadPago($event)"
+			>
+				@for (periodoCobro of periodosCobro(); track periodoCobro.codigo) {
+					<ds-select-option [value]="periodoCobro.codigo">
+						{{ periodoCobro.descripcion }}
+					</ds-select-option>
+				}
+			</ds-select>
+		</div>
+	}
+
+	<div class="flex flex-direction-column mobile:w-full tablet:w-8 desktop:w-6 align-self-center gap-large">
+		@if (formasPago().sucesivos.length) {
+			<ds-select
+				id="metodo-pago"
+				required="true"
+				[label]="t('tooltip')"
+				[value]="metodoPago()"
+				(dsChange)="actualizarMetodoPago($event)"
+			>
+				@for (opcion of formasPago().sucesivos; track opcion.codigo) {
+					<ds-select-option [value]="opcion.codigo">
+						{{ opcion.descripcion }}
+					</ds-select-option>
+				}
+			</ds-select>
+		}
+		@if (mostrarPrimerPago()) {
+			<ds-checkbox
+				[checked]="primerPagoDiferente()"
+				[disabled]="!esCuentaBancaria()"
+				(dsChange)="actualizarPrimerPagoDiferente($event)"
+			>
+				{{ t('first_payment_different') }}
+			</ds-checkbox>
+			@if (primerPagoDiferente()) {
+				<ds-select
+					id="metodo-primer-pago"
+					required="true"
+					[label]="t('first_payment_title')"
+					[value]="metodoPrimerPago()"
+					(dsChange)="actualizarMetodoPrimerPago($event)"
+				>
+					@for (opcion of formasPago().primerRecibo; track opcion.codigo) {
+						<ds-select-option [value]="opcion.codigo">
+							{{ opcion.descripcion }}
+						</ds-select-option>
+					}
+				</ds-select>
+			}
+		}
+		<ds-datepicker
+			id="fecha-efecto"
+			required="true"
+			[label]="t('effective_date')"
+			[value]="fechaEfecto()"
+			[invalid]="fechaInvalida()"
+			[invalidText]="fechaInvalida() ? t('required') : ''"
+			(dsChange)="actualizarFecha($event)"
+		></ds-datepicker>
+
+		@if (esCuentaBancaria()) {
+			<ds-input
+				id="titular"
+				type="text"
+				required="true"
+				[label]="t('account_holder')"
+				[value]="titular()"
+				[invalid]="titularInvalido()"
+				[invalidText]="titularInvalido() ? t('required') : ''"
+				(dsInput)="actualizarTitular($event)"
+			></ds-input>
+		}
+		@if (esCuentaBancaria()) {
+			<ds-input
+				id="iban"
+				type="text"
+				inputmode="text"
+				maxlength="24"
+				required="true"
+				[label]="t('iban')"
+				[value]="iban()"
+				[invalid]="ibanInvalido()"
+				[invalidText]="ibanInvalido() ? t('iban_invalid') : ''"
+				placeholder="ES00 0000 0000 0000 0000 0000"
+				(dsInput)="actualizarIban($event)"
+			></ds-input>
+		}
+
+		<ds-checkbox-group name="informacionContractual" [invalid]="contractualInvalida()" [invalidText]="t('required')">
+			<ds-checkbox
+				[checked]="informacionContractualAceptada()"
+				[invalid]="contractualInvalida()"
+				(dsChange)="actualizarInformacionContractual($event)"
+				>{{ t('contractual_information') }}</ds-checkbox
+			>
+		</ds-checkbox-group>
+
+		<div class="flex justify-content-center">
+			<ds-button color="primary" [disabled]="recalculando() || contratando()" (click)="contratar()">
+				{{
+					recalculando()
+						? t('recalculating')
+						: contratando()
+							? t('contracting')
+							: requiereRecalculo()
+								? t('recalculate')
+								: t('contract')
+				}}
+			</ds-button>
+		</div>
+	</div>
+</section>
