@@ -1,0 +1,12 @@
+.selected-row,
+tbody tr:hover:not(.selected-row) {
+	background-color: var(--app-color-highlight-surface) !important;
+
+	td {
+		color: var(--app-color-highlight-text) !important;
+	}
+}
+
+tbody tr {
+	cursor: pointer;
+}

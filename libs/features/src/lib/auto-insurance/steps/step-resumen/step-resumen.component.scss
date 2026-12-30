@@ -1,0 +1,61 @@
+@use '@helvetia-design/styles/scss/mixins' as ds;
+
+:host {
+	display: block;
+}
+
+.resumen {
+	// Token mas cercano disponible (896px; el valor anterior era 80rem).
+	max-width: var(--ds-global-dimension-container-4);
+	margin-inline: auto;
+	padding: var(--ds-alias-space-gap-lg) var(--ds-alias-space-gap-base) var(--ds-alias-space-gap-2xl);
+}
+
+.resumen__hero {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ds-alias-space-gap-lg);
+	border-radius: var(--ds-alias-radius-lg);
+}
+
+.resumen__hero-icon {
+	flex: none;
+}
+
+.resumen__steps,
+.resumen__coverages {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.resumen__email {
+	text-decoration: underline;
+	overflow-wrap: anywhere;
+}
+
+.resumen__person {
+	padding-block: var(--ds-alias-space-gap-base);
+}
+
+.resumen__person:first-of-type {
+	padding-top: 0;
+}
+
+.resumen__person:last-of-type {
+	padding-bottom: 0;
+}
+
+@include ds.tablet {
+	.resumen {
+		padding-inline: var(--ds-alias-space-gap-2xl);
+	}
+}
+
+// Helvetia no define un breakpoint por debajo de mobile (769px); se mantiene el valor propio.
+@media (max-width: 480px) {
+	.resumen__hero {
+		flex-direction: column;
+		gap: var(--ds-alias-space-gap-base);
+	}
+}

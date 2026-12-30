@@ -1,0 +1,36 @@
+<div class="ds-grid is-multiline mb-large">
+    @for (item of elementosVisibles(); track item.id) {
+       <div 
+  class="ds-col mobile:is-12 tablet:is-4 flex justify-content-center"
+  [class.desktop:is-one-fifth]="tamanoFijo() || elementosVisibles().length >= 5"
+  [class.desktop:is-4]="!tamanoFijo() && elementosVisibles().length < 5"
+>
+
+            <ds-card
+                clickable="true"
+                role="button"
+                tabindex="0"
+                [attr.aria-pressed]="idSeleccionado() === item.id"
+                class="grid-card app-focus-ring w-full flex flex-direction-column align-items-center justify-content-center p-normal"
+                (click)="onCardClick(item)"
+                (keydown.enter)="onCardClick(item)"
+                (keydown.space)="$event.preventDefault(); onCardClick(item)"
+            >
+                <ds-card-content
+                    class="flex flex-direction-column align-items-center justify-content-center gap-small"
+                    [style.min-height]="tarjetasAltas() ? '6rem' : null"
+                >
+                    @if (item.logoUrl) {
+                        <img [src]="item.logoUrl" [alt]="item.nombre" class="grid-card-logo h-3rem" />
+                    }
+                    <span class="text-medium font-weight-bold color-blue-dark text-uppercase mt-small" >
+                        {{ item.nombre }}
+                    </span>
+                    @if (item.descripcion) {
+                        <span class="grid-card-description text-medium">{{ item.descripcion }}</span>
+                    }
+                </ds-card-content>
+            </ds-card>
+        </div>
+    }
+</div>

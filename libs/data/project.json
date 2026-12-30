@@ -1,0 +1,23 @@
+{
+	"name": "data",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "libs/data/src",
+	"prefix": "lib",
+	"projectType": "library",
+	"tags": ["scope:data"],
+	"targets": {
+		"lint": {
+			"inputs": [
+				"default",
+				"^default",
+				"{workspaceRoot}/.eslintrc.json",
+				"{workspaceRoot}/.eslintignore",
+				"{workspaceRoot}/eslint.config.mjs",
+				"{workspaceRoot}/tools/eslint-rules/**/*",
+				{
+					"externalDependencies": ["eslint"]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,19 @@
+<div class="position-relative w-full h-full mt-large">
+	<lib-grid-tarjetas
+		[elementos]="years()"
+		[idSeleccionado]="selectedYear()"
+		[tamanoFijo]="true"
+		(elementoClick)="onCardClick($event)"
+	></lib-grid-tarjetas>
+	@if (yearsSelect().length) {
+		<ds-select required="false"
+			[placeholder]="'tarificacion.generico.seleccionar_anio' | transloco"
+			[value]="selectedYear() ?? ''"
+			(dsChange)="onSelectUpdate($event)"
+		>
+			@for (year of yearsSelect(); track year.id) {
+				<ds-select-option [value]="year.id">{{ year.nombre }}</ds-select-option>
+			}
+		</ds-select>
+	}
+</div>
